@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T06:30:00Z",
+ "updatedAt": "2026-11-30T07:00:00Z",
  "elements": [
   {
    "id": "Z1",
@@ -179,7 +179,7 @@
   },
   {
    "id": "D08",
-   "type": "气瓶柜",
+   "type": "用气端",
    "name": "气瓶柜1(单瓶位)",
    "x": 0.2316,
    "y": 0.8852,
@@ -190,7 +190,7 @@
   },
   {
    "id": "D09",
-   "type": "气瓶柜",
+   "type": "用气端",
    "name": "气瓶柜2(双瓶位)",
    "x": 0.3287,
    "y": 0.8852,
@@ -201,7 +201,7 @@
   },
   {
    "id": "D10",
-   "type": "气瓶柜",
+   "type": "用气端",
    "name": "气瓶柜3(双瓶位)",
    "x": 0.4257,
    "y": 0.8852,
@@ -420,7 +420,7 @@
    "color": "#D8E8F0"
   },
   {
-   "id": "S01",
+   "id": "S052",
    "type": "气瓶柜",
    "name": "高压Ar接N₂",
    "x": 0.0565,
@@ -431,7 +431,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S02",
+   "id": "S053",
    "type": "气瓶柜",
    "name": "高压CO₂",
    "x": 0.0565,
@@ -442,7 +442,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S03",
+   "id": "S054",
    "type": "气瓶柜",
    "name": "高纯He",
    "x": 0.0565,
@@ -453,7 +453,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S04",
+   "id": "S055",
    "type": "气瓶柜",
    "name": "O₂",
    "x": 0.0565,
@@ -464,7 +464,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S05",
+   "id": "S056",
    "type": "气瓶柜",
    "name": "Ar",
    "x": 0.0565,
@@ -475,7 +475,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S06",
+   "id": "S057",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.0565,
@@ -486,7 +486,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S07",
+   "id": "S058",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.0565,
@@ -497,7 +497,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S08",
+   "id": "S059",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.0565,
@@ -508,7 +508,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S09",
+   "id": "S060",
    "type": "气瓶柜",
    "name": "预留4(SO₂,Ar)",
    "x": 0.0565,
@@ -519,7 +519,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S10",
+   "id": "S061",
    "type": "气瓶柜",
    "name": "预留6(空)",
    "x": 0.0565,
@@ -530,7 +530,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S11",
+   "id": "S062",
    "type": "气瓶柜",
    "name": "预留7(空)",
    "x": 0.0565,
@@ -541,7 +541,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S12",
+   "id": "S063",
    "type": "气瓶柜",
    "name": "预留10(空)",
    "x": 0.0565,
@@ -552,7 +552,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S13",
+   "id": "S064",
    "type": "气瓶柜",
    "name": "预留11(空)",
    "x": 0.0565,
@@ -563,7 +563,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S14",
+   "id": "S065",
    "type": "气瓶柜",
    "name": "预留12(10%O₂+Ar)",
    "x": 0.0565,
@@ -574,7 +574,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S15",
+   "id": "S066",
    "type": "气瓶柜",
    "name": "预留8(高Ar)",
    "x": 0.0565,
@@ -585,7 +585,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S16",
+   "id": "S067",
    "type": "气瓶柜",
    "name": "Ar",
    "x": 0.1578,
@@ -596,7 +596,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S16",
+   "id": "S068",
    "type": "气瓶柜",
    "name": "H₂",
    "x": 0.1578,
@@ -607,7 +607,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S17",
+   "id": "S069",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.1578,
@@ -618,7 +618,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S17",
+   "id": "S070",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.1578,
@@ -629,7 +629,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S17",
+   "id": "S071",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.1578,
@@ -640,7 +640,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S17",
+   "id": "S072",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.1578,
@@ -651,7 +651,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S17",
+   "id": "S073",
    "type": "气瓶柜",
    "name": "H₂/Ar混合气",
    "x": 0.1578,
@@ -662,7 +662,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S18",
+   "id": "S074",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.1578,
@@ -673,7 +673,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S18",
+   "id": "S075",
    "type": "气瓶柜",
    "name": "预留4(SO₂,Ar)",
    "x": 0.1578,
@@ -684,7 +684,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S18",
+   "id": "S076",
    "type": "气瓶柜",
    "name": "CO/N₂混合气",
    "x": 0.1578,
@@ -695,7 +695,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S19",
+   "id": "S077",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.1578,
@@ -706,7 +706,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S19",
+   "id": "S078",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.1578,
@@ -717,7 +717,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S19",
+   "id": "S079",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.1578,
@@ -728,7 +728,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S19",
+   "id": "S080",
    "type": "气瓶柜",
    "name": "预留8(高Ar)",
    "x": 0.019,
@@ -739,7 +739,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S19",
+   "id": "S081",
    "type": "气瓶柜",
    "name": "Air(空气)",
    "x": 0.0187,
@@ -750,7 +750,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S20",
+   "id": "S082",
    "type": "气瓶柜",
    "name": "He(氦气)",
    "x": 0.0187,
@@ -761,7 +761,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S21",
+   "id": "S083",
    "type": "气瓶柜",
    "name": "H₂(可燃气体)",
    "x": 0.019,
@@ -772,7 +772,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S22",
+   "id": "S084",
    "type": "气瓶柜",
    "name": "高压CO₂",
    "x": 0.0191,
@@ -783,7 +783,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S22",
+   "id": "S085",
    "type": "气瓶柜",
    "name": "高压N₂",
    "x": 0.0191,
@@ -794,7 +794,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S23",
+   "id": "S086",
    "type": "气瓶柜",
    "name": "高压H₂",
    "x": 0.0191,
@@ -805,7 +805,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S24",
+   "id": "S087",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.3707,
@@ -816,7 +816,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S088",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.3707,
@@ -827,7 +827,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S089",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.3707,
@@ -838,7 +838,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S090",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.3707,
@@ -849,7 +849,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S091",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.3707,
@@ -860,7 +860,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S092",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.3707,
@@ -871,7 +871,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S093",
    "type": "气瓶柜",
    "name": "H₂/Ar混合气",
    "x": 0.3707,
@@ -882,7 +882,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S094",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.3707,
@@ -893,7 +893,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S095",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.3707,
@@ -904,7 +904,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S096",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.3707,
@@ -915,7 +915,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S097",
    "type": "气瓶柜",
    "name": "H₂/Ar混合气",
    "x": 0.3707,
@@ -926,7 +926,7 @@
    "color": "#F8C8A8"
   },
   {
-   "id": "S24",
+   "id": "S098",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.5045,
@@ -937,7 +937,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S24",
+   "id": "S099",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.5045,
@@ -948,7 +948,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S24",
+   "id": "S100",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.5045,
@@ -959,7 +959,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S24",
+   "id": "S101",
    "type": "气瓶柜",
    "name": "预留4(SO₂,Ar)",
    "x": 0.5045,
@@ -970,7 +970,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S24",
+   "id": "S102",
    "type": "气瓶柜",
    "name": "预留7(空)",
    "x": 0.5045,
@@ -981,7 +981,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S24",
+   "id": "S103",
    "type": "气瓶柜",
    "name": "排空",
    "x": 0.5045,
@@ -992,7 +992,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S104",
    "type": "气瓶柜",
    "name": "预留1(CH₄混合气)",
    "x": 0.5045,
@@ -1003,7 +1003,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S105",
    "type": "气瓶柜",
    "name": "预留2(高纯N₂)",
    "x": 0.5045,
@@ -1014,7 +1014,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S106",
    "type": "气瓶柜",
    "name": "预留3(空)",
    "x": 0.5045,
@@ -1025,7 +1025,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S107",
    "type": "气瓶柜",
    "name": "预留4(SO₂,Ar)",
    "x": 0.5045,
@@ -1036,7 +1036,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S108",
    "type": "气瓶柜",
    "name": "H₂/Ar混合气",
    "x": 0.5045,
@@ -1047,7 +1047,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S109",
    "type": "气瓶柜",
    "name": "CO/N₂混合气",
    "x": 0.5045,
@@ -1058,7 +1058,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S110",
    "type": "气瓶柜",
    "name": "H₂",
    "x": 0.4152,
@@ -1069,7 +1069,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S111",
    "type": "气瓶柜",
    "name": "Ar",
    "x": 0.4152,
@@ -1080,7 +1080,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S112",
    "type": "气瓶柜",
    "name": "Air(空气)",
    "x": 0.4152,
@@ -1091,7 +1091,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S25",
+   "id": "S113",
    "type": "气瓶柜",
    "name": "CO₂/N₂",
    "x": 0.5078,
@@ -1102,7 +1102,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S26",
+   "id": "S114",
    "type": "气瓶柜",
    "name": "5%CO/N₂",
    "x": 0.2664,
@@ -1113,7 +1113,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S27",
+   "id": "S115",
    "type": "气瓶柜",
    "name": "高压备11(空)",
    "x": 0.3727,
@@ -1124,7 +1124,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S28",
+   "id": "S116",
    "type": "气瓶柜",
    "name": "低压备11(空)",
    "x": 0.2664,
@@ -1135,7 +1135,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S29",
+   "id": "S117",
    "type": "气瓶柜",
    "name": "高压H₂",
    "x": 0.3727,
@@ -1146,7 +1146,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S29",
+   "id": "S118",
    "type": "气瓶柜",
    "name": "低压Ar",
    "x": 0.2664,
@@ -1157,7 +1157,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S30",
+   "id": "S119",
    "type": "气瓶柜",
    "name": "低压O₂",
    "x": 0.3727,
@@ -1168,7 +1168,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S31",
+   "id": "S120",
    "type": "气瓶柜",
    "name": "高压N₂",
    "x": 0.2664,
@@ -1179,7 +1179,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S31",
+   "id": "S121",
    "type": "气瓶柜",
    "name": "排空",
    "x": 0.3727,
@@ -1190,7 +1190,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S31",
+   "id": "S122",
    "type": "气瓶柜",
    "name": "由配气站进气",
    "x": 0.4875,
@@ -1201,7 +1201,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S32",
+   "id": "S123",
    "type": "气瓶柜",
    "name": "N₂",
    "x": 0.6238,
@@ -1212,7 +1212,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S33",
+   "id": "S124",
    "type": "气瓶柜",
    "name": "Ar",
    "x": 0.6238,
@@ -1223,7 +1223,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S33",
+   "id": "S125",
    "type": "气瓶柜",
    "name": "H₂/Ar混合气",
    "x": 0.6238,
@@ -1234,7 +1234,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S33",
+   "id": "S126",
    "type": "气瓶柜",
    "name": "10%O₂/Ar混合气",
    "x": 0.6238,
@@ -1245,7 +1245,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S34",
+   "id": "S127",
    "type": "气瓶柜",
    "name": "预留8(高Ar)",
    "x": 0.7396,
@@ -1256,7 +1256,7 @@
    "color": "#B8B8B8"
   },
   {
-   "id": "S34",
+   "id": "S128",
    "type": "气瓶柜",
    "name": "排空",
    "x": 0.7063,
@@ -1267,7 +1267,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S34",
+   "id": "S129",
    "type": "气瓶柜",
    "name": "CO5%+Ar混合气",
    "x": 0.2328,
@@ -1278,7 +1278,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S35",
+   "id": "S130",
    "type": "气瓶柜",
    "name": "高纯H₂(低压)",
    "x": 0.3305,
@@ -1289,7 +1289,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S36",
+   "id": "S131",
    "type": "气瓶柜",
    "name": "高纯He(高压)",
    "x": 0.3305,
@@ -1300,7 +1300,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S37",
+   "id": "S132",
    "type": "气瓶柜",
    "name": "10%H₂+Ar混合气",
    "x": 0.4273,
@@ -1311,7 +1311,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S38",
+   "id": "S133",
    "type": "气瓶柜",
    "name": "5%CH₄/N₂",
    "x": 0.4273,
@@ -1322,7 +1322,7 @@
    "color": "#F8E0D0"
   },
   {
-   "id": "S39",
+   "id": "S137",
    "type": "气瓶柜",
    "name": "惰性气体",
    "x": 0.019,
@@ -1333,7 +1333,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S40",
+   "id": "S141",
    "type": "气瓶柜",
    "name": "高压甲烷",
    "x": 0.7063,
@@ -1344,7 +1344,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S41",
+   "id": "S142",
    "type": "气瓶柜",
    "name": "高压H₂",
    "x": 0.7063,
@@ -1355,7 +1355,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S41",
+   "id": "S143",
    "type": "气瓶柜",
    "name": "高压CO₂",
    "x": 0.7063,
@@ -1366,7 +1366,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S41",
+   "id": "S144",
    "type": "气瓶柜",
    "name": "Ar",
    "x": 0.7063,
@@ -1377,7 +1377,7 @@
    "color": "#F8F8F8"
   },
   {
-   "id": "S41",
+   "id": "S145",
    "type": "气瓶柜",
    "name": "空气",
    "x": 0.7063,
@@ -1390,13 +1390,13 @@
  ],
  "lines": [
   {
-   "id": "L01",
+   "id": "L001",
    "gas": "Ar",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S16",
+    "elementId": "S067",
     "name": "Ar",
     "x": 0.2016,
     "y": 0.3205
@@ -1415,13 +1415,13 @@
    "note": ""
   },
   {
-   "id": "L02",
+   "id": "L002",
    "gas": "H₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S16",
+    "elementId": "S068",
     "name": "H₂",
     "x": 0.2016,
     "y": 0.3511
@@ -1440,13 +1440,13 @@
    "note": ""
   },
   {
-   "id": "L03",
+   "id": "L003",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S17",
+    "elementId": "S069",
     "name": "预留3(空)",
     "x": 0.2016,
     "y": 0.4227
@@ -1465,13 +1465,13 @@
    "note": ""
   },
   {
-   "id": "L04",
+   "id": "L004",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S17",
+    "elementId": "S070",
     "name": "预留2(高纯N₂)",
     "x": 0.2016,
     "y": 0.4505
@@ -1490,13 +1490,13 @@
    "note": ""
   },
   {
-   "id": "L05",
+   "id": "L005",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S17",
+    "elementId": "S071",
     "name": "预留1(CH₄混合气)",
     "x": 0.2016,
     "y": 0.4783
@@ -1515,13 +1515,13 @@
    "note": ""
   },
   {
-   "id": "L06",
+   "id": "L006",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S17",
+    "elementId": "S072",
     "name": "预留2(高纯N₂)",
     "x": 0.2016,
     "y": 0.5302
@@ -1540,13 +1540,13 @@
    "note": ""
   },
   {
-   "id": "L07",
+   "id": "L007",
    "gas": "H₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S17",
+    "elementId": "S073",
     "name": "H₂/Ar混合气",
     "x": 0.2016,
     "y": 0.5532
@@ -1565,13 +1565,13 @@
    "note": ""
   },
   {
-   "id": "L08",
+   "id": "L008",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S18",
+    "elementId": "S074",
     "name": "预留3(空)",
     "x": 0.2016,
     "y": 0.5762
@@ -1590,13 +1590,13 @@
    "note": ""
   },
   {
-   "id": "L09",
+   "id": "L009",
    "gas": "预留4(SO₂,Ar)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S18",
+    "elementId": "S075",
     "name": "预留4(SO₂,Ar)",
     "x": 0.2016,
     "y": 0.5991
@@ -1615,13 +1615,13 @@
    "note": ""
   },
   {
-   "id": "L10",
+   "id": "L010",
    "gas": "CO/N₂混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S18",
+    "elementId": "S076",
     "name": "CO/N₂混合气",
     "x": 0.2016,
     "y": 0.622
@@ -1640,13 +1640,13 @@
    "note": ""
   },
   {
-   "id": "L11",
+   "id": "L011",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S19",
+    "elementId": "S077",
     "name": "预留3(空)",
     "x": 0.2016,
     "y": 0.674
@@ -1665,13 +1665,13 @@
    "note": ""
   },
   {
-   "id": "L12",
+   "id": "L012",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S19",
+    "elementId": "S078",
     "name": "预留2(高纯N₂)",
     "x": 0.2016,
     "y": 0.7018
@@ -1690,13 +1690,13 @@
    "note": ""
   },
   {
-   "id": "L13",
+   "id": "L013",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S19",
+    "elementId": "S079",
     "name": "预留1(CH₄混合气)",
     "x": 0.2016,
     "y": 0.7295
@@ -1715,13 +1715,13 @@
    "note": ""
   },
   {
-   "id": "L14",
+   "id": "L014",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S087",
     "name": "预留1(CH₄混合气)",
     "x": 0.3914,
     "y": 0.3165
@@ -1740,13 +1740,13 @@
    "note": ""
   },
   {
-   "id": "L15",
+   "id": "L015",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S088",
     "name": "预留2(高纯N₂)",
     "x": 0.3914,
     "y": 0.3477
@@ -1765,13 +1765,13 @@
    "note": ""
   },
   {
-   "id": "L16",
+   "id": "L016",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S089",
     "name": "预留3(空)",
     "x": 0.3914,
     "y": 0.379
@@ -1790,13 +1790,13 @@
    "note": ""
   },
   {
-   "id": "L17",
+   "id": "L017",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S090",
     "name": "预留1(CH₄混合气)",
     "x": 0.3914,
     "y": 0.4705
@@ -1815,13 +1815,13 @@
    "note": ""
   },
   {
-   "id": "L18",
+   "id": "L018",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S091",
     "name": "预留2(高纯N₂)",
     "x": 0.3914,
     "y": 0.5018
@@ -1840,13 +1840,13 @@
    "note": ""
   },
   {
-   "id": "L19",
+   "id": "L019",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S092",
     "name": "预留3(空)",
     "x": 0.3914,
     "y": 0.533
@@ -1865,13 +1865,13 @@
    "note": ""
   },
   {
-   "id": "L20",
+   "id": "L020",
    "gas": "H₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S093",
     "name": "H₂/Ar混合气",
     "x": 0.3914,
     "y": 0.559
@@ -1890,13 +1890,13 @@
    "note": ""
   },
   {
-   "id": "L21",
+   "id": "L021",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S094",
     "name": "预留1(CH₄混合气)",
     "x": 0.3914,
     "y": 0.6492
@@ -1915,13 +1915,13 @@
    "note": ""
   },
   {
-   "id": "L22",
+   "id": "L022",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S095",
     "name": "预留2(高纯N₂)",
     "x": 0.3914,
     "y": 0.6804
@@ -1940,13 +1940,13 @@
    "note": ""
   },
   {
-   "id": "L23",
+   "id": "L023",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S096",
     "name": "预留3(空)",
     "x": 0.3914,
     "y": 0.7117
@@ -1965,13 +1965,13 @@
    "note": ""
   },
   {
-   "id": "L24",
+   "id": "L024",
    "gas": "H₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S097",
     "name": "H₂/Ar混合气",
     "x": 0.3914,
     "y": 0.7377
@@ -1990,22 +1990,22 @@
    "note": ""
   },
   {
-   "id": "L25",
+   "id": "L025",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S098",
     "name": "预留1(CH₄混合气)",
     "x": 0.5476,
     "y": 0.3133
    },
    "user": {
-    "elementId": "D22",
-    "name": "冷冻干燥器",
-    "x": 0.6511,
-    "y": 0.3495
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2015,22 +2015,22 @@
    "note": ""
   },
   {
-   "id": "L26",
+   "id": "L026",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S099",
     "name": "预留2(高纯N₂)",
     "x": 0.5476,
     "y": 0.339
    },
    "user": {
-    "elementId": "D22",
-    "name": "冷冻干燥器",
-    "x": 0.6511,
-    "y": 0.3495
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2040,22 +2040,22 @@
    "note": ""
   },
   {
-   "id": "L27",
+   "id": "L027",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S100",
     "name": "预留3(空)",
     "x": 0.5476,
     "y": 0.3647
    },
    "user": {
-    "elementId": "D22",
-    "name": "冷冻干燥器",
-    "x": 0.6511,
-    "y": 0.3495
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2065,22 +2065,22 @@
    "note": ""
   },
   {
-   "id": "L28",
+   "id": "L028",
    "gas": "预留4(SO₂,Ar)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S101",
     "name": "预留4(SO₂,Ar)",
     "x": 0.5476,
     "y": 0.3904
    },
    "user": {
-    "elementId": "D22",
-    "name": "冷冻干燥器",
-    "x": 0.6511,
-    "y": 0.3495
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2090,22 +2090,22 @@
    "note": ""
   },
   {
-   "id": "L29",
+   "id": "L029",
    "gas": "预留7(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S102",
     "name": "预留7(空)",
     "x": 0.5476,
     "y": 0.4161
    },
    "user": {
-    "elementId": "D24",
-    "name": "氙灯稳流电源",
-    "x": 0.6511,
-    "y": 0.4674
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2115,22 +2115,22 @@
    "note": ""
   },
   {
-   "id": "L30",
+   "id": "L030",
    "gas": "排空",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S24",
+    "elementId": "S103",
     "name": "排空",
     "x": 0.5476,
     "y": 0.4418
    },
    "user": {
-    "elementId": "D24",
-    "name": "氙灯稳流电源",
-    "x": 0.6511,
-    "y": 0.4674
+    "elementId": "D21",
+    "name": "四通道固定床5",
+    "x": 0.4509,
+    "y": 0.3707
    },
    "inlet": "",
    "outlet": "",
@@ -2140,22 +2140,22 @@
    "note": ""
   },
   {
-   "id": "L31",
+   "id": "L031",
    "gas": "预留1(CH₄混合气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S104",
     "name": "预留1(CH₄混合气)",
     "x": 0.5476,
     "y": 0.4807
    },
    "user": {
-    "elementId": "D24",
-    "name": "氙灯稳流电源",
-    "x": 0.6511,
-    "y": 0.4674
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2165,22 +2165,22 @@
    "note": ""
   },
   {
-   "id": "L32",
+   "id": "L032",
    "gas": "预留2(高纯N₂)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S105",
     "name": "预留2(高纯N₂)",
     "x": 0.5476,
     "y": 0.5064
    },
    "user": {
-    "elementId": "D24",
-    "name": "氙灯稳流电源",
-    "x": 0.6511,
-    "y": 0.4674
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2190,22 +2190,22 @@
    "note": ""
   },
   {
-   "id": "L33",
+   "id": "L033",
    "gas": "预留3(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S106",
     "name": "预留3(空)",
     "x": 0.5476,
     "y": 0.5321
    },
    "user": {
-    "elementId": "D25",
-    "name": "电化学工作站",
-    "x": 0.6511,
-    "y": 0.5852
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2215,22 +2215,22 @@
    "note": ""
   },
   {
-   "id": "L34",
+   "id": "L034",
    "gas": "预留4(SO₂,Ar)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S107",
     "name": "预留4(SO₂,Ar)",
     "x": 0.5476,
     "y": 0.5577
    },
    "user": {
-    "elementId": "D25",
-    "name": "电化学工作站",
-    "x": 0.6511,
-    "y": 0.5852
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2240,22 +2240,22 @@
    "note": ""
   },
   {
-   "id": "L35",
+   "id": "L035",
    "gas": "H₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S108",
     "name": "H₂/Ar混合气",
     "x": 0.5476,
     "y": 0.5834
    },
    "user": {
-    "elementId": "D25",
-    "name": "电化学工作站",
-    "x": 0.6511,
-    "y": 0.5852
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2265,22 +2265,22 @@
    "note": ""
   },
   {
-   "id": "L36",
+   "id": "L036",
    "gas": "CO/N₂混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S109",
     "name": "CO/N₂混合气",
     "x": 0.5476,
     "y": 0.6091
    },
    "user": {
-    "elementId": "D25",
-    "name": "电化学工作站",
-    "x": 0.6511,
-    "y": 0.5852
+    "elementId": "D20",
+    "name": "固定床6",
+    "x": 0.4509,
+    "y": 0.5403
    },
    "inlet": "",
    "outlet": "",
@@ -2290,22 +2290,22 @@
    "note": ""
   },
   {
-   "id": "L37",
+   "id": "L037",
    "gas": "H₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S110",
     "name": "H₂",
     "x": 0.4515,
     "y": 0.757
    },
    "user": {
-    "elementId": "D17",
-    "name": "分3",
-    "x": 0.3841,
-    "y": 0.6908
+    "elementId": "D13",
+    "name": "色谱3",
+    "x": 0.4515,
+    "y": 0.6688
    },
    "inlet": "",
    "outlet": "",
@@ -2315,22 +2315,22 @@
    "note": ""
   },
   {
-   "id": "L38",
+   "id": "L038",
    "gas": "Ar",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S111",
     "name": "Ar",
     "x": 0.4515,
     "y": 0.7806
    },
    "user": {
-    "elementId": "D17",
-    "name": "分3",
-    "x": 0.3841,
-    "y": 0.6908
+    "elementId": "D13",
+    "name": "色谱3",
+    "x": 0.4515,
+    "y": 0.6688
    },
    "inlet": "",
    "outlet": "",
@@ -2340,21 +2340,46 @@
    "note": ""
   },
   {
-   "id": "L39",
+   "id": "L039",
    "gas": "Air(空气)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S25",
+    "elementId": "S112",
     "name": "Air(空气)",
     "x": 0.4515,
     "y": 0.8042
    },
    "user": {
-    "elementId": "D17",
-    "name": "分3",
-    "x": 0.3841,
+    "elementId": "D13",
+    "name": "色谱3",
+    "x": 0.4515,
+    "y": 0.6688
+   },
+   "inlet": "",
+   "outlet": "",
+   "purity": "",
+   "connector": "",
+   "tube": "",
+   "note": ""
+  },
+  {
+   "id": "L040",
+   "gas": "CO₂/N₂",
+   "name": "",
+   "level": "high",
+   "kind": "gas",
+   "source": {
+    "elementId": "S113",
+    "name": "CO₂/N₂",
+    "x": 0.5484,
+    "y": 0.7715
+   },
+   "user": {
+    "elementId": "D11",
+    "name": "零散气瓶1",
+    "x": 0.5485,
     "y": 0.6908
    },
    "inlet": "",
@@ -2365,38 +2390,13 @@
    "note": ""
   },
   {
-   "id": "L40",
-   "gas": "CO₂/N₂",
-   "name": "",
-   "level": "high",
-   "kind": "gas",
-   "source": {
-    "elementId": "S25",
-    "name": "CO₂/N₂",
-    "x": 0.5484,
-    "y": 0.7715
-   },
-   "user": {
-    "elementId": "D23",
-    "name": "气相色谱4",
-    "x": 0.6511,
-    "y": 0.7031
-   },
-   "inlet": "",
-   "outlet": "",
-   "purity": "",
-   "connector": "",
-   "tube": "",
-   "note": ""
-  },
-  {
-   "id": "L41",
+   "id": "L041",
    "gas": "5%CO/N₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S26",
+    "elementId": "S114",
     "name": "5%CO/N₂",
     "x": 0.3172,
     "y": 0.1507
@@ -2415,13 +2415,13 @@
    "note": ""
   },
   {
-   "id": "L42",
+   "id": "L042",
    "gas": "高压备11(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S27",
+    "elementId": "S115",
     "name": "高压备11(空)",
     "x": 0.4235,
     "y": 0.1507
@@ -2440,13 +2440,13 @@
    "note": ""
   },
   {
-   "id": "L43",
+   "id": "L043",
    "gas": "低压备11(空)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S28",
+    "elementId": "S116",
     "name": "低压备11(空)",
     "x": 0.3172,
     "y": 0.1771
@@ -2465,13 +2465,13 @@
    "note": ""
   },
   {
-   "id": "L44",
+   "id": "L044",
    "gas": "高压H₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S29",
+    "elementId": "S117",
     "name": "高压H₂",
     "x": 0.4235,
     "y": 0.1771
@@ -2490,13 +2490,13 @@
    "note": ""
   },
   {
-   "id": "L45",
+   "id": "L045",
    "gas": "低压Ar",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S29",
+    "elementId": "S118",
     "name": "低压Ar",
     "x": 0.3172,
     "y": 0.2035
@@ -2515,13 +2515,13 @@
    "note": ""
   },
   {
-   "id": "L46",
+   "id": "L046",
    "gas": "低压O₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S30",
+    "elementId": "S119",
     "name": "低压O₂",
     "x": 0.4235,
     "y": 0.2035
@@ -2540,22 +2540,22 @@
    "note": ""
   },
   {
-   "id": "L47",
+   "id": "L047",
    "gas": "高压N₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S31",
+    "elementId": "S120",
     "name": "高压N₂",
     "x": 0.3172,
     "y": 0.2299
    },
    "user": {
-    "elementId": "D06",
-    "name": "气相色谱2",
-    "x": 0.2992,
-    "y": 0.3358
+    "elementId": "D19",
+    "name": "原位红外配气站",
+    "x": 0.3703,
+    "y": 0.0722
    },
    "inlet": "",
    "outlet": "",
@@ -2565,22 +2565,22 @@
    "note": ""
   },
   {
-   "id": "L48",
+   "id": "L048",
    "gas": "排空",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S31",
+    "elementId": "S121",
     "name": "排空",
     "x": 0.4235,
     "y": 0.2299
    },
    "user": {
-    "elementId": "D15",
-    "name": "分1",
-    "x": 0.3841,
-    "y": 0.3477
+    "elementId": "D19",
+    "name": "原位红外配气站",
+    "x": 0.3703,
+    "y": 0.0722
    },
    "inlet": "",
    "outlet": "",
@@ -2590,13 +2590,13 @@
    "note": ""
   },
   {
-   "id": "L49",
+   "id": "L049",
    "gas": "由配气站进气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S31",
+    "elementId": "S122",
     "name": "由配气站进气",
     "x": 0.5361,
     "y": 0.157
@@ -2615,13 +2615,13 @@
    "note": ""
   },
   {
-   "id": "L50",
+   "id": "L050",
    "gas": "N₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S32",
+    "elementId": "S123",
     "name": "N₂",
     "x": 0.6724,
     "y": 0.1507
@@ -2640,13 +2640,13 @@
    "note": ""
   },
   {
-   "id": "L51",
+   "id": "L051",
    "gas": "Ar",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S33",
+    "elementId": "S124",
     "name": "Ar",
     "x": 0.6724,
     "y": 0.1771
@@ -2665,13 +2665,13 @@
    "note": ""
   },
   {
-   "id": "L52",
+   "id": "L052",
    "gas": "H₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S33",
+    "elementId": "S125",
     "name": "H₂/Ar混合气",
     "x": 0.6724,
     "y": 0.2035
@@ -2690,22 +2690,22 @@
    "note": ""
   },
   {
-   "id": "L53",
+   "id": "L053",
    "gas": "10%O₂/Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S33",
+    "elementId": "S126",
     "name": "10%O₂/Ar混合气",
     "x": 0.6724,
     "y": 0.2299
    },
    "user": {
-    "elementId": "D22",
-    "name": "冷冻干燥器",
-    "x": 0.6511,
-    "y": 0.3495
+    "elementId": "D12",
+    "name": "化学吸附仪",
+    "x": 0.6724,
+    "y": 0.0722
    },
    "inlet": "",
    "outlet": "",
@@ -2715,13 +2715,13 @@
    "note": ""
   },
   {
-   "id": "L54",
+   "id": "L054",
    "gas": "预留8(高Ar)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S34",
+    "elementId": "S127",
     "name": "预留8(高Ar)",
     "x": 0.7882,
     "y": 0.1507
@@ -2740,22 +2740,22 @@
    "note": ""
   },
   {
-   "id": "L55",
+   "id": "L055",
    "gas": "排空",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S34",
+    "elementId": "S128",
     "name": "排空",
     "x": 0.7384,
     "y": 0.5393
    },
    "user": {
-    "elementId": "D25",
-    "name": "电化学工作站",
+    "elementId": "D24",
+    "name": "氙灯稳流电源",
     "x": 0.6511,
-    "y": 0.5852
+    "y": 0.4674
    },
    "inlet": "",
    "outlet": "",
@@ -2765,22 +2765,22 @@
    "note": ""
   },
   {
-   "id": "L56",
+   "id": "L056",
    "gas": "CO5%+Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S34",
+    "elementId": "S129",
     "name": "CO5%+Ar混合气",
     "x": 0.2797,
     "y": 0.8604
    },
    "user": {
-    "elementId": "D02",
-    "name": "固定床1",
-    "x": 0.1015,
-    "y": 0.8167
+    "elementId": "D05",
+    "name": "固定床4",
+    "x": 0.2992,
+    "y": 0.7018
    },
    "inlet": "",
    "outlet": "",
@@ -2790,13 +2790,13 @@
    "note": ""
   },
   {
-   "id": "L57",
+   "id": "L057",
    "gas": "高纯H₂(低压)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S35",
+    "elementId": "S130",
     "name": "高纯H₂(低压)",
     "x": 0.377,
     "y": 0.8306
@@ -2815,13 +2815,13 @@
    "note": ""
   },
   {
-   "id": "L58",
+   "id": "L058",
    "gas": "高纯He(高压)",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S36",
+    "elementId": "S131",
     "name": "高纯He(高压)",
     "x": 0.377,
     "y": 0.8611
@@ -2840,22 +2840,22 @@
    "note": ""
   },
   {
-   "id": "L59",
+   "id": "L059",
    "gas": "10%H₂+Ar混合气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S37",
+    "elementId": "S132",
     "name": "10%H₂+Ar混合气",
     "x": 0.4738,
     "y": 0.8306
    },
    "user": {
-    "elementId": "D17",
-    "name": "分3",
-    "x": 0.3841,
-    "y": 0.6908
+    "elementId": "D13",
+    "name": "色谱3",
+    "x": 0.4515,
+    "y": 0.6688
    },
    "inlet": "",
    "outlet": "",
@@ -2865,22 +2865,22 @@
    "note": ""
   },
   {
-   "id": "L60",
+   "id": "L060",
    "gas": "5%CH₄/N₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S38",
+    "elementId": "S133",
     "name": "5%CH₄/N₂",
     "x": 0.4738,
     "y": 0.8611
    },
    "user": {
-    "elementId": "D17",
-    "name": "分3",
-    "x": 0.3841,
-    "y": 0.6908
+    "elementId": "D13",
+    "name": "色谱3",
+    "x": 0.4515,
+    "y": 0.6688
    },
    "inlet": "",
    "outlet": "",
@@ -2890,13 +2890,13 @@
    "note": ""
   },
   {
-   "id": "L61",
+   "id": "L061",
    "gas": "高压甲烷",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S40",
+    "elementId": "S141",
     "name": "高压甲烷",
     "x": 0.7384,
     "y": 0.3142
@@ -2915,13 +2915,13 @@
    "note": ""
   },
   {
-   "id": "L62",
+   "id": "L062",
    "gas": "高压H₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S41",
+    "elementId": "S142",
     "name": "高压H₂",
     "x": 0.7384,
     "y": 0.3496
@@ -2940,13 +2940,13 @@
    "note": ""
   },
   {
-   "id": "L63",
+   "id": "L063",
    "gas": "高压CO₂",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S41",
+    "elementId": "S143",
     "name": "高压CO₂",
     "x": 0.7384,
     "y": 0.3869
@@ -2965,13 +2965,13 @@
    "note": ""
   },
   {
-   "id": "L64",
+   "id": "L064",
    "gas": "Ar",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S41",
+    "elementId": "S144",
     "name": "Ar",
     "x": 0.7384,
     "y": 0.4544
@@ -2990,13 +2990,13 @@
    "note": ""
   },
   {
-   "id": "L65",
+   "id": "L065",
    "gas": "空气",
    "name": "",
    "level": "high",
    "kind": "gas",
    "source": {
-    "elementId": "S41",
+    "elementId": "S145",
     "name": "空气",
     "x": 0.7384,
     "y": 0.4936
