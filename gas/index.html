@@ -154,10 +154,10 @@
       <div id="markers"></div>
     </div>
     <div class="legend">
-      <span><i style="background:var(--c-high)"></i>高压</span>
-      <span><i style="background:var(--c-low)"></i>低压</span>
-      <span><i style="background:var(--c-res)"></i>备用</span>
-      <span><span class="ln"></span>选中气路</span>
+      <span><i style="background:#d9822b"></i>气源端 / 气瓶柜</span>
+      <span><i style="background:#3b74a8"></i>用气设备</span>
+      <span><i style="background:#5f8fbf"></i>通风橱</span>
+      <span><i style="background:#d3d8de"></i>走廊</span>
     </div>
   </section>
 
@@ -529,34 +529,11 @@
   }
 
   function drawLines() {
+    /* 按需求：画布上不画气路连线，只保留元素方框。
+       气路关系仍然保存在数据里，可在右侧详情与左侧清单中查看/编辑。 */
     var g = $('#lines'), hl = $('#hl');
-    g.innerHTML = ''; hl.innerHTML = '';
-    S.lines.forEach(function (l) {
-      var sel = S.selLine === l.id;
-      g.appendChild(svgEl('path', {
-        d: routeD(l), fill: 'none', stroke: lineColor(l),
-        'stroke-width': sel ? 2 : 1.4, opacity: sel ? '0.95' : '0.5'
-      }));
-      /* 透明加粗命中层：点线路即可选中 */
-      var hit = svgEl('path', {
-        d: routeD(l), fill: 'none', stroke: 'transparent', 'stroke-width': 12,
-        'pointer-events': 'stroke', style: 'cursor:pointer'
-      });
-      hit.setAttribute('data-line-hit', l.id);
-      hit.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        if (S.placing) return;
-        selectLine(l.id);
-      });
-      g.appendChild(hit);
-    });
-    if (S.selLine) {
-      var l = findLine(S.selLine);
-      if (l) hl.appendChild(svgEl('path', {
-        d: routeD(l), fill: 'none', stroke: lineColor(l), 'stroke-width': 2.8,
-        'stroke-dasharray': '8 4', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
-      }));
-    }
+    if (g) g.innerHTML = '';
+    if (hl) hl.innerHTML = '';
   }
 
   /* ================= 元素拖动/缩放 ================= */
