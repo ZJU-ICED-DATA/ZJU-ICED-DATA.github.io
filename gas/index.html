@@ -29,6 +29,7 @@
       <div id="mapViewport" tabindex="0" aria-label="可滚动布置图，使用放大按钮查看细节">
         <div id="mapWrap"><svg id="canvas" viewBox="0 0 1000 820" xmlns="http://www.w3.org/2000/svg" aria-label="设备及气体标签位置"><rect width="1000" height="820" fill="#fff" /><g id="base"></g><g id="furn"></g><g id="lines"></g><g id="draft"></g><g id="hl"></g></svg><div id="markers"></div></div>
       </div>
+      <section id="gasPopover" hidden aria-label="设备关联气体"><div class="gas-popover-heading"><div><small id="gasPopoverKind"></small><h3 id="gasPopoverTitle"></h3></div><button id="closeGasPopover" aria-label="收起气体菜单">×</button></div><div id="gasPopoverBody"></div></section>
       <div class="legend"><span><i style="background:#3b74a8"></i>设备</span><span><i style="background:#d9822b"></i>独立气源</span><span><i style="background:#bfbfbf"></i>走廊</span><span><i style="background:#f59e0b"></i>关联位置</span><span class="map-help">关联气体已收起 · 点设备或气瓶柜展开</span></div>
       <div class="print-title">材 2-607 实验室布置与供气对应示意图</div>
     </section>
@@ -120,7 +121,6 @@
 
   <div class="modal" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle"><div class="box"><h3 id="publishTitle">核对本次变更</h3><p class="muted">草稿仅保留在本机。发布后共享页面将更新，通常约 1 分钟生效。</p><div id="changeSummary"></div><div id="changeList"></div><p id="publishError" role="alert"></p><details id="publishOptions"><summary>发布到共享页面</summary><p class="muted">填写仓库写入令牌。本次发布结束即清空，不写入网页或浏览器存储。</p><div class="f"><label for="publishToken">GitHub 写入令牌</label><input type="password" id="publishToken" autocomplete="off" /></div><button class="primary" id="publishConfirm">确认发布本次变更</button></details><div class="foot"><button id="backupFromReview">下载 JSON 备份</button><button id="publishCancel">继续编辑</button></div></div></div>
   <div class="modal" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle"><div class="box"><h3 id="importTitle">预览导入</h3><p class="muted">导入会替换当前草稿。可撤销，不会自动发布。</p><div id="importSummary"></div><div class="foot"><button class="primary" id="importConfirm">替换为此草稿</button><button id="importCancel">取消</button></div></div></div>
-  <section id="gasPopover" hidden aria-label="设备关联气体"><div class="gas-popover-heading"><div><small id="gasPopoverKind"></small><h3 id="gasPopoverTitle"></h3></div><button id="closeGasPopover" aria-label="收起气体菜单">×</button></div><div id="gasPopoverBody"></div></section>
   <input type="file" id="importFile" accept=".json,application/json" hidden />
   <div id="toast" role="status"></div>
 </body>
