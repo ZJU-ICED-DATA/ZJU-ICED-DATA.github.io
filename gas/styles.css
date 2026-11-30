@@ -114,11 +114,12 @@
 
 /* Visitor view and draft workspace. Values below affect presentation, never layout data. */
 [hidden]{display:none!important}
-#gasPopover{position:fixed;inset:auto;margin:0;width:300px;max-width:calc(100vw - 20px);padding:0;border:1px solid #bad1c2;border-radius:13px;background:#fff;color:var(--text);box-shadow:0 12px 42px #173e2c2d;overflow:hidden;max-height:380px}
+#gasPopover{display:none;position:fixed;z-index:80;inset:auto;margin:0;width:300px;max-width:calc(100vw - 20px);padding:0;border:1px solid #bad1c2;border-radius:13px;background:#fff;color:var(--text);box-shadow:0 12px 42px #173e2c2d;overflow:hidden;max-height:380px}
+#gasPopover.open{display:block}
 .gas-popover-heading{display:flex;align-items:start;justify-content:space-between;padding:14px 15px 12px;border-bottom:1px solid #e7eee8;gap:10px}.gas-popover-heading small{font-size:10px;color:#819389}.gas-popover-heading h3{font-size:16px;margin:5px 0 0}.gas-popover-heading button{border:0;padding:0 4px;font-size:22px;color:#7c8d83;background:transparent}
 #gasPopoverBody{padding:12px;overflow:auto;max-height:280px}#gasPopover .relation-cards{grid-template-columns:1fr}#gasPopover .relation-card{padding:11px 12px}#gasPopover .relation-card strong{font-size:14px}#gasPopover .relation-card span{font-size:10px}#gasPopover .relation-card small{display:block;font-size:10px;line-height:1.6}.gas-menu-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#f1f7f3;border:1px solid #dce9e0;padding:12px;color:#176a60;font-size:12px}.gas-menu-trigger span+span{font-size:10px;font-weight:400}.owner-note{font-size:11px;color:#7b8f82;line-height:1.7}.owner-note button{font-size:11px}
-@media(max-width:760px){#gasPopover{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:52dvh;border-radius:14px}#gasPopoverBody{max-height:calc(52dvh - 80px)}body.gas-popover-open #detailCard.selected{display:none}body:has(#detailCard.selected){padding-bottom:0}}
-@media print{#gasPopover{display:none!important}}
+@media(max-width:760px){#gasPopover.open{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:52dvh;border-radius:14px}#gasPopoverBody{max-height:calc(52dvh - 80px)}body.gas-popover-open #detailCard.selected{display:none}body:has(#detailCard.selected){padding-bottom:0}}
+@media print{#gasPopover.open{display:none!important}}
 :root{--bg:#f3f5f7;--accent:#176a60;--accent-d:#10584f;--text:#18312d;--muted:#687a76;--line:#dfe6e3}
 body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);font-size:14px}
 button,.button{font-size:12px;font-weight:550;border-radius:7px;padding:8px 11px;line-height:1.25}

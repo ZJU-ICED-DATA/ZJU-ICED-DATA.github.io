@@ -932,7 +932,7 @@
   }
   function clearSelection() { S.selEl = null; S.selLine = null; S.gasPopup = null; }
   function positionGasPopover() {
-    var popup = $('#gasPopover'); if (!popup.matches(':popover-open')) return;
+    var popup = $('#gasPopover'); if (popup.hidden) return;
     if (matchMedia('(max-width:760px)').matches) { popup.style.left = ''; popup.style.top = ''; return; }
     var rect = $('#canvas [data-eid="' + CSS.escape(S.gasPopup || '') + '"]');
     if (!rect) return;
@@ -946,7 +946,7 @@
   }
   function closeGasPopover(restoreFocus) {
     var id = S.gasPopup; S.gasPopup = null;
-    var popup = $('#gasPopover'); if (popup.matches(':popover-open')) popup.hidePopover();
+    var popup = $('#gasPopover'); popup.hidden = true; popup.classList.remove('open');
     document.body.classList.remove('gas-popover-open');
     if ($('#openGasMenu')) $('#openGasMenu').setAttribute('aria-expanded','false');
     if (restoreFocus && id) { var target = $('#canvas [data-eid="' + CSS.escape(id) + '"]'); if (target) target.focus({preventScroll:true}); }
@@ -972,7 +972,7 @@
     $$('#gasPopoverBody [data-line]').forEach(function (b) { b.onclick = function () { selectLine(b.dataset.line); }; });
     $$('#gasPopoverBody [data-el]').forEach(function (b) { b.onclick = function () { selectElement(b.dataset.el); }; });
     document.body.classList.add('gas-popover-open');
-    if (!popup.matches(':popover-open')) popup.showPopover();
+    popup.hidden = false; popup.classList.add('open');
     positionGasPopover(); requestAnimationFrame(positionGasPopover);
     if (focus) $('#closeGasPopover').focus({preventScroll:true});
   }
