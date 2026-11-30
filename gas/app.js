@@ -181,7 +181,7 @@
       box.setAttribute('data-eid', e.id);
       box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
       box.setAttribute('aria-label', e.name + ' · ' + e.id);
-      box.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectElement(e.id); } });
+      box.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectElement(e.id, true); } });
       /* 悬停提示（原生 title） */
       var ti = svgEl('title', {});
       ti.textContent = (e.name || e.id) + (e.type ? '（' + e.type + '）' : '');
@@ -817,8 +817,12 @@
     if ($('#shareSelection')) $('#shareSelection').onclick = shareSelection;
   }
 
-  function selectElement(id) {
-    var e = findEl(id); S.gasPopup = e && isDevice(e) && !S.editing ? id : null;
+  function selectElement(id, clearUnrelatedFilters) {
+    var e = findEl(id);
+    if (clearUnrelatedFilters && e && (!isDevice(e) || !elementMatches(e))) {
+      S.q = ''; S.gasFilter = ''; S.typeFilter = ''; $('#q').value = '';
+    }
+    S.gasPopup = e && isDevice(e) && !S.editing ? id : null;
     S.selEl = id; S.selLine = null; updateLink(); renderAll();
   }
   function selectLine(id) {
@@ -889,7 +893,7 @@
     $('#canvas').addEventListener('click', function (ev) {
       if (S.drag || S.placing || anyModalOpen() || Date.now() - S.lastDrag < 250) return;
       var t = ev.target.closest ? ev.target.closest('[data-eid]') : null;
-      if (t) { selectElement(t.getAttribute('data-eid')); return; }
+      if (t) { selectElement(t.getAttribute('data-eid'), true); return; }
       if (S.selEl || S.selLine) {
         clearSelection(); updateLink(); renderAll();
       }
