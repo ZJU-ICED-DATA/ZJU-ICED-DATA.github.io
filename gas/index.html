@@ -272,6 +272,21 @@
     { key: '门',     color: '#a3a3a3' },
     { key: '其他',   color: '#94a3b8' }
   ];
+  function shade(hex, k) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return hex;
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    r = Math.round(r * k); g = Math.round(g * k); b = Math.round(b * k);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+  function isNearWhite(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return true;
+    var n = parseInt(m[1], 16);
+    return ((n >> 16) & 255) > 240 && ((n >> 8) & 255) > 240 && (n & 255) > 240;
+  }
+
   function typeColor(t) {
     for (var i = 0; i < TYPES.length; i++) if (TYPES[i].key === t) return TYPES[i].color;
     return '#94a3b8';
@@ -371,24 +386,31 @@
         });
         cb.setAttribute('data-eid', e.id);
         g.appendChild(cb);
+        if (e.name && e.name.length <= 3) {
+          var zt = svgEl('text', {
+            x: (parseFloat(px(e.x)) + parseFloat(px(e.w)) / 2).toFixed(1),
+            y: (parseFloat(py(e.y)) + parseFloat(py(e.h)) / 2 + 4).toFixed(1),
+            'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700,
+            fill: '#5b6472', 'pointer-events': 'none'
+          });
+          zt.textContent = e.name;
+          g.appendChild(zt);
+        }
         return;
       }
 
+      var ec = e.color || null;
+      var fillC = ec || '#ffffff';
+      var strokeC = sel ? '#1d6fb8' : (ec && !isNearWhite(ec) ? shade(ec, 0.62) : c);
       var box = svgEl('rect', {
         x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
-        rx: 3, fill: sel ? '#eaf2fb' : '#ffffff',
-        'fill-opacity': '0.92',
-        stroke: sel ? '#1d6fb8' : c, 'stroke-width': sel ? 3 : 2
+        rx: 3, fill: fillC, 'fill-opacity': '1',
+        stroke: strokeC, 'stroke-width': sel ? 3 : 1.8
       });
       box.setAttribute('data-eid', e.id);
       g.appendChild(box);
 
-      /* 类型淡色底，贴近参考图的上色方式 */
-      g.appendChild(svgEl('rect', {
-        x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
-        rx: 3, fill: c, 'fill-opacity': e.type === '气瓶柜' ? '0.22' : '0.20',
-        stroke: 'none', 'pointer-events': 'none'
-      }));
+
 
       /* 类型色细条，保留分类识别 */
       if (parseFloat(px(e.w)) > 14) {
