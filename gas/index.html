@@ -157,7 +157,7 @@
       <span><i style="background:#d9822b"></i>气源端 / 气瓶柜</span>
       <span><i style="background:#3b74a8"></i>用气设备</span>
       <span><i style="background:#5f8fbf"></i>通风橱</span>
-      <span><i style="background:#d3d8de"></i>走廊</span>
+      <span><i style="background:#bfbfbf"></i>走廊</span>
     </div>
   </section>
 
@@ -367,7 +367,7 @@
       if (e.type === '走廊') {
         var cb = svgEl('rect', {
           x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
-          fill: '#d3d8de', stroke: 'none'
+          fill: '#bfbfbf', stroke: 'none'
         });
         cb.setAttribute('data-eid', e.id);
         g.appendChild(cb);
@@ -410,21 +410,20 @@
         return wsum * size;
       }
 
-      var inside = bw >= 42 && bh >= 16;
-      var fs = 10.5;
+      var inside = bw >= 26 && bh >= 9;
+      var fs = inside ? Math.min(10.5, Math.max(6, bh - 3.2)) : 8.5;
       var shown = name;
+
       if (inside) {
-        while (fs > 7 && (emWidth(name, fs) > bw - 12 || fs > bh - 4)) fs -= 0.5;
-        if (emWidth(name, fs) > bw - 12) {
-          while (shown.length > 1 && emWidth(shown + '…', fs) > bw - 12) shown = shown.slice(0, -1);
+        while (fs > 5.5 && emWidth(name, fs) > bw - 8) fs -= 0.4;
+        if (emWidth(name, fs) > bw - 8) {
+          while (shown.length > 1 && emWidth(shown + '…', fs) > bw - 8) shown = shown.slice(0, -1);
           shown = shown + '…';
         }
-      } else {
-        fs = 9;
       }
 
-      var tx = bw / 2 + (bw > 14 ? 1.5 : 0);
-      var ty = inside ? (bh / 2 + fs * 0.34) : -4;
+      var tx = bw / 2;
+      var ty = inside ? (bh / 2 + fs * 0.35) : -3.5;
 
       var tEl = svgEl('text', {
         x: (parseFloat(px(e.x)) + tx).toFixed(1),
