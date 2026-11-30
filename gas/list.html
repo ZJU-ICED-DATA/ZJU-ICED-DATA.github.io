@@ -102,7 +102,7 @@
 (function () {
   'use strict';
   var DATA_URL = 'data.json';
-  var S = { lines: [], elements: {}, q: '', group: 'gas' };
+  var S = { lines: [], elements: {}, q: '', group: 'gas', updatedAt: '' };
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -134,6 +134,15 @@
     return l.gas || '（未命名）';
   }
 
+  function fmtWhen(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    function p(n) { return (n < 10 ? '0' + n : '' + n); }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
   function render() {
     var rows = rowsFiltered();
     var gases = {};
@@ -147,11 +156,13 @@
       '<div class="stat"><b>' + rows.length + '</b>条气路</div>' +
       '<div class="stat"><b>' + Object.keys(gases).length + '</b>种气体</div>' +
       '<div class="stat"><b>' + Object.keys(users).length + '</b>个用气设备</div>' +
-      '<div class="stat">高压 <b>' + high + '</b>　低压 <b>' + low + '</b></div>';
+      '<div class="stat">高压 <b>' + high + '</b>　低压 <b>' + low + '</b></div>' +
+      '<div class="stat">数据更新于 <b style="font-size:12.5px">' + fmtWhen(S.updatedAt) + '</b></div>';
 
     var now = new Date();
     $('#printMeta').textContent = '共 ' + rows.length + ' 条气路 · 高压 ' + high + ' / 低压 ' + low +
-      ' · 生成于 ' + now.toLocaleDateString('zh-CN') + ' ' + now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      ' · 数据更新于 ' + fmtWhen(S.updatedAt) +
+      ' · 打印于 ' + now.toLocaleDateString('zh-CN') + ' ' + now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
 
     if (!rows.length) { $('#table').innerHTML = '<div class="empty">没有匹配的气路</div>'; return; }
 
@@ -201,6 +212,7 @@
       var r = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
       var j = await r.json();
       S.lines = Array.isArray(j.lines) ? j.lines : [];
+      S.updatedAt = j.updatedAt || '';
       S.elements = {};
       (Array.isArray(j.elements) ? j.elements : []).forEach(function (e) { S.elements[e.id] = e; });
     } catch (e) {
