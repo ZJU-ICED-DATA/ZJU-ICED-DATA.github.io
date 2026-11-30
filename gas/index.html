@@ -262,11 +262,12 @@
   var VBW = 1000, VBH = 820;
 
   var TYPES = [
-    { key: '通风柜', color: '#8b5cf6' },
-    { key: '气瓶柜', color: '#f59e0b' },
-    { key: '用气端', color: '#0ea5e9' },
+    { key: '气瓶柜', color: '#d9822b' },
+    { key: '用气端', color: '#3b74a8' },
+    { key: '通风柜', color: '#5f8fbf' },
+    { key: '手套箱', color: '#4a6fa5' },
+    { key: '走廊',   color: '#aab3bd' },
     { key: '实验台', color: '#10b981' },
-    { key: '手套箱', color: '#64748b' },
     { key: '水槽',   color: '#06b6d4' },
     { key: '门',     color: '#a3a3a3' },
     { key: '其他',   color: '#94a3b8' }
@@ -353,18 +354,41 @@
     if (!g) return;
     g.innerHTML = '';
 
-    S.elements.forEach(function (e) {
+    /* 走廊等背景元素先画 */
+    var ordered = S.elements.slice().sort(function (a, b) {
+      var ra = a.type === '走廊' ? 0 : 1, rb = b.type === '走廊' ? 0 : 1;
+      return ra - rb;
+    });
+
+    ordered.forEach(function (e) {
       var c = typeColor(e.type);
       var sel = S.selEl === e.id;
 
-      /* 主体：白底 + 加粗描边（参考图风格） */
+      if (e.type === '走廊') {
+        var cb = svgEl('rect', {
+          x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
+          fill: '#d3d8de', stroke: 'none'
+        });
+        cb.setAttribute('data-eid', e.id);
+        g.appendChild(cb);
+        return;
+      }
+
       var box = svgEl('rect', {
         x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
-        rx: 3, fill: sel ? '#f3f8ff' : '#ffffff',
-        stroke: sel ? '#1d6fb8' : c, 'stroke-width': sel ? 3 : 2.2
+        rx: 3, fill: sel ? '#eaf2fb' : '#ffffff',
+        'fill-opacity': '0.92',
+        stroke: sel ? '#1d6fb8' : c, 'stroke-width': sel ? 3 : 2
       });
       box.setAttribute('data-eid', e.id);
       g.appendChild(box);
+
+      /* 类型淡色底，贴近参考图的上色方式 */
+      g.appendChild(svgEl('rect', {
+        x: px(e.x), y: py(e.y), width: px(e.w), height: py(e.h),
+        rx: 3, fill: c, 'fill-opacity': e.type === '气瓶柜' ? '0.22' : '0.20',
+        stroke: 'none', 'pointer-events': 'none'
+      }));
 
       /* 类型色细条，保留分类识别 */
       if (parseFloat(px(e.w)) > 14) {
