@@ -3,79 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>DFT 算力监控 · 96核 · 112核 · 4090×8</title>
+  <title>DFT 算力监控</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-elev: #111827;
-      --card: #151e31;
-      --card-2: #1b263d;
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #090d16;
+      --bg-grid: rgba(148, 163, 184, 0.045);
+      --bg-elev: rgba(13, 19, 32, 0.88);
+      --card: #0f1626;
+      --card-2: #151f34;
+      --card-hover: #1a2640;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
-      --muted: #94a3b8;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb4;
       --subtle: #64748b;
+
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.30);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.32);
       --blue: #38bdf8;
       --blue-bg: rgba(56, 189, 248, 0.14);
+      --blue-border: rgba(56, 189, 248, 0.30);
       --red: #f43f5e;
-      --red-bg: rgba(244, 63, 94, 0.15);
-      --purple: #a78bfa;
-      --purple-bg: rgba(167, 139, 250, 0.14);
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(244, 63, 94, 0.34);
+
       --accent: #38bdf8;
+      --track: rgba(148, 163, 184, 0.14);
       --radius: 14px;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     }
 
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-elev: #ffffff;
+      --bg: #f3f6fa;
+      --bg-grid: rgba(15, 23, 42, 0.035);
+      --bg-elev: rgba(255, 255, 255, 0.90);
       --card: #ffffff;
       --card-2: #f8fafc;
-      --border: rgba(15, 23, 42, 0.10);
+      --card-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
       --text: #0f172a;
+      --text-secondary: #334155;
       --muted: #475569;
       --subtle: #64748b;
+
       --green: #059669;
-      --green-bg: rgba(5, 150, 105, 0.12);
+      --green-bg: rgba(5, 150, 105, 0.10);
+      --green-border: rgba(5, 150, 105, 0.24);
       --amber: #d97706;
-      --amber-bg: rgba(217, 119, 6, 0.12);
+      --amber-bg: rgba(217, 119, 6, 0.10);
+      --amber-border: rgba(217, 119, 6, 0.26);
       --blue: #0284c7;
-      --blue-bg: rgba(2, 132, 199, 0.11);
+      --blue-bg: rgba(2, 132, 199, 0.10);
+      --blue-border: rgba(2, 132, 199, 0.24);
       --red: #e11d48;
-      --red-bg: rgba(225, 29, 72, 0.11);
-      --purple: #7c3aed;
-      --purple-bg: rgba(124, 58, 237, 0.11);
+      --red-bg: rgba(225, 29, 72, 0.09);
+      --red-border: rgba(225, 29, 72, 0.26);
+
       --accent: #0284c7;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --track: rgba(15, 23, 42, 0.09);
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--text);
       font-family: var(--sans);
       font-size: 14px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: inline-block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg-elev);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: max(10px, env(safe-area-inset-top)) 14px 10px;
     }
@@ -88,9 +137,10 @@
       gap: 10px;
     }
     .brand {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      min-width: 0;
+      gap: 2px;
     }
     .brand-title {
       font-size: 16px;
@@ -98,7 +148,7 @@
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       white-space: nowrap;
     }
     .live-dot {
@@ -106,18 +156,27 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 3px var(--green-bg);
+      box-shadow: 0 0 0 3px var(--green-bg), 0 0 10px var(--green);
       flex: none;
     }
-    .brand-sub {
+    .live-dot.warn {
+      background: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-bg), 0 0 10px var(--amber);
+    }
+    .live-dot.dead {
+      background: var(--red);
+      box-shadow: 0 0 0 3px var(--red-bg), 0 0 10px var(--red);
+    }
+    .brand-meta {
       font-size: 11px;
       color: var(--muted);
       font-family: var(--mono);
-      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .top-actions {
       display: flex;
       align-items: center;
@@ -129,110 +188,171 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      height: 36px;
+      height: 38px;
+      min-width: 38px;
       padding: 0 11px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover {
+      background: var(--card-2);
+      border-color: var(--border-strong);
     }
     .icon-btn:active { transform: scale(0.96); }
-    .icon-btn:hover { border-color: var(--accent); }
-    .icon-btn.spinning .spin-icon { animation: spin 0.8s linear infinite; }
+    .icon-btn.icon-only { padding: 0; width: 38px; }
+    .icon-btn.spinning .spin-icon { animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 14px max(28px, env(safe-area-inset-bottom));
+      padding: 12px 14px max(32px, env(safe-area-inset-bottom));
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+    /* Alert Banner (conditional) */
+    .alert-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 600;
       margin-bottom: 12px;
+      line-height: 1.45;
     }
-    .kpi {
+    .alert-banner.show { display: flex; }
+    .alert-banner.crit {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .alert-banner .svg-icon { margin-top: 1px; }
+    .alert-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    /* Compact 3-column Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
+      border-radius: var(--radius);
       box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 12px;
     }
-    .kpi-val {
-      font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
+    .sum-cell {
+      padding: 11px 12px;
+      position: relative;
+      min-width: 0;
     }
-    .kpi-label {
+    .sum-cell + .sum-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: var(--border);
+    }
+    .sum-label {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sum-val {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) {
+      .sum-cell { padding: 13px 16px; }
+      .sum-val { font-size: 20px; }
     }
     .c-green { color: var(--green); }
     .c-amber { color: var(--amber); }
     .c-blue { color: var(--blue); }
     .c-red { color: var(--red); }
-    .c-purple { color: var(--purple); }
+    .c-muted { color: var(--muted); font-weight: 500; }
 
-    /* Segmented Machine Switcher */
+    /* Segmented Machine Switcher (Single-row + Sliding Capsule) */
     .seg-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 999px;
       padding: 4px;
-      gap: 4px;
+      gap: 2px;
       margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .seg-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.30);
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), width 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+    }
+    [data-theme="light"] .seg-pill {
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.24);
     }
     .seg-btn {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 0;
+      min-width: 0;
       appearance: none;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: clamp(11px, 2.9vw, 13px);
       font-weight: 600;
       height: 36px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      padding: 0 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.22s ease;
+    }
+    .seg-btn:hover:not(.active) {
+      color: var(--text);
     }
     .seg-btn.active {
-      background: var(--accent);
-      color: #0b1120;
+      color: #06101d;
     }
     [data-theme="light"] .seg-btn.active {
       color: #ffffff;
-    }
-
-    /* Section Header */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 16px 2px 10px;
-    }
-    .sec-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.01em;
-    }
-    .sec-meta {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--mono);
     }
 
     /* Machines Grid */
@@ -241,10 +361,8 @@
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 820px) {
-      .machines-grid.two-col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    @media (min-width: 840px) {
+      .machines-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .card {
@@ -253,161 +371,172 @@
       border-radius: var(--radius);
       padding: 14px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
+    /* Machine Header */
     .m-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
     }
-    .m-title-row {
+    .m-left {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .m-tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 13px;
       font-weight: 700;
       background: var(--blue-bg);
       color: var(--blue);
-      font-family: var(--mono);
-    }
-    .m-id {
-      font-size: 14px;
-      font-weight: 700;
+      border: 1px solid var(--blue-border);
       font-family: var(--mono);
     }
     .m-hb {
       font-size: 11px;
       color: var(--muted);
       font-family: var(--mono);
-      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
     .m-hb.stale { color: var(--amber); font-weight: 600; }
     .m-hb.dead { color: var(--red); font-weight: 600; }
 
-    .m-badges {
-      display: flex;
-      gap: 6px;
-      flex: none;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .m-badges { display: flex; gap: 6px; flex: none; }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
-    .pill-green { background: var(--green-bg); color: var(--green); }
-    .pill-amber { background: var(--amber-bg); color: var(--amber); }
-    .pill-blue { background: var(--blue-bg); color: var(--blue); }
-    .pill-red { background: var(--red-bg); color: var(--red); }
-    .pill-purple { background: var(--purple-bg); color: var(--purple); }
-    .pill-muted { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+    .pill-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+    .pill-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .pill-muted { background: var(--card-2); color: var(--muted); border-color: var(--border); }
 
-    /* Resource Meters */
-    .meters {
+    /* Compact ETA Row (flat, no heavy double boxes) */
+    .eta-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-    .meter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 12px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 9px;
+      border-radius: var(--radius-sm);
     }
-    .meter-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+    .eta-col { min-width: 0; }
+    .eta-col + .eta-col {
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+    .eta-title {
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 2px;
     }
-    .meter-num {
+    .eta-main {
       font-family: var(--mono);
+      font-size: 15px;
       font-weight: 700;
-      font-size: 12px;
+      font-variant-numeric: tabular-nums;
       color: var(--text);
-    }
-    .bar-track {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      line-height: 1.25;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--blue);
-      transition: width 0.3s ease;
-    }
-    .bar-fill.ok { background: var(--green); }
-    .bar-fill.warn { background: var(--amber); }
-    .bar-fill.crit { background: var(--red); }
-    .meter-sub {
-      font-size: 10px;
+    .eta-sub {
+      font-size: 11px;
       color: var(--subtle);
       font-family: var(--mono);
-      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Alert strip */
-    .alert-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-bottom: 10px;
+    /* Visual Telemetry Meters (CPU / Mem / Disk) */
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
-    .alert-box.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); }
-    .alert-box.critical { background: var(--red-bg); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+    .meter {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .meter-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-label { color: var(--muted); }
+    .meter-val { font-weight: 700; color: var(--text-secondary); }
+    .meter-val.warn { color: var(--amber); }
+    .meter-val.crit { color: var(--red); }
+    .meter-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 0.3s ease;
+    }
+    .meter-fill.ok { background: var(--green); }
+    .meter-fill.warn { background: var(--amber); }
+    .meter-fill.crit { background: var(--red); }
+    .meter-sub {
+      font-size: 10px;
+      color: var(--subtle);
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     /* Slurm Queue List */
-    .queue-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 4px 0 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
     .job-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .job-item {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-left: 3px solid var(--subtle);
-      border-radius: 10px;
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border-radius: 9px;
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .job-item:hover { background: var(--card-hover); }
     .job-item.RUNNING { border-left-color: var(--green); }
     .job-item.PENDING { border-left-color: var(--amber); }
     .job-row-1 {
@@ -418,112 +547,129 @@
     }
     .job-name {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
       word-break: break-all;
+      color: var(--text);
     }
     .job-row-2 {
+      margin-top: 5px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 10px;
       font-size: 11px;
       color: var(--muted);
       font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
     }
-    .job-id-chip {
-      background: rgba(148, 163, 184, 0.14);
+    .job-id-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
       padding: 1px 6px;
       border-radius: 5px;
-      cursor: pointer;
-      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
-    .job-id-chip:active { opacity: 0.7; }
+    .job-id-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .job-id-btn .svg-icon { width: 11px; height: 11px; }
+    .job-eta {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .job-eta.overtime { color: var(--amber); }
+
     .empty-msg {
-      padding: 14px;
+      padding: 14px 12px;
       text-align: center;
       color: var(--subtle);
       font-size: 12px;
       background: var(--card-2);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px dashed var(--border);
     }
 
-    .watcher-meta {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 2px 10px;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sec-count {
+      font-family: var(--mono);
       font-size: 11px;
       color: var(--muted);
-      font-family: var(--mono);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
+      font-weight: 600;
     }
-
-    /* Project Filter Controls */
-    .filter-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    @media (min-width: 640px) {
-      .filter-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-    .chip-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .chip-scroll::-webkit-scrollbar { display: none; }
-    .chip {
-      appearance: none;
-      border: 1px solid var(--border);
+    .filter-pills {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
       background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .chip-pill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), width 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+    }
+    .chip {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
       color: var(--muted);
-      padding: 6px 11px;
+      height: 28px;
+      padding: 0 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
       white-space: nowrap;
-      flex: none;
+      transition: color 0.2s ease;
+    }
+    .chip:hover:not(.active) {
+      color: var(--text);
     }
     .chip.active {
-      background: var(--blue-bg);
       color: var(--blue);
-      border-color: color-mix(in srgb, var(--blue) 45%, transparent);
-    }
-    .search-input {
-      width: 100%;
-      max-width: 280px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 0 12px;
-      font-size: 13px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    @media (max-width: 639px) {
-      .search-input { max-width: none; }
     }
 
     /* Project Cards */
     .projects-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .proj-card {
       background: var(--card);
@@ -531,15 +677,22 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
     }
+    .proj-card:hover { border-color: var(--border-strong); }
     .proj-summary {
-      padding: 13px 14px;
-      cursor: pointer;
-      user-select: none;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 12px 14px;
+      display: block;
     }
     .proj-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
@@ -550,22 +703,33 @@
       flex-wrap: wrap;
       min-width: 0;
     }
+    .proj-m-tag {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+    }
     .proj-name {
       font-size: 14px;
       font-weight: 700;
-      word-break: break-word;
+      color: var(--text);
     }
     .proj-pct {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--text);
+      font-variant-numeric: tabular-nums;
       flex: none;
+      color: var(--text-secondary);
     }
     .proj-bar {
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
+      background: var(--track);
       overflow: hidden;
       margin: 9px 0 8px;
       display: flex;
@@ -573,57 +737,50 @@
     .seg-done { background: var(--green); }
     .seg-run { background: var(--blue); }
     .seg-q { background: var(--amber); }
-    .seg-fail { background: var(--red); }
 
-    .proj-counts {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-    }
     .proj-foot {
-      margin-top: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 11px;
-      color: var(--subtle);
+      color: var(--muted);
       font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
     }
+    .proj-toggle-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+    }
+    .proj-toggle-hint .svg-icon {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+    .proj-card.open .proj-toggle-hint .svg-icon {
+      transform: rotate(180deg);
+    }
+
     .proj-body {
       display: none;
       border-top: 1px solid var(--border);
       background: var(--card-2);
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
     .proj-card.open .proj-body { display: block; }
-    .handoff-box {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 10px;
-      margin-bottom: 10px;
-      line-height: 1.5;
-      word-break: break-word;
-    }
     .task-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .task-row {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .task-row-1 {
+      border-radius: 8px;
+      padding: 7px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -632,47 +789,47 @@
     .task-id {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       word-break: break-all;
-    }
-    .task-desc {
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-word;
+      color: var(--text-secondary);
     }
     .more-btn {
       margin-top: 8px;
       width: 100%;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .more-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--blue-border);
     }
 
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px);
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid rgba(148, 163, 184, 0.28);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 90;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer {
       margin-top: 22px;
@@ -681,63 +838,83 @@
       color: var(--subtle);
       font-family: var(--mono);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-title"><span class="live-dot" id="liveDot"></span>DFT 算力监控</div>
-        <div class="brand-sub" id="genTime">正在加载数据...</div>
+        <div class="brand-title">
+          <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+          <span>DFT 算力监控</span>
+        </div>
+        <div class="brand-meta" id="updatedAt">正在同步数据…</div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题">◐</button>
-        <button class="icon-btn" id="refreshBtn" type="button">
-          <span class="spin-icon">↻</span>刷新
+        <button class="icon-btn icon-only" id="themeBtn" type="button" aria-label="切换浅色/深色主题" title="切换主题">
+          <svg class="svg-icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="刷新数据">
+          <svg class="svg-icon spin-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+          <span>刷新</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="kpi-grid" id="kpiGrid"></section>
+    <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div class="alert-items" id="alertItems"></div>
+    </div>
+
+    <section class="summary-strip" id="summaryStrip" aria-label="全局概览"></section>
 
     <nav class="seg-bar" id="machineTabs" aria-label="切换机器">
+      <div class="seg-pill" id="machinePill" aria-hidden="true"></div>
       <button class="seg-btn active" data-machine="all" type="button">全部节点</button>
-      <button class="seg-btn" data-machine="epyc-9654-96c" type="button">96核 EPYC</button>
-      <button class="seg-btn" data-machine="epyc-9654-96c-2" type="button">96核 EPYC-2</button>
-      <button class="seg-btn" data-machine="xeon-8480l-112c" type="button">112核 Xeon</button>
-      <button class="seg-btn" data-machine="rtx4090-gpu-8x" type="button">4090×8 GPU</button>
+      <button class="seg-btn" data-machine="epyc-9654-96c" type="button">96核-1</button>
+      <button class="seg-btn" data-machine="epyc-9654-96c-2" type="button">96核-2</button>
+      <button class="seg-btn" data-machine="xeon-8480l-112c" type="button">112核</button>
+      <button class="seg-btn" data-machine="rtx4090-gpu-8x" type="button">4090×8</button>
     </nav>
 
-    <div class="sec-head">
-      <div class="sec-title">实时队列与节点负载</div>
-      <div class="sec-meta" id="queueMeta"></div>
-    </div>
-    <section class="machines-grid two-col" id="machinesGrid"></section>
+    <section class="machines-grid two-col" id="machinesGrid" aria-label="算力节点状态"></section>
 
     <div class="sec-head">
-      <div class="sec-title">项目进度与剩余任务</div>
-      <div class="sec-meta" id="projMeta"></div>
-    </div>
-
-    <div class="filter-row">
-      <div class="chip-scroll" id="projFilters">
-        <button class="chip active" data-filter="active" type="button">活跃项目</button>
-        <button class="chip" data-filter="running" type="button">运行中</button>
-        <button class="chip" data-filter="remaining" type="button">有剩余</button>
-        <button class="chip" data-filter="failed" type="button">有失败</button>
-        <button class="chip" data-filter="all" type="button">全部项目</button>
+      <div class="sec-title">
+        <span>项目进度</span>
+        <span class="sec-count" id="projCount"></span>
       </div>
-      <input class="search-input" id="searchInput" type="search" placeholder="搜索项目 / 任务名 / JobID..." autocomplete="off" />
+      <div class="filter-pills" id="projFilters" role="group" aria-label="项目筛选">
+        <div class="chip-pill" id="filterPill" aria-hidden="true"></div>
+        <button class="chip active" data-filter="active" type="button">活跃</button>
+        <button class="chip" data-filter="all" type="button">全部</button>
+      </div>
     </div>
+    <section class="projects-list" id="projectsList" aria-label="项目任务列表"></section>
 
-    <section class="projects-list" id="projectsList"></section>
-
-    <footer id="footerInfo">dft-control-hub · 自动同步自 96核 / 112核 / 4090×8 心跳与 PLANNED.json</footer>
+    <footer id="footerInfo">ETA 结合实测吞吐率、作业类型与依赖链估算</footer>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./data.js"></script>
   <script>
@@ -746,20 +923,22 @@
         data: window.__DFT_HUB_DATA__ || null,
         machine: "all",
         filter: "active",
-        query: "",
         openProjects: new Set(),
         expandedLimits: new Map(),
       };
 
       const BUCKET_LABELS = {
-        running: { text: "运行中", cls: "pill-green" },
-        queued: { text: "排队中", cls: "pill-amber" },
+        running: { text: "运行", cls: "pill-green" },
+        queued: { text: "排队", cls: "pill-amber" },
         todo: { text: "待办", cls: "pill-blue" },
         failed: { text: "失败", cls: "pill-red" },
-        paused: { text: "暂停", cls: "pill-purple" },
-        done: { text: "完成", cls: "pill-muted" },
-        cancelled: { text: "取消", cls: "pill-muted" },
+        paused: { text: "暂停", cls: "pill-muted" },
       };
+
+      const ICON_COPY = `<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+      const ICON_CHEVRON = `<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+      const ICON_SUN = `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>`;
+      const ICON_MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
 
       function esc(str) {
         return String(str == null ? "" : str)
@@ -775,112 +954,167 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove("show"), 1800);
+        el._timer = setTimeout(() => el.classList.remove("show"), 1600);
       }
 
       function formatAge(utcStr) {
-        if (!utcStr) return { text: "未知", cls: "dead" };
+        if (!utcStr) return { text: "无心跳", cls: "dead", level: 2 };
         const ts = Date.parse(utcStr);
-        if (Number.isNaN(ts)) return { text: utcStr, cls: "" };
+        if (Number.isNaN(ts)) return { text: "", cls: "", level: 0 };
         const diffMin = Math.round((Date.now() - ts) / 60000);
-        if (diffMin < 0) return { text: "刚刚", cls: "" };
-        if (diffMin < 60) return { text: diffMin <= 1 ? "刚刚" : `${diffMin} 分钟前`, cls: "" };
+        if (diffMin <= 1) return { text: "刚刚", cls: "", level: 0 };
+        if (diffMin < 60) return { text: `${diffMin}m前`, cls: "", level: 0 };
         const h = Math.floor(diffMin / 60);
-        const m = diffMin % 60;
-        if (h < 24) return { text: `${h}h${m ? m + "m" : ""}前`, cls: h >= 2 ? "stale" : "" };
-        const d = Math.floor(h / 24);
-        return { text: `${d} 天前`, cls: "dead" };
-      }
-
-      function barLevel(pct, warnAt, critAt) {
-        if (pct == null) return "";
-        if (pct >= critAt) return "crit";
-        if (pct >= warnAt) return "warn";
-        return "ok";
+        if (h < 24) return { text: `${h}h前`, cls: h >= 2 ? "stale" : "", level: h >= 2 ? 1 : 0 };
+        return { text: `${Math.floor(h / 24)}天前`, cls: "dead", level: 2 };
       }
 
       function getFilteredMachines() {
-        if (!state.data) return [];
-        const all = state.data.machines || [];
-        if (state.machine === "all") return all;
-        return all.filter((m) => m.machine_id === state.machine);
+        const all = (state.data && state.data.machines) || [];
+        return state.machine === "all" ? all : all.filter((m) => m.machine_id === state.machine);
       }
 
       function getFilteredProjects() {
-        if (!state.data) return [];
-        let list = (state.data.projects || []).filter((p) => !p.is_empty);
-        if (state.machine !== "all") {
-          list = list.filter((p) => p.machine_id === state.machine);
-        }
-        if (state.filter === "active") {
-          list = list.filter((p) => p.has_work);
-        } else if (state.filter === "running") {
-          list = list.filter((p) => (p.counts && p.counts.running > 0));
-        } else if (state.filter === "remaining") {
-          list = list.filter((p) => p.remaining_count > 0);
-        } else if (state.filter === "failed") {
-          list = list.filter((p) => (p.counts && p.counts.failed > 0));
-        }
-        const q = state.query.trim().toLowerCase();
-        if (q) {
-          list = list.filter((p) => {
-            if ((p.name || "").toLowerCase().includes(q) || (p.slug || "").toLowerCase().includes(q)) return true;
-            return (p.remaining_tasks || []).some((t) =>
-              (t.id || "").toLowerCase().includes(q) ||
-              (t.name || "").toLowerCase().includes(q) ||
-              (t.job || "").toLowerCase().includes(q) ||
-              (t.desc || "").toLowerCase().includes(q)
-            );
-          });
-        }
+        let list = ((state.data && state.data.projects) || []).filter((p) => !p.is_empty);
+        if (state.machine !== "all") list = list.filter((p) => p.machine_id === state.machine);
+        if (state.filter === "active") list = list.filter((p) => p.remaining_count > 0);
         return list;
       }
 
-      function renderKPIs(machines, allProjects) {
-        const scopedProjs = state.machine === "all"
+      function pickLatestEta(machines, keyIso, keyLabel, fallback) {
+        let bestIso = "";
+        let bestLabel = fallback;
+        for (const m of machines) {
+          const iso = m.eta && m.eta[keyIso];
+          if (iso && (!bestIso || iso > bestIso)) {
+            bestIso = iso;
+            bestLabel = m.eta[keyLabel] || fallback;
+          }
+        }
+        return bestLabel;
+      }
+
+      function renderHeaderMetaAndAlerts(allMachines, allProjects) {
+        const updatedEl = document.getElementById("updatedAt");
+        const dotEl = document.getElementById("liveDot");
+        const bannerEl = document.getElementById("alertBanner");
+        const itemsEl = document.getElementById("alertItems");
+
+        const cst = (state.data && state.data.generated_cst) || "";
+        const age = formatAge(state.data && state.data.generated_utc);
+        if (cst) {
+          const shortTime = cst.slice(5, 16);
+          updatedEl.textContent = `更新 ${shortTime}${age.text ? ` (${age.text})` : ""}`;
+        } else {
+          updatedEl.textContent = "等待数据同步";
+        }
+
+        const alerts = [];
+        let maxLevel = 0;
+
+        for (const m of allMachines) {
+          const mAge = formatAge(m.timestamp_utc);
+          if (mAge.level >= 2) {
+            alerts.push(`${m.short_label} 心跳失联 (${mAge.text})`);
+            maxLevel = Math.max(maxLevel, 2);
+          } else if (mAge.level === 1) {
+            alerts.push(`${m.short_label} 心跳延迟 (${mAge.text})`);
+            maxLevel = Math.max(maxLevel, 1);
+          }
+          const diskPct = m.disk && m.disk.use_pct;
+          if (diskPct != null && diskPct >= 90) {
+            alerts.push(`${m.short_label} 磁盘 ${diskPct}%`);
+            maxLevel = Math.max(maxLevel, 2);
+          }
+        }
+
+        const failedCount = (state.data && state.data.summary && state.data.summary.total_failed_tasks) ||
+          allProjects.reduce((acc, p) => acc + ((p.counts && p.counts.failed) || 0), 0);
+        if (failedCount > 0) {
+          alerts.push(`${failedCount} 项任务失败`);
+          maxLevel = Math.max(maxLevel, 1);
+        }
+
+        dotEl.className = "live-dot" + (maxLevel === 2 ? " dead" : (maxLevel === 1 ? " warn" : ""));
+
+        if (alerts.length) {
+          itemsEl.innerHTML = alerts.map((a) => `<span>${esc(a)}</span>`).join("");
+          bannerEl.className = "alert-banner show" + (maxLevel === 2 ? " crit" : "");
+        } else {
+          bannerEl.className = "alert-banner";
+          itemsEl.innerHTML = "";
+        }
+      }
+
+      function renderSummary(machines, allProjects) {
+        const scoped = state.machine === "all"
           ? allProjects
           : allProjects.filter((p) => p.machine_id === state.machine);
         const runJobs = machines.reduce((a, m) => a + (m.queue.running_count || 0), 0);
         const pdJobs = machines.reduce((a, m) => a + (m.queue.pending_count || 0), 0);
-        const remTasks = scopedProjs.reduce((a, p) => a + (p.remaining_count || 0), 0);
-        const failTasks = scopedProjs.reduce((a, p) => a + ((p.counts && p.counts.failed) || 0), 0);
+        const remTasks = scoped.reduce((a, p) => a + (p.remaining_count || 0), 0);
+        const allEta = pickLatestEta(machines, "all_eta_iso", "all_eta_label", "已完成");
 
-        document.getElementById("kpiGrid").innerHTML = `
-          <div class="kpi"><div class="kpi-val c-green">${runJobs}</div><div class="kpi-label">运行中作业</div></div>
-          <div class="kpi"><div class="kpi-val c-amber">${pdJobs}</div><div class="kpi-label">排队中作业</div></div>
-          <div class="kpi"><div class="kpi-val c-blue">${remTasks}</div><div class="kpi-label">剩余任务</div></div>
-          <div class="kpi"><div class="kpi-val ${failTasks > 0 ? "c-red" : ""}">${failTasks}</div><div class="kpi-label">失败/异常</div></div>
+        document.getElementById("summaryStrip").innerHTML = `
+          <div class="sum-cell">
+            <div class="sum-label">运行 / 排队</div>
+            <div class="sum-val"><span class="c-green">${runJobs}</span> <span class="c-muted">/</span> <span class="c-amber">${pdJobs}</span></div>
+          </div>
+          <div class="sum-cell">
+            <div class="sum-label">剩余总任务</div>
+            <div class="sum-val c-blue">${remTasks}</div>
+          </div>
+          <div class="sum-cell">
+            <div class="sum-label">全部预计完成</div>
+            <div class="sum-val">${esc(allEta)}</div>
+          </div>
+        `;
+      }
+
+      function meterHtml(label, pct, subText, warnAt, critAt) {
+        const hasVal = pct != null && !Number.isNaN(Number(pct));
+        const clamped = hasVal ? Math.max(0, Math.min(100, Number(pct))) : 0;
+        let cls = "ok";
+        if (hasVal && clamped >= critAt) cls = "crit";
+        else if (hasVal && clamped >= warnAt) cls = "warn";
+        return `
+          <div class="meter">
+            <div class="meter-top">
+              <span class="meter-label">${esc(label)}</span>
+              <span class="meter-val ${cls === "ok" ? "" : cls}">${hasVal ? clamped + "%" : "-"}</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill ${cls}" style="width:${clamped}%"></div>
+            </div>
+            ${subText ? `<div class="meter-sub">${esc(subText)}</div>` : ""}
+          </div>
         `;
       }
 
       function renderMachines(machines) {
         const grid = document.getElementById("machinesGrid");
         grid.className = "machines-grid" + (machines.length > 1 ? " two-col" : "");
-        const totalJobs = machines.reduce((a, m) => a + m.queue.total_count, 0);
-        document.getElementById("queueMeta").textContent = `${machines.length} 台节点 · ${totalJobs} 个队列作业`;
 
         grid.innerHTML = machines.map((m) => {
           const q = m.queue;
+          const eta = m.eta || {};
           const sys = m.system || {};
           const disk = m.disk || {};
           const age = formatAge(m.timestamp_utc);
+          const hbShort = (m.timestamp_local || "").slice(11, 16) || "-";
 
-          const cpuPct = sys.cpu_busy;
-          const memPct = sys.mem_used_pct;
-          const diskPct = disk.use_pct;
-          const load1 = (sys.load_avg && sys.load_avg.length) ? sys.load_avg[0].toFixed(1) : "-";
-
-          const alertsHtml = (m.alerts || []).map((al) => `
-            <div class="alert-box ${esc(al.level)}">
-              <span>${al.level === "critical" ? "🔴" : "🟡"}</span>
-              <span>${esc(al.msg)}</span>
-            </div>
-          `).join("");
+          const memSub = sys.mem_avail_gib != null ? `余 ${sys.mem_avail_gib}G` : "";
+          const diskSub = disk.avail ? `余 ${disk.avail}` : "";
+          const cpuSub = sys.load_avg && sys.load_avg.length ? `负载 ${sys.load_avg[0]}` : "";
 
           const jobsHtml = q.jobs.length
             ? `<div class="job-list">${q.jobs.map((j) => {
-                const badgeCls = j.state === "RUNNING" ? "pill-green" : (j.state === "PENDING" ? "pill-amber" : "pill-muted");
-                const badgeTxt = j.state === "RUNNING" ? "RUN" : (j.state === "PENDING" ? "PD" : j.state);
+                const isRun = j.state === "RUNNING";
+                const badgeCls = isRun ? "pill-green" : (j.state === "PENDING" ? "pill-amber" : "pill-muted");
+                const badgeTxt = isRun ? "RUN" : (j.state === "PENDING" ? "PD" : j.state);
+                const etaStr = j.eta_label
+                  ? (j.overtime ? `预计 ${j.eta_label} (超均值)` : `预计 ${j.eta_label} 完`)
+                  : "";
                 return `
                   <div class="job-item ${esc(j.state)}">
                     <div class="job-row-1">
@@ -888,32 +1122,25 @@
                       <span class="pill ${badgeCls}">${esc(badgeTxt)}</span>
                     </div>
                     <div class="job-row-2">
-                      <span class="job-id-chip" data-copy="${esc(j.job_id)}" title="点击复制 JobID">#${esc(j.job_id)}</span>
-                      <span>⏱ ${esc(j.time)}</span>
-                      <span>CPU ${esc(j.cpus)}</span>
-                      ${j.nodelist_reason ? `<span>${esc(j.nodelist_reason)}</span>` : ""}
+                      <span>
+                        <button type="button" class="job-id-btn" data-copy="${esc(j.job_id)}" title="复制 Job ID">
+                          ${ICON_COPY}#${esc(j.job_id)}
+                        </button>
+                        ${isRun ? ` · 已跑 ${esc(j.time)}` : " · 等待槽位"}
+                      </span>
+                      ${etaStr ? `<span class="job-eta ${j.overtime ? "overtime" : ""}">${esc(etaStr)}</span>` : ""}
                     </div>
                   </div>
                 `;
               }).join("")}</div>`
             : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
 
-          const watcherHtml = m.watcher ? `
-            <div class="watcher-meta">
-              <span>Watcher: ${esc(m.watcher.version || "-")} (${esc(m.watcher.dispatch_mode || "-")})</span>
-              <span>已处理: ${esc(m.watcher.processed_total ?? "-")}</span>
-            </div>
-          ` : "";
-
           return `
             <article class="card">
               <div class="m-head">
-                <div>
-                  <div class="m-title-row">
-                    <span class="m-tag">${esc(m.short_label)}</span>
-                    <span class="m-id">${esc(m.machine_id)}</span>
-                  </div>
-                  <div class="m-hb ${age.cls}">心跳 ${esc(m.timestamp_local || "无")}（${esc(age.text)}）</div>
+                <div class="m-left">
+                  <span class="m-tag">${esc(m.short_label)}</span>
+                  <span class="m-hb ${age.cls}">${esc(hbShort)} (${esc(age.text)})</span>
                 </div>
                 <div class="m-badges">
                   <span class="pill pill-green">${q.running_count}/${m.max_concurrent_jobs || 2} RUN</span>
@@ -921,33 +1148,26 @@
                 </div>
               </div>
 
+              <div class="eta-row">
+                <div class="eta-col">
+                  <div class="eta-title">当前队列清完</div>
+                  <div class="eta-main">${esc(eta.queue_eta_label || "-")}</div>
+                  <div class="eta-sub">${q.total_count ? `约 ${esc(eta.queue_rem_label)} · ${q.total_count} 作业` : "当前空闲"}</div>
+                </div>
+                <div class="eta-col">
+                  <div class="eta-title">本机全部完成</div>
+                  <div class="eta-main">${esc(eta.all_eta_label || "-")}</div>
+                  <div class="eta-sub">约 ${esc(eta.all_rem_label || "-")} · 剩 ${m.project_summary.total_remaining} 项</div>
+                </div>
+              </div>
+
               <div class="meters">
-                <div class="meter">
-                  <div class="meter-top"><span>CPU</span><span class="meter-num">${cpuPct != null ? cpuPct + "%" : "-"}</span></div>
-                  <div class="bar-track"><div class="bar-fill ${barLevel(cpuPct, 95, 99)}" style="width:${Math.min(100, cpuPct || 0)}%"></div></div>
-                  <div class="meter-sub">Load ${esc(load1)} / ${esc(m.logical_cpus || "-")}T</div>
-                </div>
-                <div class="meter">
-                  <div class="meter-top"><span>内存</span><span class="meter-num">${memPct != null ? memPct + "%" : "-"}</span></div>
-                  <div class="bar-track"><div class="bar-fill ${barLevel(memPct, 80, 92)}" style="width:${Math.min(100, memPct || 0)}%"></div></div>
-                  <div class="meter-sub">${sys.mem_used_gib != null ? `${sys.mem_used_gib}/${sys.mem_total_gib}G` : "-"}</div>
-                </div>
-                <div class="meter">
-                  <div class="meter-top"><span>磁盘</span><span class="meter-num">${diskPct != null ? diskPct + "%" : "-"}</span></div>
-                  <div class="bar-track"><div class="bar-fill ${barLevel(diskPct, 85, 90)}" style="width:${Math.min(100, diskPct || 0)}%"></div></div>
-                  <div class="meter-sub">${disk.avail ? `余 ${esc(disk.avail)}` : "-"}</div>
-                </div>
+                ${meterHtml("CPU", sys.cpu_busy, cpuSub, 85, 95)}
+                ${meterHtml("内存", sys.mem_used_pct, memSub, 80, 92)}
+                ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
               </div>
 
-              ${alertsHtml}
-
-              <div class="queue-label">
-                <span>Slurm 队列明细</span>
-                <span>剩余任务 ${m.project_summary.total_remaining} 项</span>
-              </div>
-              ${m.eta && m.eta.text ? `<div style="margin:2px 0 8px;font-size:12px;color:var(--blue);font-weight:600;">⏱ ${esc(m.eta.text)}</div>` : ""}
               ${jobsHtml}
-              ${watcherHtml}
             </article>
           `;
         }).join("");
@@ -955,75 +1175,47 @@
 
       function renderProjects(projects) {
         const container = document.getElementById("projectsList");
-        document.getElementById("projMeta").textContent = `${projects.length} 个项目`;
+        const countEl = document.getElementById("projCount");
+        countEl.textContent = projects.length ? `(${projects.length})` : "";
 
         if (!projects.length) {
-          container.innerHTML = `<div class="empty-msg">当前筛选条件下无匹配项目</div>`;
+          container.innerHTML = `<div class="empty-msg">当前筛选下无项目</div>`;
           return;
         }
-
-        const q = state.query.trim().toLowerCase();
-
         container.innerHTML = projects.map((p) => {
           const key = `${p.machine_id}::${p.slug}`;
-          const isOpen = state.openProjects.has(key) || (q.length > 0);
+          const isOpen = state.openProjects.has(key);
           const c = p.counts;
           const eff = Math.max(1, p.effective_total || c.total || 1);
           const wDone = (c.done / eff * 100).toFixed(1);
           const wRun = (c.running / eff * 100).toFixed(1);
           const wQ = (c.queued / eff * 100).toFixed(1);
-          const wFail = (c.failed / eff * 100).toFixed(1);
 
-          let tasks = p.remaining_tasks || [];
-          if (q && !(p.name || "").toLowerCase().includes(q) && !(p.slug || "").toLowerCase().includes(q)) {
-            tasks = tasks.filter((t) =>
-              (t.id || "").toLowerCase().includes(q) ||
-              (t.name || "").toLowerCase().includes(q) ||
-              (t.job || "").toLowerCase().includes(q) ||
-              (t.desc || "").toLowerCase().includes(q)
-            );
-          }
+          const tasks = p.remaining_tasks || [];
+          const limit = state.expandedLimits.get(key) || 20;
+          const visible = tasks.slice(0, limit);
+          const hidden = Math.max(0, tasks.length - visible.length);
 
-          const limit = state.expandedLimits.get(key) || 25;
-          const visibleTasks = tasks.slice(0, limit);
-          const hiddenCount = Math.max(0, tasks.length - visibleTasks.length);
-
-          const taskRowsHtml = visibleTasks.length
-            ? `<div class="task-list">${visibleTasks.map((t) => {
+          const rowsHtml = visible.length
+            ? `<div class="task-list">${visible.map((t) => {
                 const b = BUCKET_LABELS[t.bucket] || { text: t.status, cls: "pill-muted" };
-                const desc = t.desc || t.dir || t.batch || "";
                 return `
                   <div class="task-row">
-                    <div class="task-row-1">
-                      <span class="task-id">${esc(t.name || t.id)}</span>
-                      <span class="pill ${b.cls}">${esc(b.text)}</span>
-                    </div>
-                    <div class="task-desc">
-                      ${t.job ? `<span class="job-id-chip" data-copy="${esc(t.job)}">Job #${esc(t.job)}</span> ` : ""}
-                      ${t.eta_text ? `<span style="color:var(--blue);font-weight:600;">⏱ ${esc(t.eta_text)}</span> ` : ""}
-                      ${t.status && t.status !== b.text ? `<span>[${esc(t.status)}]</span> ` : ""}
-                      ${esc(desc)}
-                    </div>
+                    <span class="task-id">${esc(t.name || t.id)}${t.job ? ` · #${esc(t.job)}` : ""}</span>
+                    <span class="pill ${b.cls}">${esc(b.text)}</span>
                   </div>
                 `;
               }).join("")}</div>`
-            : `<div class="empty-msg">无剩余或异常任务</div>`;
-
-          const moreBtnHtml = hiddenCount > 0
-            ? `<button class="more-btn" type="button" data-more="${esc(key)}">展开其余 ${hiddenCount} 项任务</button>`
-            : "";
-
-          const handoffHtml = (p.handoff_excerpt || p.note)
-            ? `<div class="handoff-box"><strong>交接/备注：</strong>${esc(p.handoff_excerpt || p.note)}</div>`
-            : "";
+            : `<div class="empty-msg">无剩余任务</div>`;
 
           return `
-            <article class="proj-card ${isOpen ? "open" : ""}" data-proj-key="${esc(key)}">
-              <div class="proj-summary" data-toggle-proj="${esc(key)}">
+            <article class="proj-card ${isOpen ? "open" : ""}">
+              <button type="button" class="proj-summary" data-toggle-proj="${esc(key)}" aria-expanded="${isOpen ? "true" : "false"}">
                 <div class="proj-top">
                   <div class="proj-title-wrap">
-                    <span class="m-tag">${esc(p.machine_short)}</span>
-                    ${p.live_in_queue ? `<span class="pill pill-green">队列在跑</span>` : ""}
+                    <span class="proj-m-tag">${esc(p.machine_short)}</span>
+                    ${p.live_in_queue ? `<span class="pill pill-green">在跑</span>` : ""}
+                    ${c.failed > 0 ? `<span class="pill pill-red">${c.failed} 失败</span>` : ""}
                     <span class="proj-name">${esc(p.name)}</span>
                   </div>
                   <span class="proj-pct">${c.done}/${p.effective_total} (${p.progress_pct}%)</span>
@@ -1032,26 +1224,15 @@
                   <div class="seg-done" style="width:${wDone}%"></div>
                   <div class="seg-run" style="width:${wRun}%"></div>
                   <div class="seg-q" style="width:${wQ}%"></div>
-                  <div class="seg-fail" style="width:${wFail}%"></div>
-                </div>
-                <div class="proj-counts">
-                  ${c.running ? `<span class="pill pill-green">运行 ${c.running}</span>` : ""}
-                  ${c.queued ? `<span class="pill pill-amber">排队 ${c.queued}</span>` : ""}
-                  ${c.todo ? `<span class="pill pill-blue">待办 ${c.todo}</span>` : ""}
-                  ${c.failed ? `<span class="pill pill-red">失败 ${c.failed}</span>` : ""}
-                  ${c.paused ? `<span class="pill pill-purple">暂停 ${c.paused}</span>` : ""}
-                  ${p.eta && p.eta.text ? `<span class="pill pill-blue">⏱ ${esc(p.eta.text)}</span>` : ""}
-                  ${!p.has_work ? `<span class="pill pill-muted">已全部完成</span>` : ""}
                 </div>
                 <div class="proj-foot">
-                  <span>更新: ${esc(p.updated || "-")}</span>
-                  <span>${isOpen ? "收起 ▲" : `查看剩余 (${tasks.length}) ▼`}</span>
+                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-" ? ` · 约 ${esc(p.eta_rem_label)}` : ""}</span>
+                  <span class="proj-toggle-hint">${isOpen ? "收起" : `明细 (${tasks.length})`}${ICON_CHEVRON}</span>
                 </div>
-              </div>
+              </button>
               <div class="proj-body">
-                ${handoffHtml}
-                ${taskRowsHtml}
-                ${moreBtnHtml}
+                ${rowsHtml}
+                ${hidden > 0 ? `<button class="more-btn" type="button" data-more="${esc(key)}">展开其余 ${hidden} 项</button>` : ""}
               </div>
             </article>
           `;
@@ -1060,13 +1241,15 @@
 
       function render() {
         if (!state.data) {
-          document.getElementById("genTime").textContent = "未加载到数据，请点击刷新";
+          document.getElementById("machinesGrid").innerHTML = `<div class="empty-msg">未加载到数据，请点击刷新</div>`;
           return;
         }
-        document.getElementById("genTime").textContent = `构建 ${state.data.generated_cst || state.data.generated_utc}`;
+        const allMachines = state.data.machines || [];
+        const allProjects = state.data.projects || [];
         const machines = getFilteredMachines();
         const projects = getFilteredProjects();
-        renderKPIs(machines, state.data.projects || []);
+        renderHeaderMetaAndAlerts(allMachines, allProjects);
+        renderSummary(machines, allProjects);
         renderMachines(machines);
         renderProjects(projects);
       }
@@ -1077,26 +1260,54 @@
         try {
           const resp = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
-          const fresh = await resp.json();
-          state.data = fresh;
+          state.data = await resp.json();
           render();
-          if (manual) showToast("已同步最新数据");
+          if (manual) showToast("已更新最新数据");
         } catch (err) {
-          if (manual) {
-            if (state.data) showToast("离线模式：展示本地快照");
-            else showToast("刷新失败：" + err.message);
-          }
+          if (manual) showToast(state.data ? "离线模式，显示缓存数据" : "刷新失败");
         } finally {
           btn.classList.remove("spinning");
         }
       }
 
-      // Events
+      function applyTheme(theme) {
+        const isLight = theme === "light";
+        if (isLight) {
+          document.documentElement.setAttribute("data-theme", "light");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f3f6fa");
+          document.getElementById("themeIcon").innerHTML = ICON_MOON;
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#090d16");
+          document.getElementById("themeIcon").innerHTML = ICON_SUN;
+        }
+      }
+
+      function syncPill(containerId, pillId, activeSelector) {
+        const container = document.getElementById(containerId);
+        const pill = document.getElementById(pillId);
+        if (!container || !pill) return;
+        const activeBtn = container.querySelector(activeSelector);
+        if (!activeBtn) {
+          pill.style.opacity = "0";
+          return;
+        }
+        pill.style.width = activeBtn.offsetWidth + "px";
+        pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+        pill.style.opacity = "1";
+      }
+
+      function syncAllPills() {
+        syncPill("machineTabs", "machinePill", ".seg-btn.active");
+        syncPill("projFilters", "filterPill", ".chip.active");
+      }
+
       document.getElementById("machineTabs").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn");
         if (!btn) return;
         state.machine = btn.dataset.machine;
         document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        syncPill("machineTabs", "machinePill", ".seg-btn.active");
         render();
       });
 
@@ -1105,13 +1316,11 @@
         if (!chip) return;
         state.filter = chip.dataset.filter;
         document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        syncPill("projFilters", "filterPill", ".chip.active");
         render();
       });
 
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        state.query = e.target.value;
-        render();
-      });
+      window.addEventListener("resize", syncAllPills);
 
       document.addEventListener("click", (e) => {
         const copyEl = e.target.closest("[data-copy]");
@@ -1119,17 +1328,14 @@
           e.stopPropagation();
           const val = copyEl.dataset.copy;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).then(() => showToast(`已复制 JobID: ${val}`)).catch(() => {});
-          } else {
-            showToast(`JobID: ${val}`);
+            navigator.clipboard.writeText(val).then(() => showToast(`已复制 #${val}`)).catch(() => {});
           }
           return;
         }
         const moreEl = e.target.closest("[data-more]");
         if (moreEl) {
           e.stopPropagation();
-          const key = moreEl.dataset.more;
-          state.expandedLimits.set(key, 9999);
+          state.expandedLimits.set(moreEl.dataset.more, 9999);
           render();
           return;
         }
@@ -1144,21 +1350,15 @@
 
       document.getElementById("refreshBtn").addEventListener("click", () => fetchLatest(true));
 
-      const themeBtn = document.getElementById("themeBtn");
-      const savedTheme = localStorage.getItem("dft_hub_theme");
-      if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
-      themeBtn.addEventListener("click", () => {
-        const isLight = document.documentElement.getAttribute("data-theme") === "light";
-        if (isLight) {
-          document.documentElement.removeAttribute("data-theme");
-          localStorage.setItem("dft_hub_theme", "dark");
-        } else {
-          document.documentElement.setAttribute("data-theme", "light");
-          localStorage.setItem("dft_hub_theme", "light");
-        }
+      applyTheme(localStorage.getItem("dft_hub_theme") === "light" ? "light" : "dark");
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        localStorage.setItem("dft_hub_theme", next);
+        applyTheme(next);
       });
 
       render();
+      requestAnimationFrame(syncAllPills);
       fetchLatest(false);
     })();
   </script>
