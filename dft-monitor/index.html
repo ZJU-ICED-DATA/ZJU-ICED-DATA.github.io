@@ -319,53 +319,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Compact 3-column Summary Strip */
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .sum-cell {
-      padding: 11px 12px;
-      position: relative;
-      min-width: 0;
-    }
-    .sum-cell + .sum-cell::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 18%;
-      bottom: 18%;
-      width: 1px;
-      background: var(--border);
-    }
-    .sum-label {
-      font-size: var(--fs-xs);
-      color: var(--muted);
-      margin-bottom: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sum-val {
-      font-family: var(--mono);
-      font-size: var(--fs-xl);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    @media (min-width: 640px) {
-      .sum-cell { padding: 13px 16px; }
-      .sum-val { font-size: 24px; }
-    }
     .c-green { color: var(--green); }
     .c-amber { color: var(--amber); }
     .c-blue { color: var(--blue); }
@@ -588,6 +541,8 @@
     .meter-val { font-weight: 700; color: var(--text-secondary); }
     .meter-val.warn { color: var(--amber); }
     .meter-val.crit { color: var(--red); }
+    .meter-val.mid { color: var(--blue); }
+    .meter-val.low { color: var(--subtle); }
     .meter-track {
       height: 5px;
       border-radius: 999px;
@@ -601,8 +556,11 @@
       transition: width 0.3s ease;
     }
     .meter-fill.ok { background: var(--green); }
+    .meter-fill.mid { background: var(--blue); }
     .meter-fill.warn { background: var(--amber); }
     .meter-fill.crit { background: var(--red); }
+    .meter-fill.low { background: var(--subtle); }
+    .meter-fill.none { background: var(--track); }
     .meter-sub {
       font-size: var(--fs-xs);
       color: var(--subtle);
@@ -1026,12 +984,16 @@
     .viz-grade-legend {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
+      row-gap: 3px;
       font-size: var(--fs-xs);
       color: var(--muted);
       font-family: var(--mono);
-      flex: none;
-      white-space: nowrap;
+      flex: 0 1 auto;
+      justify-content: flex-end;
+      white-space: normal;
+      line-height: 1.35;
       padding-top: 1px;
     }
     .viz-grade-dot {
@@ -1043,6 +1005,8 @@
     }
     .viz-grade-dot.ok { background: var(--green); }
     .viz-grade-dot.mid { background: var(--blue); }
+    .viz-grade-dot.low { background: var(--subtle); }
+    .viz-grade-dot.warn { background: var(--amber); }
     .viz-grade-dot.crit { background: var(--red); }
 
     .viz-load-chart {
@@ -1089,6 +1053,8 @@
     .viz-bar-track { fill: var(--track); }
     .viz-bar.ok { fill: var(--green); }
     .viz-bar.mid { fill: var(--blue); }
+    .viz-bar.low { fill: var(--subtle); }
+    .viz-bar.warn { fill: var(--amber); }
     .viz-bar.crit { fill: var(--red); }
     .viz-bar.none { fill: var(--border-strong); }
     .viz-load-val {
@@ -1099,6 +1065,8 @@
     }
     .viz-load-val.ok { fill: var(--green); }
     .viz-load-val.mid { fill: var(--blue); }
+    .viz-load-val.low { fill: var(--muted); }
+    .viz-load-val.warn { fill: var(--amber); }
     .viz-load-val.crit { fill: var(--red); }
     .viz-load-val.none { fill: var(--subtle); }
 
@@ -1119,16 +1087,25 @@
       width: 100%;
       height: 100%;
     }
+    .viz-donut text { pointer-events: none; }
     .viz-donut-track {
       fill: none;
       stroke: var(--track);
     }
     .viz-slice {
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
     }
-    .viz-slice.dim { opacity: 0.28; }
+    .viz-slice.dim { opacity: 0.35; }
     .viz-slice:hover { opacity: 0.85; }
+    .viz-donut-center-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+    .viz-donut-center-hit:focus-visible {
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
     .viz-donut-cap {
       fill: var(--muted);
       font-size: 13px;
@@ -1150,7 +1127,7 @@
     .viz-donut-legend {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       min-width: 0;
       flex: 1;
     }
@@ -1165,27 +1142,33 @@
     .viz-legend-item {
       appearance: none;
       width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text-secondary);
       display: grid;
       grid-template-columns: 10px minmax(0, 1fr) auto auto;
       align-items: center;
-      gap: 7px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 13px;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: var(--fs-sm);
       text-align: left;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .viz-legend-item:hover { background: var(--card-hover); }
+    .viz-legend-item:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
     .viz-legend-item.active {
       background: var(--blue-bg);
-      border-color: var(--blue-border);
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue-border);
+      color: var(--text);
     }
     .viz-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex: none;
     }
@@ -1201,7 +1184,7 @@
     }
     .viz-legend-val {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
       font-weight: 600;
@@ -1209,10 +1192,10 @@
     }
     .viz-legend-pct {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-variant-numeric: tabular-nums;
       color: var(--muted);
-      min-width: 48px;
+      min-width: 52px;
       text-align: right;
       white-space: nowrap;
     }
@@ -1501,10 +1484,6 @@
         padding: 0 10px;
       }
       .icon-btn.icon-only { width: 42px; }
-      .summary-strip { grid-template-columns: 1.25fr 0.85fr 0.9fr; }
-      .sum-cell { padding: 10px 8px; }
-      .sum-label { font-size: var(--fs-xs); }
-      .sum-val { font-size: var(--fs-xl); }
       .card { padding: 14px; gap: 12px; }
       .m-head {
         flex-wrap: wrap;
@@ -1557,8 +1536,8 @@
         gap: 10px;
       }
       .viz-donut { width: 200px; height: 200px; }
-      .viz-donut-legend { width: 100%; gap: 3px; }
-      .viz-legend-item { padding: 7px 8px; font-size: 13px; }
+      .viz-donut-legend { width: 100%; gap: 6px; }
+      .viz-legend-item { padding: 10px 12px; min-height: 44px; font-size: var(--fs-sm); }
       .viz-sched-head { align-items: flex-start; }
       .viz-mode-pills { width: 100%; }
       .viz-mode-btn {
@@ -1601,7 +1580,7 @@
       }
       .viz-card-head { gap: 4px; }
       .viz-grade-legend { font-size: var(--fs-xs); }
-      .viz-legend-pct { min-width: 46px; }
+      .viz-legend-pct { min-width: 48px; }
       .viz-mode-btn { font-size: var(--fs-sm); padding: 0 6px; }
     }
 
@@ -1659,8 +1638,6 @@
       <button class="alert-close-btn" id="alertHideBtn" type="button" aria-label="隐藏警告栏">隐藏</button>
     </div>
 
-    <section class="summary-strip" id="summaryStrip" aria-label="全局概览"></section>
-
     <nav class="seg-bar" id="machineTabs" aria-label="切换机器">
       <div class="seg-pill" id="machinePill" aria-hidden="true"></div>
       <button class="seg-btn active" data-machine="all" type="button">全部</button>
@@ -1675,7 +1652,7 @@
       <div class="viz-head">
         <div class="viz-head-l">
           <div class="viz-title">算力负荷与未来排期看板</div>
-          <div class="viz-subtitle">实时负荷对比 · 待办分布 · 预计空闲时间</div>
+          <div class="viz-subtitle" id="vizSubtitle">实时负荷对比 · 待办分布 · 预计空闲时间</div>
         </div>
         <button class="viz-toggle-btn" id="vizToggleBtn" type="button" aria-expanded="true" aria-controls="vizBody">
           <span id="vizToggleText">收起</span>
@@ -1693,9 +1670,11 @@
                 <div class="viz-card-sub">CPU 有效负载（熊机 48 核满载）· 磁盘占用 · 进行中/排队任务</div>
               </div>
               <div class="viz-grade-legend" aria-hidden="true">
-                <span class="viz-grade-dot ok"></span>&lt;70%
-                <span class="viz-grade-dot mid"></span>70–89%
-                <span class="viz-grade-dot crit"></span>≥90%
+                <span class="viz-grade-dot ok"></span>CPU≥75% 健康
+                <span class="viz-grade-dot mid"></span>CPU 25–74%
+                <span class="viz-grade-dot low"></span>CPU&lt;25% 空闲
+                <span class="viz-grade-dot warn"></span>磁盘/内存 85–89%
+                <span class="viz-grade-dot crit"></span>≥90% 告警
               </div>
             </div>
             <div class="viz-load-chart" id="vizLoadChart"></div>
@@ -1759,6 +1738,7 @@
         machine: "all",
         filter: "active",
         vizMode: "hours",
+        hoverMachine: null,
         openProjects: new Set(),
         expandedLimits: new Map(),
       };
@@ -1810,8 +1790,12 @@
         return state.machine === "all" ? all : all.filter((m) => m.machine_id === state.machine);
       }
 
+      function isSmokeProject(p) {
+        return /^smoke-/.test(String((p && p.slug) || ""));
+      }
+
       function getFilteredProjects() {
-        let list = ((state.data && state.data.projects) || []).filter((p) => !p.is_empty);
+        let list = ((state.data && state.data.projects) || []).filter((p) => !p.is_empty && !isSmokeProject(p));
         if (state.machine !== "all") list = list.filter((p) => p.machine_id === state.machine);
         if (state.filter === "active") list = list.filter((p) => p.remaining_count > 0);
         return list;
@@ -1823,32 +1807,6 @@
         if (num < 1) return `${Math.max(1, Math.round(num * 60))}m`;
         if (num < 24) return `${num.toFixed(1)}h`;
         return `${(num / 24).toFixed(1)}天`;
-      }
-
-      function pickLatestEta(machines, keyIso, keyLabel, fallback) {
-        let bestIso = "";
-        let bestLabel = "";
-        for (const m of machines) {
-          const iso = m.eta && m.eta[keyIso];
-          if (iso && (!bestIso || iso > bestIso)) {
-            bestIso = iso;
-            bestLabel = m.eta[keyLabel] || "";
-          }
-        }
-        if (bestLabel) return bestLabel;
-        // Fallback to finish_cst + remaining_h schema
-        let maxH = -1;
-        let maxFinish = "";
-        for (const m of machines) {
-          if (m.eta && m.eta.finish_cst) {
-            const h = Number(m.eta.remaining_h || 0);
-            if (h > maxH) {
-              maxH = h;
-              maxFinish = m.eta.finish_cst;
-            }
-          }
-        }
-        return maxFinish || fallback;
       }
 
       function renderHeaderMetaAndAlerts(allMachines, allProjects) {
@@ -1935,30 +1893,13 @@
         }
       }
 
-      function renderSummary(machines, allProjects) {
-        const scoped = state.machine === "all"
-          ? allProjects
-          : allProjects.filter((p) => p.machine_id === state.machine);
-        const runJobs = machines.reduce((a, m) => a + (m.queue.running_count || 0), 0);
-        const pdJobs = machines.reduce((a, m) => a + (m.queue.pending_count || 0), 0);
-        const planTasks = scoped.reduce((a, p) => a + ((p.counts && p.counts.todo) || 0), 0);
-        const remTasks = scoped.reduce((a, p) => a + (p.remaining_count || 0), 0);
-        const allEta = pickLatestEta(machines, "all_eta_iso", "all_eta_label", "已完成");
-
-        document.getElementById("summaryStrip").innerHTML = `
-          <div class="sum-cell">
-            <div class="sum-label">运行 / 排队 / 计划</div>
-            <div class="sum-val"><span class="c-green">${runJobs}</span><span class="c-muted">/</span><span class="c-amber">${pdJobs}</span><span class="c-muted">/</span><span class="c-blue">${planTasks}</span></div>
-          </div>
-          <div class="sum-cell">
-            <div class="sum-label">剩余总任务</div>
-            <div class="sum-val c-blue">${remTasks}</div>
-          </div>
-          <div class="sum-cell">
-            <div class="sum-label">全部预计完成</div>
-            <div class="sum-val">${esc(allEta)}</div>
-          </div>
-        `;
+      function updateVizSubtitle(machines, allProjects) {
+        const el = document.getElementById("vizSubtitle");
+        if (!el) return;
+        const runJobs = machines.reduce((a, m) => a + Number((m.queue && m.queue.running_count) || 0), 0);
+        const pdJobs = machines.reduce((a, m) => a + Number((m.queue && m.queue.pending_count) || 0), 0);
+        const remTasks = allProjects.reduce((a, p) => a + Number(p.remaining_count || 0), 0);
+        el.textContent = `${runJobs} 运行 · ${pdJobs} 排队 · 剩 ${remTasks} 项 · 实时负荷与未来排期`;
       }
 
       function meterHtml(label, pct, subText, warnAt, critAt) {
@@ -1981,9 +1922,78 @@
         `;
       }
 
+      function cpuMeterHtml(label, pct, subText) {
+        const hasVal = pct != null && !Number.isNaN(Number(pct));
+        const clamped = hasVal ? Math.max(0, Math.min(100, Number(pct))) : 0;
+        const cls = hasVal ? cpuSeverityClass(clamped) : "none";
+        return `
+          <div class="meter">
+            <div class="meter-top">
+              <span class="meter-label">${esc(label)}</span>
+              <span class="meter-val ${cls === "ok" ? "" : cls}">${hasVal ? clamped + "%" : "-"}</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill ${cls}" style="width:${clamped}%"></div>
+            </div>
+            ${subText ? `<div class="meter-sub">${esc(subText)}</div>` : ""}
+          </div>
+        `;
+      }
+
       function isGpuMachine(m) {
         const id = String((m && m.machine_id) || "").toLowerCase();
         return id.includes("gpu") || id.includes("4090");
+      }
+
+      function getLoad0(m) {
+        const sys = (m && m.system) || {};
+        return Array.isArray(sys.load_avg) && sys.load_avg.length ? Number(sys.load_avg[0]) : NaN;
+      }
+
+      function isSqueueFallback(m) {
+        if (!m || isGpuMachine(m)) return false;
+        const q = m.queue || {};
+        if (q.squeue_ok !== false) return false;
+        const load0 = getLoad0(m);
+        return Number.isFinite(load0) && load0 >= 8 && isMachineOnline(m);
+      }
+
+      function getMachineStatus(m) {
+        const q = m.queue || {};
+        const ps = m.project_summary || {};
+        const backlog = Number(ps.total_remaining || 0);
+        const paused = Number(ps.total_paused || 0);
+        const failed = Number(ps.total_failed || 0);
+        const running = Number(q.running_count || 0);
+        const pending = Number(q.pending_count || 0);
+        const online = isMachineOnline(m);
+        const age = formatAge(m.timestamp_utc);
+        const fallback = isSqueueFallback(m);
+        const cpu = getCpuLoadInfo(m);
+        const cpuPct = cpu ? Number(cpu.pct) : null;
+        const maxConc = Math.max(1, Number(m.max_concurrent_jobs || 2) || 2);
+        const stalled = backlog > 0 && running === 0 && !fallback &&
+          cpuPct != null && cpuPct < 5 &&
+          (paused > 0 || failed > 0 || age.level >= 2 || !online);
+
+        if (fallback) return { text: "运行中 / 满载", cls: "pill-green" };
+        if (backlog > 0 && running === 0 && !fallback && (paused > 0 || age.level >= 2 || !online)) {
+          return { text: "异常停工 / HOLD", cls: "pill-red" };
+        }
+        if (stalled) {
+          return { text: "异常停工 / HOLD", cls: paused > 0 ? "pill-red" : "pill-amber" };
+        }
+        const fullLoad = cpuPct != null && cpuPct >= 75;
+        if (running > 0 || fullLoad) {
+          if (fullLoad || running >= maxConc) return { text: "运行中 / 满载", cls: "pill-green" };
+          return { text: "有余量", cls: "pill-blue" };
+        }
+        if (backlog === 0 && running === 0 && pending === 0) {
+          return { text: "已完成 · 空闲", cls: "pill-muted" };
+        }
+        if (online) return { text: "有余量", cls: "pill-blue" };
+        if (backlog > 0) return { text: "异常停工 / HOLD", cls: "pill-red" };
+        return { text: "已完成 · 空闲", cls: "pill-muted" };
       }
 
       function renderMachineCardHtml(m, planByMachine) {
@@ -1993,7 +2003,13 @@
         const disk = m.disk || {};
         const isGpu = isGpuMachine(m);
         const planCount = planByMachine.get(m.machine_id) || 0;
-        const isUnlinked = !m.timestamp_utc && !q.total_count && !m.project_summary.total_remaining;
+        const ps = m.project_summary || {};
+        const totalRemaining = Number(ps.total_remaining || 0);
+        const totalPaused = Number(ps.total_paused || 0);
+        const fallback = isSqueueFallback(m);
+        const status = getMachineStatus(m);
+        const load0 = getLoad0(m);
+        const isUnlinked = !m.timestamp_utc && !q.total_count && !totalRemaining;
         const age = isUnlinked ? { text: "未接入", cls: "", level: 0 } : formatAge(m.timestamp_utc);
         const hbShort = (m.timestamp_local || "").slice(11, 16) || "-";
 
@@ -2005,8 +2021,11 @@
           ? `负载 ${sys.load_avg && sys.load_avg.length ? sys.load_avg[0] : "-"} / 48核限`
           : (sys.load_avg && sys.load_avg.length ? `负载 ${sys.load_avg[0]}` : "");
 
-        const jobsHtml = q.jobs.length
-          ? `<div class="job-list">${q.jobs.map((j) => {
+        let jobsHtml;
+        if (fallback) {
+          jobsHtml = `<div class="empty-msg">squeue 暂不可达 · CPU 满载运行中 (load ${Number.isFinite(load0) ? load0.toFixed(1) : "-"})</div>`;
+        } else if (q.jobs && q.jobs.length) {
+          jobsHtml = `<div class="job-list">${q.jobs.map((j) => {
               const isRun = j.state === "RUNNING";
               const badgeCls = isRun ? "pill-green" : (j.state === "PENDING" ? "pill-amber" : "pill-muted");
               const badgeTxt = isRun ? "RUN" : (j.state === "PENDING" ? "PD" : j.state);
@@ -2030,22 +2049,23 @@
                   </div>
                 </div>
               `;
-            }).join("")}</div>`
-          : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
+            }).join("")}</div>`;
+        } else if (q.squeue_ok === false) {
+          jobsHtml = `<div class="empty-msg">squeue 暂不可达${q.squeue_error ? ` · ${esc(q.squeue_error)}` : ""}</div>`;
+        } else {
+          jobsHtml = `<div class="empty-msg">当前 Slurm 队列为空</div>`;
+        }
 
-        const queueEtaMainHtml = eta.queue_eta_label
-          ? esc(eta.queue_eta_label)
-          : (q.total_count || planCount
-              ? `<span class="c-green">${q.running_count}</span><span class="c-muted">/</span><span class="c-amber">${q.pending_count}</span><span class="c-muted">/</span><span class="c-blue">${planCount}</span>`
-              : "当前空闲");
-        const queueEtaSub = eta.queue_eta_label
-          ? (q.total_count ? `约 ${eta.queue_rem_label} · ${q.total_count} 作业` : "当前空闲")
-          : (q.total_count || planCount ? `队列 ${q.total_count} 作业 · 计划 ${planCount} 项` : "无排队与计划作业");
-        const allEtaMain = eta.all_eta_label || eta.finish_cst || (m.project_summary.total_remaining ? "估算中" : "已完成");
-        const allEtaRem = eta.all_rem_label || (eta.remaining_h != null ? formatRemHours(eta.remaining_h) : "-");
-        const allEtaSub = eta.all_eta_label || eta.finish_cst
-          ? `约 ${allEtaRem} · 剩 ${m.project_summary.total_remaining} 项`
-          : `剩 ${m.project_summary.total_remaining} 项`;
+        const cores = Number(m.physical_cores || m.logical_cpus || 0);
+        const leftMain = fallback ? "高负载运行" : `运行 ${q.running_count} · 排队 ${q.pending_count}`;
+        const leftSub = `计划 ${planCount} 项 · ${cores > 0 ? `${cores} 核` : "核数未知"}`;
+        const etaHours = eta.remaining_h != null && Number.isFinite(Number(eta.remaining_h))
+          ? Number(eta.remaining_h)
+          : null;
+        const rightMain = eta.all_eta_label || eta.finish_cst || (totalRemaining > 0 ? "估算中" : "已完成");
+        const rightSub = (etaHours != null ? `约 ${etaHours.toFixed(1)}h · ` : "") +
+          `剩 ${totalRemaining} 项` +
+          (totalPaused > 0 ? ` · 含 ${totalPaused} 暂停` : "");
 
         const metersHtml = isGpu
           ? `<div class="meters two-col">
@@ -2053,7 +2073,7 @@
                ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
              </div>`
           : `<div class="meters">
-               ${meterHtml("CPU", cpuDisplayPct, cpuSub, 85, 95)}
+               ${cpuMeterHtml("CPU", cpuDisplayPct, cpuSub)}
                ${meterHtml("内存", sys.mem_used_pct, memSub, 80, 92)}
                ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
              </div>`;
@@ -2063,25 +2083,28 @@
             <div class="m-head">
               <div class="m-left">
                 <span class="m-tag">${esc(m.short_label)}</span>
+                <span class="pill ${status.cls} m-status">${esc(status.text)}</span>
                 <span class="m-hb ${age.cls}">${esc(hbShort)} (${esc(age.text)})</span>
               </div>
               <div class="m-badges">
-                <span class="pill pill-green">${q.running_count} 运行</span>
-                <span class="pill ${q.pending_count > 0 ? "pill-amber" : "pill-muted"}">${q.pending_count} 排队</span>
+                ${fallback
+                  ? `<span class="pill pill-green">运行中 (按负载)</span>`
+                  : `<span class="pill ${q.running_count > 0 ? "pill-green" : "pill-muted"}">${q.running_count} 运行</span>
+                     <span class="pill ${q.pending_count > 0 ? "pill-amber" : "pill-muted"}">${q.pending_count} 排队</span>`}
                 ${planCount > 0 ? `<span class="pill pill-blue">${planCount} 计划</span>` : ""}
               </div>
             </div>
 
             <div class="eta-row">
               <div class="eta-col">
-                <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "运行 / 排队 / 计划"}</div>
-                <div class="eta-main">${queueEtaMainHtml}</div>
-                <div class="eta-sub">${esc(queueEtaSub)}</div>
+                <div class="eta-title">当前负载</div>
+                <div class="eta-main">${esc(leftMain)}</div>
+                <div class="eta-sub">${esc(leftSub)}</div>
               </div>
               <div class="eta-col">
-                <div class="eta-title">本机全部完成</div>
-                <div class="eta-main">${esc(allEtaMain)}</div>
-                <div class="eta-sub">${esc(allEtaSub)}</div>
+                <div class="eta-title">未来排期</div>
+                <div class="eta-main">${esc(rightMain)}</div>
+                <div class="eta-sub">${esc(rightSub)}</div>
               </div>
             </div>
 
@@ -2172,7 +2195,9 @@
                   <div class="seg-q" style="width:${wQ}%"></div>
                 </div>
                 <div class="proj-foot">
-                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-"
+                  <span>剩 ${p.remaining_count} 项${c.paused > 0
+                    ? ` · <span class="c-amber">含 ${c.paused} 暂停</span>`
+                    : ""}${p.eta_rem_label && p.eta_rem_label !== "-"
                     ? ` · 约 ${esc(p.eta_rem_label)}`
                     : (p.eta && p.eta.finish_cst
                         ? (p.eta.queued_after_h >= 0.2
@@ -2275,11 +2300,19 @@
         };
       }
 
-      function severityClass(pct) {
+      function cpuSeverityClass(pct) {
+        if (pct == null || Number.isNaN(Number(pct))) return "none";
+        const n = Number(pct);
+        if (n >= 75) return "ok";
+        if (n >= 25) return "mid";
+        return "low";
+      }
+
+      function diskSeverityClass(pct) {
         if (pct == null || Number.isNaN(Number(pct))) return "none";
         const n = Number(pct);
         if (n >= 90) return "crit";
-        if (n >= 70) return "mid";
+        if (n >= 85) return "warn";
         return "ok";
       }
 
@@ -2328,9 +2361,10 @@
           const diskPct = getDiskPct(m);
           const running = (m.queue && m.queue.running_count) || 0;
           const pending = (m.queue && m.queue.pending_count) || 0;
-          const sub = `运行 ${running} · 排队 ${pending}`;
-          const cpuSev = cpu ? severityClass(cpu.pct) : "none";
-          const diskSev = severityClass(diskPct);
+          const fallback = isSqueueFallback(m);
+          const sub = fallback ? "负载运行中 · squeue异常" : `运行 ${running} · 排队 ${pending}`;
+          const cpuSev = cpu ? cpuSeverityClass(cpu.pct) : "none";
+          const diskSev = diskSeverityClass(diskPct);
           const bars = [
             {
               label: "CPU",
@@ -2358,7 +2392,7 @@
               <text x="${W - 2}" y="${by + 9}" class="viz-load-val ${b.sev}">${esc(b.val)}</text>
             `;
           }).join("");
-          const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · 运行 ${running} / 排队 ${pending}`;
+          const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · ${fallback ? "负载运行中 / squeue 异常" : `运行 ${running} / 排队 ${pending}`}`;
           return `
             <g class="viz-load-row${active ? " active" : ""}" data-select-machine="${esc(m.machine_id)}" role="button" tabindex="0" aria-label="${esc(title)}">
               <title>${esc(title)}</title>
@@ -2374,6 +2408,47 @@
             ${rows}
           </svg>
         `;
+      }
+
+      function getDonutFocusId() {
+        if (state.hoverMachine) return state.hoverMachine;
+        return state.machine !== "all" ? state.machine : null;
+      }
+
+      function updateDonutView(machines) {
+        const total = machines.reduce((acc, m) => {
+          return acc + Number((m.project_summary && m.project_summary.total_remaining) || 0);
+        }, 0);
+        const focusId = getDonutFocusId();
+        const focusMachine = focusId ? machines.find((m) => m.machine_id === focusId) : null;
+        document.querySelectorAll("#vizDonut .viz-slice").forEach((el) => {
+          const mid = el.getAttribute("data-donut-machine");
+          const active = focusId === mid;
+          const dim = !!focusId && !active;
+          el.classList.toggle("active", active);
+          el.classList.toggle("dim", dim);
+          el.setAttribute("stroke-width", active ? "25" : "21");
+        });
+        document.querySelectorAll("#vizDonutLegend .viz-legend-item").forEach((el) => {
+          const mid = el.getAttribute("data-donut-machine");
+          const active = focusId === mid;
+          el.classList.toggle("active", active);
+          el.setAttribute("aria-pressed", state.machine === mid ? "true" : "false");
+        });
+        const capEl = document.getElementById("donutCap");
+        const numEl = document.getElementById("donutNum");
+        const unitEl = document.getElementById("donutUnit");
+        if (focusMachine) {
+          const count = Number((focusMachine.project_summary && focusMachine.project_summary.total_remaining) || 0);
+          const pct = total > 0 ? (count / total) * 100 : 0;
+          if (capEl) capEl.textContent = focusMachine.short_label || focusMachine.machine_id;
+          if (numEl) numEl.textContent = String(count);
+          if (unitEl) unitEl.textContent = `${pct.toFixed(1)}%`;
+        } else {
+          if (capEl) capEl.textContent = "全部待办";
+          if (numEl) numEl.textContent = String(total);
+          if (unitEl) unitEl.textContent = "项";
+        }
       }
 
       function renderVizDonut(machines) {
@@ -2393,6 +2468,9 @@
           count: Number((m.project_summary && m.project_summary.total_remaining) || 0),
           colorVar: vizColorVar(idx),
         }));
+        const focusId = getDonutFocusId();
+        const focusSlice = focusId ? slicesData.find((s) => s.m.machine_id === focusId) : null;
+        const focusPct = focusSlice && total > 0 ? (focusSlice.count / total) * 100 : 0;
         const positive = slicesData.filter((s) => s.count > 0);
         let offset = 0;
         const sliceEls = positive.map((s) => {
@@ -2400,26 +2478,31 @@
           const len = frac * C;
           const gap = positive.length > 1 ? Math.min(1.6, len * 0.28) : 0;
           const dash = Math.max(0, len - gap);
-          const active = state.machine === s.m.machine_id;
-          const dim = state.machine !== "all" && !active;
-          const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="${active ? 25 : 21}" class="viz-slice${active ? " active" : ""}${dim ? " dim" : ""}" style="stroke:${s.colorVar}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" data-select-machine="${esc(s.m.machine_id)}"><title>${esc(s.m.short_label || s.m.machine_id)} · ${s.count} 项 (${(frac * 100).toFixed(1)}%)</title></circle>`;
+          const active = focusId === s.m.machine_id;
+          const dim = !!focusId && !active;
+          const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="${active ? 25 : 21}" class="viz-slice${active ? " active" : ""}${dim ? " dim" : ""}" style="stroke:${s.colorVar}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" data-donut-machine="${esc(s.m.machine_id)}"><title>${esc(s.m.short_label || s.m.machine_id)} · ${s.count} 项 (${(frac * 100).toFixed(1)}%)</title></circle>`;
           offset += len;
           return el;
         }).join("");
+        const centerCap = focusSlice ? (focusSlice.m.short_label || focusSlice.m.machine_id) : "全部待办";
+        const centerNum = focusSlice ? focusSlice.count : total;
+        const centerUnit = focusSlice ? `${focusPct.toFixed(1)}%` : "项";
         donutHost.innerHTML = `
           <svg viewBox="0 0 210 210" role="img" aria-label="各机剩余任务分布环形图，共 ${total} 项">
             <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="21" class="viz-donut-track"></circle>
             ${sliceEls}
-            <text x="${cx}" y="${cy - 26}" text-anchor="middle" class="viz-donut-cap">全机群剩余</text>
-            <text x="${cx}" y="${cy + 7}" text-anchor="middle" class="viz-donut-num">${total}</text>
-            <text x="${cx}" y="${cy + 28}" text-anchor="middle" class="viz-donut-unit">项</text>
+            <circle cx="${cx}" cy="${cy}" r="52" class="viz-donut-center-hit" data-donut-reset="1" role="button" tabindex="0" aria-label="点击圆心返回全部待办"><title>点击圆心返回全部</title></circle>
+            <text x="${cx}" y="${cy - 26}" text-anchor="middle" class="viz-donut-cap" id="donutCap">${esc(centerCap)}</text>
+            <text x="${cx}" y="${cy + 7}" text-anchor="middle" class="viz-donut-num" id="donutNum">${esc(centerNum)}</text>
+            <text x="${cx}" y="${cy + 28}" text-anchor="middle" class="viz-donut-unit" id="donutUnit">${esc(centerUnit)}</text>
           </svg>
         `;
         const legendHtml = slicesData.map((s) => {
           const pct = total > 0 ? (s.count / total) * 100 : 0;
-          const active = state.machine === s.m.machine_id;
+          const active = focusId === s.m.machine_id;
+          const pressed = state.machine === s.m.machine_id;
           return `
-            <button type="button" class="viz-legend-item${active ? " active" : ""}" data-select-machine="${esc(s.m.machine_id)}" aria-pressed="${active ? "true" : "false"}">
+            <button type="button" class="viz-legend-item${active ? " active" : ""}" data-donut-machine="${esc(s.m.machine_id)}" aria-pressed="${pressed ? "true" : "false"}">
               <span class="viz-dot" style="background:${s.colorVar}"></span>
               <span class="viz-legend-name">${esc(s.m.short_label || s.m.machine_id)}</span>
               <span class="viz-legend-val">${s.count}项</span>
@@ -2428,6 +2511,25 @@
           `;
         }).join("");
         legendHost.innerHTML = legendHtml || `<div class="viz-empty">暂无待办任务</div>`;
+        const supportsHover = !window.matchMedia || window.matchMedia("(hover: hover)").matches;
+        if (supportsHover) {
+          const bindHover = (el) => {
+            const mid = el.getAttribute("data-donut-machine");
+            if (!mid) return;
+            el.addEventListener("mouseenter", () => {
+              state.hoverMachine = mid;
+              updateDonutView(machines);
+            });
+            el.addEventListener("mouseleave", () => {
+              if (state.hoverMachine === mid) {
+                state.hoverMachine = null;
+                updateDonutView(machines);
+              }
+            });
+          };
+          donutHost.querySelectorAll("[data-donut-machine]").forEach(bindHover);
+          legendHost.querySelectorAll("[data-donut-machine]").forEach(bindHover);
+        }
       }
 
       function renderVizSchedule(machines, allProjects) {
@@ -2649,9 +2751,10 @@
         const panel = document.getElementById("vizPanel");
         if (!panel) return;
         const machines = allMachines || [];
+        const projects = (allProjects || []).filter((p) => !isSmokeProject(p));
         renderVizLoadChart(machines);
         renderVizDonut(machines);
-        renderVizSchedule(machines, allProjects || []);
+        renderVizSchedule(machines, projects);
         renderVizSummary(machines);
       }
 
@@ -2661,12 +2764,13 @@
           return;
         }
         const allMachines = state.data.machines || [];
-        const allProjects = state.data.projects || [];
+        const allProjects = (state.data.projects || []).filter((p) => !isSmokeProject(p));
+        state.hoverMachine = null;
         renderMachineTabs(allMachines);
         const machines = getFilteredMachines();
         const projects = getFilteredProjects();
         renderHeaderMetaAndAlerts(allMachines, allProjects);
-        renderSummary(machines, allProjects);
+        updateVizSubtitle(allMachines, allProjects);
         renderViz(allMachines, allProjects);
         renderMachines(machines, allProjects);
         renderProjects(projects);
@@ -2724,6 +2828,7 @@
       function selectMachine(mid) {
         const all = (state.data && state.data.machines) || [];
         if (mid !== "all" && !all.some((m) => m.machine_id === mid)) return;
+        state.hoverMachine = null;
         state.machine = mid;
         document.querySelectorAll(".seg-btn").forEach((b) => {
           b.classList.toggle("active", b.dataset.machine === mid);
@@ -2744,6 +2849,17 @@
       });
 
       document.getElementById("vizPanel").addEventListener("click", (e) => {
+        const resetBtn = e.target.closest("[data-donut-reset]");
+        if (resetBtn) {
+          selectMachine("all");
+          return;
+        }
+        const donutSel = e.target.closest("[data-donut-machine]");
+        if (donutSel) {
+          const mid = donutSel.getAttribute("data-donut-machine");
+          selectMachine(state.machine === mid ? "all" : mid);
+          return;
+        }
         const sel = e.target.closest("[data-select-machine]");
         if (sel) {
           selectMachine(sel.getAttribute("data-select-machine"));
@@ -2761,6 +2877,19 @@
 
       document.getElementById("vizPanel").addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
+        const resetBtn = e.target.closest("[data-donut-reset]");
+        if (resetBtn) {
+          e.preventDefault();
+          selectMachine("all");
+          return;
+        }
+        const donutSel = e.target.closest("[data-donut-machine]");
+        if (donutSel) {
+          e.preventDefault();
+          const mid = donutSel.getAttribute("data-donut-machine");
+          selectMachine(state.machine === mid ? "all" : mid);
+          return;
+        }
         const sel = e.target.closest("[data-select-machine]");
         if (!sel) return;
         e.preventDefault();
