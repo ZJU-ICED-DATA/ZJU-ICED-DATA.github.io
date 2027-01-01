@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T13:15:36Z",
-  "generated_cst": "2027-01-01 21:15:36 +08:00",
+  "generated_utc": "2027-01-01T13:18:58Z",
+  "generated_cst": "2027-01-01 21:18:58 +08:00",
   "summary": {
     "total_running_jobs": 7,
     "total_pending_jobs": 0,
@@ -94,8 +94,8 @@
       ],
       "eta": {
         "remaining_h": 69.86,
-        "finish_cst": "01-04 19:07",
-        "text": "全部清空预计 01-04 19:07 · 剩 ~2.9天（含实测速率）",
+        "finish_cst": "01-04 19:10",
+        "text": "全部清空预计 01-04 19:10 · 剩 ~2.9天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -171,8 +171,8 @@
       "partition": "master",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T12:48:36Z",
-      "timestamp_local": "2027-01-01 20:48:36",
+      "timestamp_utc": "2027-01-01T13:18:40Z",
+      "timestamp_local": "2027-01-01 21:18:40",
       "queue": {
         "running_count": 1,
         "pending_count": 0,
@@ -184,28 +184,28 @@
             "job_id": "1149",
             "name": "S1-PathB_Pd63-FS-freq",
             "state": "RUNNING",
-            "time": "1:18:23",
+            "time": "1:48:27",
             "cpus": 112,
             "nodelist_reason": "8480-RN"
           }
         ]
       },
       "system": {
-        "uptime": "28 days,  8:05",
+        "uptime": "28 days,  8:35",
         "load_avg": [
-          56.22,
-          56.3,
-          56.27
+          56.43,
+          56.35,
+          56.29
         ],
-        "cpu_us": 24.7,
-        "cpu_sy": 0.6,
-        "cpu_id": 74.7,
-        "cpu_busy": 25.3,
+        "cpu_us": 24.9,
+        "cpu_sy": 0.5,
+        "cpu_id": 74.6,
+        "cpu_busy": 25.4,
         "mem_total_gib": 377.5,
-        "mem_used_gib": 26.2,
-        "mem_avail_gib": 348.0,
-        "mem_used_pct": 6.9,
-        "running_tasks": 58,
+        "mem_used_gib": 26.3,
+        "mem_avail_gib": 347.9,
+        "mem_used_pct": 7.0,
+        "running_tasks": 57,
         "top_processes": []
       },
       "disk": {
@@ -235,8 +235,8 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:18",
-        "text": "全部清空预计 01-03 10:18 · 剩 ~37h02m（含实测速率）",
+        "finish_cst": "01-03 10:21",
+        "text": "全部清空预计 01-03 10:21 · 剩 ~37h02m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -376,8 +376,8 @@
       "alerts": [],
       "eta": {
         "remaining_h": 7.66,
-        "finish_cst": "01-02 04:55",
-        "text": "首包约 01-01 21:48 · 全部预计 01-02 04:55 完（剩 7h40m）",
+        "finish_cst": "01-02 04:58",
+        "text": "首包约 01-01 21:51 · 全部预计 01-02 04:58 完（剩 7h40m）",
         "source": "live_tqdm"
       }
     }
@@ -472,9 +472,9 @@
       "eta": {
         "remaining_h": 7.66,
         "first_h": 0.55,
-        "finish_cst": "01-02 04:55",
-        "first_finish_cst": "01-01 21:48",
-        "text": "首包约 01-01 21:48 · 全清约 01-02 04:55（剩 7h40m）",
+        "finish_cst": "01-02 04:58",
+        "first_finish_cst": "01-01 21:51",
+        "text": "首包约 01-01 21:51 · 全清约 01-02 04:58（剩 7h40m）",
         "source": "live_tqdm"
       },
       "live_job_ids": [
@@ -1203,9 +1203,9 @@
       ],
       "eta": {
         "remaining_h": 35.74,
-        "finish_cst": "01-03 09:00",
+        "finish_cst": "01-03 09:03",
         "rate_tph": 1.29,
-        "text": "预计 01-03 09:00 完 · 剩 ~35h45m（实测 1.3项/h）",
+        "text": "预计 01-03 09:03 完 · 剩 ~35h45m（实测 1.3项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -1482,9 +1482,9 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:17",
+        "finish_cst": "01-03 10:21",
         "rate_tph": 0.19,
-        "text": "预计 01-03 10:17 完 · 剩 ~37h02m（实测 0.2项/h）",
+        "text": "预计 01-03 10:21 完 · 剩 ~37h02m（实测 0.2项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -2390,9 +2390,9 @@
       ],
       "eta": {
         "remaining_h": 34.12,
-        "finish_cst": "01-03 07:22",
+        "finish_cst": "01-03 07:26",
         "rate_tph": 1.7,
-        "text": "预计 01-03 07:22 完 · 剩 ~34h07m（2并发估算）",
+        "text": "预计 01-03 07:26 完 · 剩 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       },
       "live_job_ids": [],
