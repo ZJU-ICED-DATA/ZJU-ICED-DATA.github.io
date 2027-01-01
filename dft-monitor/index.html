@@ -37,6 +37,12 @@
 
       --accent: #38bdf8;
       --track: rgba(148, 163, 184, 0.14);
+      --viz-1: #38bdf8;
+      --viz-2: #34d399;
+      --viz-3: #fbbf24;
+      --viz-4: #a78bfa;
+      --viz-5: #fb7185;
+      --viz-6: #2dd4bf;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
@@ -73,6 +79,12 @@
 
       --accent: #0284c7;
       --track: rgba(15, 23, 42, 0.09);
+      --viz-1: #0284c7;
+      --viz-2: #059669;
+      --viz-3: #d97706;
+      --viz-4: #7c3aed;
+      --viz-5: #e11d48;
+      --viz-6: #0d9488;
       --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
 
@@ -846,6 +858,541 @@
       border-color: var(--blue-border);
     }
 
+    /* Visualization Panel: Workload & Future Horizon */
+    .viz-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .viz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .viz-panel.collapsed .viz-head { border-bottom-color: transparent; }
+    .viz-head-l { min-width: 0; }
+    .viz-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .viz-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .viz-toggle-btn {
+      appearance: none;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .viz-toggle-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .viz-toggle-btn:active { transform: scale(0.97); }
+    .viz-toggle-icon {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+    .viz-panel.collapsed .viz-toggle-icon { transform: rotate(180deg); }
+    .viz-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .viz-panel.collapsed .viz-body { display: none; }
+
+    .viz-grid-a {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .viz-grid-a { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .viz-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .viz-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .viz-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .viz-card-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .viz-grade-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      flex: none;
+      white-space: nowrap;
+      padding-top: 1px;
+    }
+    .viz-grade-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex: none;
+    }
+    .viz-grade-dot.ok { background: var(--green); }
+    .viz-grade-dot.mid { background: var(--blue); }
+    .viz-grade-dot.crit { background: var(--red); }
+
+    .viz-load-chart {
+      width: 100%;
+      min-width: 0;
+    }
+    .viz-load-chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .viz-load-row { cursor: pointer; outline: none; }
+    .viz-row-hit {
+      fill: transparent;
+      transition: fill 0.15s ease;
+    }
+    .viz-load-row:hover .viz-row-hit { fill: var(--card-hover); }
+    .viz-load-row:focus-visible .viz-row-hit {
+      stroke: var(--accent);
+      stroke-width: 1;
+    }
+    .viz-load-row.active .viz-row-hit {
+      fill: var(--blue-bg);
+      stroke: var(--blue-border);
+      stroke-width: 1;
+    }
+    .viz-load-name {
+      fill: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: var(--sans);
+    }
+    .viz-load-sub {
+      fill: var(--subtle);
+      font-size: 8.5px;
+      font-family: var(--mono);
+    }
+    .viz-metric-label {
+      fill: var(--muted);
+      font-size: 8.5px;
+      font-family: var(--sans);
+    }
+    .viz-bar-track { fill: var(--track); }
+    .viz-bar.ok { fill: var(--green); }
+    .viz-bar.mid { fill: var(--blue); }
+    .viz-bar.crit { fill: var(--red); }
+    .viz-bar.none { fill: var(--border-strong); }
+    .viz-load-val {
+      font-size: 8.5px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      text-anchor: end;
+    }
+    .viz-load-val.ok { fill: var(--green); }
+    .viz-load-val.mid { fill: var(--blue); }
+    .viz-load-val.crit { fill: var(--red); }
+    .viz-load-val.none { fill: var(--subtle); }
+
+    .viz-donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .viz-donut {
+      width: 150px;
+      height: 150px;
+      flex: none;
+      margin: 0 auto;
+    }
+    .viz-donut svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .viz-donut-track {
+      fill: none;
+      stroke: var(--track);
+    }
+    .viz-slice {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .viz-slice.dim { opacity: 0.28; }
+    .viz-slice:hover { opacity: 0.85; }
+    .viz-donut-cap {
+      fill: var(--muted);
+      font-size: 9.5px;
+      font-family: var(--sans);
+    }
+    .viz-donut-num {
+      fill: var(--text);
+      font-size: 36px;
+      font-weight: 700;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .viz-donut-unit {
+      fill: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--sans);
+    }
+    .viz-donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    @media (max-width: 860px) {
+      .viz-donut-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .viz-donut-legend { width: 100%; }
+    }
+    .viz-legend-item {
+      appearance: none;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .viz-legend-item:hover { background: var(--card-hover); }
+    .viz-legend-item.active {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+    .viz-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .viz-legend-name {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .viz-legend-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .viz-legend-pct {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      min-width: 42px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .viz-sched-card { gap: 10px; }
+    .viz-sched-head { align-items: center; }
+    .viz-mode-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex: none;
+    }
+    .viz-mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .viz-mode-btn:hover:not(.active) { color: var(--text); }
+    .viz-mode-btn.active {
+      background: var(--blue-bg);
+      color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue-border);
+    }
+    .viz-schedule {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .viz-sched-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 226px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .viz-sched-row:hover { background: var(--card); }
+    .viz-sched-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .viz-sched-row.active { background: var(--blue-bg); }
+    .viz-sched-label {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .viz-sched-name {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viz-sched-sub {
+      font-size: 9.5px;
+      color: var(--subtle);
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viz-sched-track {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .viz-sched-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      display: flex;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .viz-sched-bar.has-val { min-width: 4px; }
+    .viz-sched-bar.sev-ok { background: var(--green); }
+    .viz-sched-bar.sev-mid { background: var(--blue); }
+    .viz-sched-bar.sev-heavy { background: var(--amber); }
+    .viz-sched-bar.est {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--blue-border) 0 5px,
+        var(--blue-bg) 5px 10px
+      );
+      box-shadow: inset 0 0 0 1px var(--blue-border);
+      border: 1px dashed var(--blue);
+      box-sizing: border-box;
+    }
+    .viz-task-seg { height: 100%; }
+    .viz-task-seg.queue { background: var(--blue); }
+    .viz-task-seg.todo { background: var(--viz-4); }
+    .viz-task-seg.queue + .viz-task-seg.todo {
+      box-shadow: inset 1px 0 0 var(--card-2);
+    }
+    .viz-grid-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-strong);
+      opacity: 0.55;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .viz-sched-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      text-align: right;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .viz-sched-meta .m-strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .viz-sched-ruler {
+      position: relative;
+      height: 18px;
+      margin: 2px 236px 0 102px;
+    }
+    .viz-tick {
+      position: absolute;
+      top: 0;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--subtle);
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .viz-tick.first { transform: none; }
+    .viz-tick.last { transform: translateX(-100%); }
+    .viz-sched-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .viz-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .viz-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      flex: none;
+    }
+    .viz-swatch.ok { background: var(--green); }
+    .viz-swatch.mid { background: var(--blue); }
+    .viz-swatch.heavy { background: var(--amber); }
+    .viz-swatch.queue { background: var(--blue); }
+    .viz-swatch.todo { background: var(--viz-4); }
+    .viz-swatch.est {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--blue-border) 0 3px,
+        var(--blue-bg) 3px 6px
+      );
+      box-shadow: inset 0 0 0 1px var(--blue-border);
+    }
+    .viz-ref-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .viz-ref-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 999px;
+      padding: 1px 7px;
+      flex: none;
+    }
+    .viz-ref-item { min-width: 0; }
+    .viz-ref-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+    .viz-ref-link.blue { color: var(--blue); }
+    .viz-ref-link:hover { text-decoration-style: solid; }
+    .viz-ref-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+    .viz-empty {
+      padding: 14px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -931,6 +1478,43 @@
       }
       .proj-name { font-size: 13.5px; }
       .more-btn { height: 42px; font-size: 13px; }
+      .viz-head { padding: 10px 11px; }
+      .viz-title { font-size: 13px; }
+      .viz-subtitle { font-size: 10.5px; }
+      .viz-toggle-btn { height: 34px; padding: 0 10px; }
+      .viz-body { padding: 10px; gap: 10px; }
+      .viz-card { padding: 10px; }
+      .viz-donut-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .viz-donut { width: 140px; height: 140px; }
+      .viz-donut-legend { width: 100%; gap: 3px; }
+      .viz-legend-item { padding: 7px 8px; font-size: 12px; }
+      .viz-sched-head { align-items: flex-start; }
+      .viz-mode-pills { width: 100%; }
+      .viz-mode-btn {
+        flex: 1 1 0;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .viz-sched-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        padding: 9px 4px;
+      }
+      .viz-sched-meta {
+        text-align: left;
+        white-space: normal;
+        font-size: 10.5px;
+      }
+      .viz-sched-track { height: 16px; }
+      .viz-sched-ruler {
+        margin: 2px 0 0 0;
+      }
+      .viz-ref-summary { font-size: 10.5px; padding: 8px; }
     }
 
     @media (max-width: 360px) {
@@ -943,6 +1527,10 @@
         border-left: none;
         border-top: 1px solid var(--border);
       }
+      .viz-card-head { gap: 4px; }
+      .viz-grade-legend { font-size: 9.5px; }
+      .viz-legend-pct { min-width: 38px; }
+      .viz-mode-btn { font-size: 11px; padding: 0 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1003,6 +1591,66 @@
       <button class="seg-btn" data-machine="rtx4090-gpu-8x" type="button">Para-4090</button>
     </nav>
 
+    <section class="viz-panel" id="vizPanel" aria-label="算力负荷与未来排期看板">
+      <div class="viz-head">
+        <div class="viz-head-l">
+          <div class="viz-title">算力负荷与未来排期看板</div>
+          <div class="viz-subtitle">实时负荷对比 · 待办分布 · 预计空闲时间</div>
+        </div>
+        <button class="viz-toggle-btn" id="vizToggleBtn" type="button" aria-expanded="true" aria-controls="vizBody">
+          <span id="vizToggleText">收起</span>
+          <svg class="svg-icon viz-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="viz-body" id="vizBody">
+        <div class="viz-grid-a">
+          <div class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <div class="viz-card-title">各机实时负荷</div>
+                <div class="viz-card-sub">CPU 物理核负载（load/核）· 磁盘占用 · 槽位占用</div>
+              </div>
+              <div class="viz-grade-legend" aria-hidden="true">
+                <span class="viz-grade-dot ok"></span>&lt;70%
+                <span class="viz-grade-dot mid"></span>70–89%
+                <span class="viz-grade-dot crit"></span>≥90%
+              </div>
+            </div>
+            <div class="viz-load-chart" id="vizLoadChart"></div>
+          </div>
+          <div class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <div class="viz-card-title">未来待办任务分布</div>
+                <div class="viz-card-sub">按机器 · 剩余任务数占比</div>
+              </div>
+            </div>
+            <div class="viz-donut-wrap">
+              <div class="viz-donut" id="vizDonut"></div>
+              <div class="viz-donut-legend" id="vizDonutLegend"></div>
+            </div>
+          </div>
+        </div>
+        <div class="viz-card viz-sched-card">
+          <div class="viz-card-head viz-sched-head">
+            <div>
+              <div class="viz-card-title">未来时间工作负荷排期</div>
+              <div class="viz-card-sub">Future Workload Horizon · 每机预计清空时间与积压规模</div>
+            </div>
+            <div class="viz-mode-pills" id="vizModePills" role="group" aria-label="排期图模式">
+              <button class="viz-mode-btn active" data-viz-mode="hours" type="button" aria-pressed="true">按预计耗时 (h)</button>
+              <button class="viz-mode-btn" data-viz-mode="tasks" type="button" aria-pressed="false">按积压任务 (项)</button>
+            </div>
+          </div>
+          <div class="viz-schedule" id="vizSchedule"></div>
+          <div class="viz-sched-legend" id="vizSchedLegend"></div>
+          <div class="viz-ref-summary" id="vizSummary"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="machines-grid two-col" id="machinesGrid" aria-label="算力节点状态"></section>
 
     <div class="sec-head">
@@ -1030,6 +1678,7 @@
         data: window.__DFT_HUB_DATA__ || null,
         machine: "all",
         filter: "active",
+        vizMode: "hours",
         openProjects: new Set(),
         expandedLimits: new Map(),
       };
@@ -1439,6 +2088,430 @@
         });
       }
 
+      function getCpuLoadInfo(m) {
+        const sys = m.system || {};
+        const cores = Number(m.physical_cores || m.logical_cpus || 0);
+        const load0 = Array.isArray(sys.load_avg) && sys.load_avg.length
+          ? Number(sys.load_avg[0])
+          : NaN;
+        if (Number.isFinite(load0) && cores > 0) {
+          const raw = (load0 / cores) * 100;
+          const pct = Math.max(0, Math.min(100, raw));
+          return {
+            pct,
+            raw,
+            source: "load",
+            valueText: `load ${Math.round(pct)}%`,
+            detail: `load ${load0.toFixed(2)} / ${cores} 核 = ${raw.toFixed(1)}%`,
+          };
+        }
+        const busy = sys.cpu_busy != null ? Number(sys.cpu_busy) : NaN;
+        if (Number.isFinite(busy)) {
+          const pct = Math.max(0, Math.min(100, busy));
+          return {
+            pct,
+            raw: busy,
+            source: "busy",
+            valueText: `busy ${Math.round(pct)}%`,
+            detail: `cpu_busy ${busy}%`,
+          };
+        }
+        return null;
+      }
+
+      function getDiskPct(m) {
+        const v = m.disk && m.disk.use_pct;
+        if (v == null || Number.isNaN(Number(v))) return null;
+        return Math.max(0, Math.min(100, Number(v)));
+      }
+
+      function getSlotInfo(m) {
+        const running = (m.queue && m.queue.running_count) || 0;
+        const max = Number(m.max_concurrent_jobs || 2) || 2;
+        const raw = (running / max) * 100;
+        return {
+          running,
+          max,
+          raw,
+          pct: Math.max(0, Math.min(100, raw)),
+          valueText: `${running}/${max}`,
+        };
+      }
+
+      function severityClass(pct) {
+        if (pct == null || Number.isNaN(Number(pct))) return "none";
+        const n = Number(pct);
+        if (n >= 90) return "crit";
+        if (n >= 70) return "mid";
+        return "ok";
+      }
+
+      function scheduleSevClass(h) {
+        if (h == null || Number.isNaN(Number(h))) return "est";
+        const n = Number(h);
+        if (n < 6) return "ok";
+        if (n <= 24) return "mid";
+        return "heavy";
+      }
+
+      function vizColorVar(index) {
+        return `var(--viz-${(index % 6) + 1})`;
+      }
+
+      function isMachineOnline(m) {
+        if (!m.timestamp_utc) return false;
+        const ts = Date.parse(m.timestamp_utc);
+        if (Number.isNaN(ts)) return false;
+        return (Date.now() - ts) <= 24 * 3600 * 1000;
+      }
+
+      function renderVizLoadChart(machines) {
+        const host = document.getElementById("vizLoadChart");
+        if (!host) return;
+        if (!machines.length) {
+          host.innerHTML = `<div class="viz-empty">暂无机器数据</div>`;
+          return;
+        }
+        const measured = Math.round(host.clientWidth || 0);
+        const W = Math.max(280, Math.min(720, measured || 500));
+        const rowH = 46;
+        const H = machines.length * rowH + 2;
+        const compact = W < 380;
+        const labelW = compact ? 70 : 100;
+        const metricW = compact ? 28 : 34;
+        const valueW = compact ? 50 : 58;
+        const barX = labelW + metricW;
+        const trackW = Math.max(56, W - barX - valueW - 2);
+        const rows = machines.map((m, i) => {
+          const y = i * rowH;
+          const active = state.machine === m.machine_id;
+          const cpu = getCpuLoadInfo(m);
+          const diskPct = getDiskPct(m);
+          const slot = getSlotInfo(m);
+          const cores = Number(m.physical_cores || m.logical_cpus || 0);
+          const sub = cores > 0 ? `${cores}核` : "核心未知";
+          const cpuSev = cpu ? severityClass(cpu.pct) : "none";
+          const diskSev = severityClass(diskPct);
+          const slotSev = severityClass(slot.pct);
+          const bars = [
+            {
+              label: "CPU",
+              pct: cpu ? cpu.pct : 0,
+              hasValue: !!cpu,
+              sev: cpuSev,
+              val: cpu ? cpu.valueText : "-",
+            },
+            {
+              label: "磁盘",
+              pct: diskPct == null ? 0 : diskPct,
+              hasValue: diskPct != null,
+              sev: diskSev,
+              val: diskPct == null ? "-" : `${Math.round(diskPct)}%`,
+            },
+            {
+              label: "槽位",
+              pct: slot.pct,
+              hasValue: true,
+              sev: slotSev,
+              val: slot.valueText,
+            },
+          ];
+          const barRows = bars.map((b, idx) => {
+            const by = y + 4 + idx * 12;
+            const fillW = b.hasValue ? (b.pct / 100) * trackW : 0;
+            const w = fillW > 0 ? Math.max(fillW, 4) : 0;
+            return `
+              <text x="${labelW + 2}" y="${by + 7}" class="viz-metric-label">${esc(b.label)}</text>
+              <rect x="${barX}" y="${by}" width="${trackW}" height="8" rx="4" class="viz-bar-track"></rect>
+              ${w > 0 ? `<rect x="${barX}" y="${by}" width="${w.toFixed(1)}" height="8" rx="4" class="viz-bar ${b.sev}"></rect>` : ""}
+              <text x="${W - 2}" y="${by + 7}" class="viz-load-val ${b.sev}">${esc(b.val)}</text>
+            `;
+          }).join("");
+          const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · 槽位 ${slot.running}/${slot.max} (${slot.raw.toFixed(0)}%)`;
+          return `
+            <g class="viz-load-row${active ? " active" : ""}" data-select-machine="${esc(m.machine_id)}" role="button" tabindex="0" aria-label="${esc(title)}">
+              <title>${esc(title)}</title>
+              <rect x="0" y="${y + 1}" width="${W}" height="${rowH - 4}" rx="8" class="viz-row-hit"></rect>
+              <text x="4" y="${y + 20}" class="viz-load-name">${esc(m.short_label || m.machine_id)}</text>
+              <text x="4" y="${y + 32}" class="viz-load-sub">${esc(sub)}</text>
+              ${barRows}
+            </g>
+          `;
+        }).join("");
+        host.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="各机实时负荷柱状图">
+            ${rows}
+          </svg>
+        `;
+      }
+
+      function renderVizDonut(machines) {
+        const donutHost = document.getElementById("vizDonut");
+        const legendHost = document.getElementById("vizDonutLegend");
+        if (!donutHost || !legendHost) return;
+        const total = machines.reduce((acc, m) => {
+          return acc + Number((m.project_summary && m.project_summary.total_remaining) || 0);
+        }, 0);
+        const cx = 95;
+        const cy = 95;
+        const r = 63;
+        const C = 2 * Math.PI * r;
+        const slicesData = machines.map((m, idx) => ({
+          m,
+          idx,
+          count: Number((m.project_summary && m.project_summary.total_remaining) || 0),
+          colorVar: vizColorVar(idx),
+        }));
+        const positive = slicesData.filter((s) => s.count > 0);
+        let offset = 0;
+        const sliceEls = positive.map((s) => {
+          const frac = total > 0 ? s.count / total : 0;
+          const len = frac * C;
+          const gap = positive.length > 1 ? Math.min(1.6, len * 0.28) : 0;
+          const dash = Math.max(0, len - gap);
+          const active = state.machine === s.m.machine_id;
+          const dim = state.machine !== "all" && !active;
+          const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="${active ? 25 : 21}" class="viz-slice${active ? " active" : ""}${dim ? " dim" : ""}" style="stroke:${s.colorVar}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" data-select-machine="${esc(s.m.machine_id)}"><title>${esc(s.m.short_label || s.m.machine_id)} · ${s.count} 项 (${(frac * 100).toFixed(1)}%)</title></circle>`;
+          offset += len;
+          return el;
+        }).join("");
+        donutHost.innerHTML = `
+          <svg viewBox="0 0 190 190" role="img" aria-label="各机剩余任务分布环形图，共 ${total} 项">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="21" class="viz-donut-track"></circle>
+            ${sliceEls}
+            <text x="${cx}" y="${cy - 32}" text-anchor="middle" class="viz-donut-cap">全机群剩余</text>
+            <text x="${cx}" y="${cy + 7}" text-anchor="middle" class="viz-donut-num">${total}</text>
+            <text x="${cx}" y="${cy + 26}" text-anchor="middle" class="viz-donut-unit">项</text>
+          </svg>
+        `;
+        const legendHtml = slicesData.map((s) => {
+          const pct = total > 0 ? (s.count / total) * 100 : 0;
+          const active = state.machine === s.m.machine_id;
+          return `
+            <button type="button" class="viz-legend-item${active ? " active" : ""}" data-select-machine="${esc(s.m.machine_id)}" aria-pressed="${active ? "true" : "false"}">
+              <span class="viz-dot" style="background:${s.colorVar}"></span>
+              <span class="viz-legend-name">${esc(s.m.short_label || s.m.machine_id)}</span>
+              <span class="viz-legend-val">${s.count}项</span>
+              <span class="viz-legend-pct">${pct.toFixed(1)}%</span>
+            </button>
+          `;
+        }).join("");
+        legendHost.innerHTML = legendHtml || `<div class="viz-empty">暂无待办任务</div>`;
+      }
+
+      function renderVizSchedule(machines, allProjects) {
+        const host = document.getElementById("vizSchedule");
+        const legendHost = document.getElementById("vizSchedLegend");
+        if (!host) return;
+        const isHours = state.vizMode !== "tasks";
+        const taskStatsByMachine = new Map();
+        for (const p of (allProjects || [])) {
+          const c = p.counts || {};
+          const cur = taskStatsByMachine.get(p.machine_id) || { running: 0, queued: 0, todo: 0 };
+          cur.running += Number(c.running || 0);
+          cur.queued += Number(c.queued || 0);
+          cur.todo += Number(c.todo || 0);
+          taskStatsByMachine.set(p.machine_id, cur);
+        }
+        const hoursValues = machines
+          .map((m) => (m.eta && m.eta.remaining_h != null ? Number(m.eta.remaining_h) : null))
+          .filter((h) => Number.isFinite(h) && h > 0);
+        const maxH = Math.max(24, ...hoursValues);
+        const maxTasks = Math.max(1, ...machines.map((m) => {
+          return Number((m.project_summary && m.project_summary.total_remaining) || 0);
+        }));
+        const hoursTicks = [{ v: 0, label: "现在" }];
+        if (maxH > 12) hoursTicks.push({ v: 12, label: "12h" });
+        if (maxH > 24) hoursTicks.push({ v: 24, label: "24h" });
+        if (maxH > 48) hoursTicks.push({ v: 48, label: "48h" });
+        hoursTicks.push({ v: maxH, label: "Max" });
+        const gridLines = isHours
+          ? hoursTicks
+            .filter((t) => t.v > 0 && t.v < maxH)
+            .map((t) => `<i class="viz-grid-line" style="left:${((t.v / maxH) * 100).toFixed(2)}%"></i>`)
+            .join("")
+          : "";
+
+        let rowsHtml = "";
+        if (!machines.length) {
+          rowsHtml = `<div class="viz-empty">暂无机器排期数据</div>`;
+        } else {
+          rowsHtml = machines.map((m) => {
+            const mid = m.machine_id;
+            const total = Number((m.project_summary && m.project_summary.total_remaining) || 0);
+            const eta = m.eta || {};
+            const h = eta.remaining_h != null && Number.isFinite(Number(eta.remaining_h))
+              ? Number(eta.remaining_h)
+              : null;
+            const finish = eta.finish_cst || "";
+            const active = state.machine === mid;
+            const cores = Number(m.physical_cores || m.logical_cpus || 0);
+            const slot = getSlotInfo(m);
+            const sub = `${cores > 0 ? cores + "核" : "核心未知"} · ${slot.running}/${slot.max}槽`;
+            let barHtml = "";
+            let metaHtml = "";
+            let metaPlain = "";
+            if (isHours) {
+              if (h != null) {
+                const pct = maxH > 0 ? Math.max(0, Math.min(100, (h / maxH) * 100)) : 0;
+                const w = pct > 0 ? Math.max(pct, 1.5) : 0;
+                const sev = scheduleSevClass(h);
+                barHtml = w > 0
+                  ? `<div class="viz-sched-bar has-val sev-${sev}" style="width:${Math.min(100, w).toFixed(2)}%"></div>`
+                  : "";
+                metaPlain = `~${h.toFixed(1)}h · ${total}项${finish ? ` · 预计 ${finish}` : ""}`;
+                metaHtml = `<span class="m-strong">~${h.toFixed(1)}h</span> · ${total}项${finish ? ` · 预计 ${esc(finish)}` : ""}`;
+              } else if (total > 0) {
+                const fallbackH = Math.min(maxH, Math.max(0.85, total * 0.85));
+                const pct = maxH > 0 ? Math.max(1.5, (fallbackH / maxH) * 100) : 1.5;
+                barHtml = `<div class="viz-sched-bar has-val est" style="width:${Math.min(100, pct).toFixed(2)}%"></div>`;
+                metaPlain = `ETA 估算中 · ${total}项`;
+                metaHtml = `ETA 估算中 · ${total}项`;
+              } else {
+                metaPlain = "当前空闲 · 0项";
+                metaHtml = metaPlain;
+              }
+            } else {
+              const st = taskStatsByMachine.get(mid) || { running: 0, queued: 0, todo: 0 };
+              const activeQ = st.running + st.queued;
+              const todoN = st.todo;
+              const segSum = activeQ + todoN;
+              if (total > 0) {
+                const pct = maxTasks > 0 ? Math.max(0, Math.min(100, (total / maxTasks) * 100)) : 0;
+                const w = Math.max(pct, 2.5);
+                const qw = segSum > 0 ? (activeQ / segSum) * 100 : 0;
+                const tw = segSum > 0 ? (todoN / segSum) * 100 : 0;
+                barHtml = `<div class="viz-sched-bar viz-task-bar has-val" style="width:${Math.min(100, w).toFixed(2)}%">
+                  ${activeQ > 0 ? `<span class="viz-task-seg queue" style="width:${qw.toFixed(2)}%"></span>` : ""}
+                  ${todoN > 0 ? `<span class="viz-task-seg todo" style="width:${tw.toFixed(2)}%"></span>` : ""}
+                </div>`;
+                metaPlain = `${total}项 · 队列 ${activeQ} · 待提交 ${todoN}`;
+                metaHtml = `<span class="m-strong">${total}项</span> · 队列 ${activeQ} · 待提交 ${todoN}`;
+              } else {
+                metaPlain = "当前空闲 · 0项";
+                metaHtml = metaPlain;
+              }
+            }
+            const label = m.short_label || mid;
+            return `
+              <div class="viz-sched-row${active ? " active" : ""}" data-select-machine="${esc(mid)}" role="button" tabindex="0" aria-label="${esc(`${label} ${metaPlain}`)}">
+                <div class="viz-sched-label">
+                  <span class="viz-sched-name">${esc(label)}</span>
+                  <span class="viz-sched-sub">${esc(sub)}</span>
+                </div>
+                <div class="viz-sched-track">
+                  ${barHtml}
+                  ${gridLines}
+                </div>
+                <div class="viz-sched-meta">${metaHtml}</div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        let rulerHtml = "";
+        if (isHours) {
+          const ticksHtml = hoursTicks.map((t, idx) => {
+            const pct = maxH > 0 ? (t.v / maxH) * 100 : 0;
+            const cls = idx === 0 ? " first" : (idx === hoursTicks.length - 1 ? " last" : "");
+            return `<span class="viz-tick${cls}" style="left:${pct.toFixed(2)}%">${esc(t.label)}</span>`;
+          }).join("");
+          rulerHtml = `<div class="viz-sched-ruler">${ticksHtml}</div>`;
+        } else {
+          rulerHtml = `
+            <div class="viz-sched-ruler">
+              <span class="viz-tick first" style="left:0%">0</span>
+              <span class="viz-tick" style="left:50%">${Math.round(maxTasks / 2)}项</span>
+              <span class="viz-tick last" style="left:100%">Max ${maxTasks} 项</span>
+            </div>
+          `;
+        }
+        host.innerHTML = rowsHtml + rulerHtml;
+
+        if (legendHost) {
+          legendHost.innerHTML = isHours
+            ? `
+              <span class="viz-lg"><i class="viz-swatch ok"></i>&lt;6h 即将空闲</span>
+              <span class="viz-lg"><i class="viz-swatch mid"></i>6–24h 中载</span>
+              <span class="viz-lg"><i class="viz-swatch heavy"></i>&gt;24h 重载</span>
+              <span class="viz-lg"><i class="viz-swatch est"></i>无 ETA 估算（斜纹）</span>
+            `
+            : `
+              <span class="viz-lg"><i class="viz-swatch queue"></i>当前队列（Running + Pending）</span>
+              <span class="viz-lg"><i class="viz-swatch todo"></i>后续待提交计划（Todo）</span>
+            `;
+        }
+        document.querySelectorAll("#vizModePills .viz-mode-btn").forEach((btn) => {
+          const active = btn.dataset.vizMode === (isHours ? "hours" : "tasks");
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function renderVizSummary(machines) {
+        const host = document.getElementById("vizSummary");
+        if (!host) return;
+        const cpuMachines = machines.filter((m) => {
+          const id = (m.machine_id || "").toLowerCase();
+          const model = (m.cpu_model || "").toLowerCase();
+          return !id.includes("gpu") && !model.includes("gpu");
+        });
+        let fastest = null;
+        for (const m of cpuMachines) {
+          const total = Number((m.project_summary && m.project_summary.total_remaining) || 0);
+          const hRaw = m.eta && m.eta.remaining_h;
+          let h = null;
+          let finish = "";
+          if (hRaw != null && Number.isFinite(Number(hRaw))) {
+            h = Number(hRaw);
+            finish = (m.eta && m.eta.finish_cst) || "";
+          } else if (total === 0) {
+            h = 0;
+            finish = "现在";
+          }
+          if (h == null) continue;
+          if (!fastest || h < fastest.h) {
+            fastest = { m, h, finish, total };
+          }
+        }
+        let lowest = null;
+        for (const m of cpuMachines) {
+          if (!isMachineOnline(m)) continue;
+          const cpu = getCpuLoadInfo(m);
+          if (!cpu) continue;
+          if (!lowest || cpu.pct < lowest.cpu.pct) {
+            lowest = { m, cpu };
+          }
+        }
+        const parts = [];
+        if (fastest) {
+          const m = fastest.m;
+          const detail = fastest.h <= 0
+            ? `已空闲`
+            : `~${fastest.h.toFixed(1)}h${fastest.finish ? ` · 预计 ${fastest.finish}` : ""} · ${fastest.total}项`;
+          parts.push(`<span class="viz-ref-item">最快空闲 CPU：<button type="button" class="viz-ref-link" data-select-machine="${esc(m.machine_id)}">${esc(m.short_label || m.machine_id)}</button> <span class="viz-ref-val">${esc(detail)}</span></span>`);
+        } else {
+          parts.push(`<span class="viz-ref-item">最快空闲 CPU：<span class="viz-ref-val">暂无在排 CPU 机器</span></span>`);
+        }
+        if (lowest) {
+          const m = lowest.m;
+          parts.push(`<span class="viz-ref-item">当前负荷最低在线 CPU：<button type="button" class="viz-ref-link blue" data-select-machine="${esc(m.machine_id)}">${esc(m.short_label || m.machine_id)}</button> <span class="viz-ref-val">${esc(lowest.cpu.detail)}</span></span>`);
+        } else {
+          parts.push(`<span class="viz-ref-item">当前负荷最低在线 CPU：<span class="viz-ref-val">暂无在线数据</span></span>`);
+        }
+        host.innerHTML = `<span class="viz-ref-tag">调度参考</span>${parts.join("")}`;
+      }
+
+      function renderViz(allMachines, allProjects) {
+        const panel = document.getElementById("vizPanel");
+        if (!panel) return;
+        const machines = allMachines || [];
+        renderVizLoadChart(machines);
+        renderVizDonut(machines);
+        renderVizSchedule(machines, allProjects || []);
+        renderVizSummary(machines);
+      }
+
       function render() {
         if (!state.data) {
           document.getElementById("machinesGrid").innerHTML = `<div class="empty-msg">未加载到数据，请点击刷新</div>`;
@@ -1451,6 +2524,7 @@
         const projects = getFilteredProjects();
         renderHeaderMetaAndAlerts(allMachines, allProjects);
         renderSummary(machines, allProjects);
+        renderViz(allMachines, allProjects);
         renderMachines(machines, allProjects);
         renderProjects(projects);
         requestAnimationFrame(syncAllPills);
@@ -1504,16 +2578,50 @@
         syncPill("projFilters", "filterPill", ".chip.active");
       }
 
-      document.getElementById("machineTabs").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
-        state.machine = btn.dataset.machine;
-        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        if (btn.scrollIntoView) {
-          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      function selectMachine(mid) {
+        const all = (state.data && state.data.machines) || [];
+        if (mid !== "all" && !all.some((m) => m.machine_id === mid)) return;
+        state.machine = mid;
+        document.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.machine === mid);
+        });
+        const activeBtn = Array.from(document.querySelectorAll("#machineTabs .seg-btn"))
+          .find((b) => b.dataset.machine === mid);
+        if (activeBtn && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
         syncPill("machineTabs", "machinePill", ".seg-btn.active");
         render();
+      }
+
+      document.getElementById("machineTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        selectMachine(btn.dataset.machine);
+      });
+
+      document.getElementById("vizPanel").addEventListener("click", (e) => {
+        const sel = e.target.closest("[data-select-machine]");
+        if (sel) {
+          selectMachine(sel.getAttribute("data-select-machine"));
+          return;
+        }
+        const modeBtn = e.target.closest("[data-viz-mode]");
+        if (modeBtn) {
+          state.vizMode = modeBtn.dataset.vizMode === "tasks" ? "tasks" : "hours";
+          renderViz(
+            (state.data && state.data.machines) || [],
+            (state.data && state.data.projects) || []
+          );
+        }
+      });
+
+      document.getElementById("vizPanel").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const sel = e.target.closest("[data-select-machine]");
+        if (!sel) return;
+        e.preventDefault();
+        selectMachine(sel.getAttribute("data-select-machine"));
       });
 
       document.getElementById("projFilters").addEventListener("click", (e) => {
@@ -1527,6 +2635,16 @@
 
       window.addEventListener("resize", syncAllPills);
       window.addEventListener("orientationchange", () => setTimeout(syncAllPills, 120));
+      let vizResizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(vizResizeTimer);
+        vizResizeTimer = setTimeout(() => {
+          const panel = document.getElementById("vizPanel");
+          if (state.data && panel && !panel.classList.contains("collapsed")) {
+            renderViz(state.data.machines || [], state.data.projects || []);
+          }
+        }, 160);
+      });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncAllPills);
       }
@@ -1559,6 +2677,42 @@
 
       document.getElementById("refreshBtn").addEventListener("click", () => fetchLatest(true));
 
+      const VIZ_COLLAPSE_KEY = "dft_viz_collapsed";
+      function readVizCollapsed() {
+        try {
+          return localStorage.getItem(VIZ_COLLAPSE_KEY) === "1";
+        } catch (err) {
+          return false;
+        }
+      }
+      function saveVizCollapsed(collapsed) {
+        try {
+          localStorage.setItem(VIZ_COLLAPSE_KEY, collapsed ? "1" : "0");
+        } catch (err) {
+          // Ignore storage failures (private mode / restricted webview).
+        }
+      }
+      function applyVizCollapsed(collapsed) {
+        const panel = document.getElementById("vizPanel");
+        const btn = document.getElementById("vizToggleBtn");
+        const text = document.getElementById("vizToggleText");
+        if (!panel) return;
+        panel.classList.toggle("collapsed", !!collapsed);
+        if (btn) btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        if (text) text.textContent = collapsed ? "展开" : "收起";
+      }
+      document.getElementById("vizToggleBtn").addEventListener("click", () => {
+        const panel = document.getElementById("vizPanel");
+        const next = !panel.classList.contains("collapsed");
+        applyVizCollapsed(next);
+        saveVizCollapsed(next);
+        if (!next && state.data) {
+          requestAnimationFrame(() => {
+            renderViz(state.data.machines || [], state.data.projects || []);
+          });
+        }
+      });
+
       applyTheme(localStorage.getItem("dft_hub_theme") === "light" ? "light" : "dark");
       document.getElementById("themeBtn").addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
@@ -1566,6 +2720,7 @@
         applyTheme(next);
       });
 
+      applyVizCollapsed(readVizCollapsed());
       render();
       requestAnimationFrame(syncAllPills);
       fetchLatest(false);
