@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T17:50:43Z",
-  "generated_cst": "2027-01-02 01:50:43 +08:00",
+  "generated_utc": "2027-01-01T17:52:19Z",
+  "generated_cst": "2027-01-02 01:52:19 +08:00",
   "summary": {
     "total_running_jobs": 6,
     "total_pending_jobs": 11,
@@ -94,8 +94,8 @@
       ],
       "eta": {
         "remaining_h": 59.19,
-        "finish_cst": "01-04 13:02",
-        "text": "全部清空预计 01-04 13:02 · 剩 ~2.5天（含实测速率）",
+        "finish_cst": "01-04 13:03",
+        "text": "全部清空预计 01-04 13:03 · 剩 ~2.5天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -165,8 +165,8 @@
       ],
       "eta": {
         "remaining_h": 14.71,
-        "finish_cst": "01-02 16:33",
-        "text": "全部清空预计 01-02 16:33 · 剩 ~14h43m（并发估算）",
+        "finish_cst": "01-02 16:34",
+        "text": "全部清空预计 01-02 16:34 · 剩 ~14h43m（并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -341,8 +341,8 @@
       ],
       "eta": {
         "remaining_h": 3.48,
-        "finish_cst": "01-02 05:19",
-        "text": "全部清空预计 01-02 05:19 · 剩 ~3h29m（含实测速率）",
+        "finish_cst": "01-02 05:21",
+        "text": "全部清空预计 01-02 05:21 · 剩 ~3h29m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -421,8 +421,8 @@
       ],
       "eta": {
         "remaining_h": 17.06,
-        "finish_cst": "01-02 18:54",
-        "text": "全部清空预计 01-02 18:54 · 剩 ~17h04m（并发估算）",
+        "finish_cst": "01-02 18:55",
+        "text": "全部清空预计 01-02 18:55 · 剩 ~17h04m（并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -499,9 +499,9 @@
       },
       "alerts": [],
       "eta": {
-        "remaining_h": 4.69,
+        "remaining_h": 4.67,
         "finish_cst": "01-02 06:32",
-        "text": "首包约 01-02 06:32 · 全部预计 01-02 06:32 完（剩 4h41m）",
+        "text": "首包约 01-02 06:32 · 全部预计 01-02 06:32 完（剩 4h40m）",
         "source": "live_tqdm"
       }
     }
@@ -569,13 +569,13 @@
       ],
       "live_in_queue": true,
       "eta": {
-        "remaining_h": 4.69,
-        "own_remaining_h": 4.69,
+        "remaining_h": 4.67,
+        "own_remaining_h": 4.67,
         "queued_after_h": 0.0,
-        "first_h": 4.69,
+        "first_h": 4.67,
         "finish_cst": "01-02 06:32",
         "first_finish_cst": "01-02 06:32",
-        "text": "预计 01-02 06:32 完（剩 4h42m）",
+        "text": "预计 01-02 06:32 完（剩 4h40m）",
         "source": "live_tqdm"
       }
     },
@@ -1199,10 +1199,10 @@
         "remaining_h": 25.07,
         "own_remaining_h": 25.07,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 02:54",
+        "finish_cst": "01-03 02:56",
         "rate_tph": 1.54,
         "tag": "实测 1.5项/h",
-        "text": "预计 01-03 02:54 完 · 剩 ~25h04m（实测 1.5项/h）",
+        "text": "预计 01-03 02:56 完 · 剩 ~25h04m（实测 1.5项/h）",
         "source": "git_measured"
       }
     },
@@ -1492,10 +1492,10 @@
         "remaining_h": 3.48,
         "own_remaining_h": 3.48,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 05:19",
+        "finish_cst": "01-02 05:21",
         "rate_tph": 1.46,
         "tag": "实测 1.5项/h",
-        "text": "预计 01-02 05:19 完 · 剩 ~3h29m（实测 1.5项/h）",
+        "text": "预计 01-02 05:21 完 · 剩 ~3h29m（实测 1.5项/h）",
         "source": "git_measured"
       }
     },
@@ -1891,10 +1891,10 @@
         "remaining_h": 13.53,
         "own_remaining_h": 13.53,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 15:22",
+        "finish_cst": "01-02 15:24",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "预计 01-02 15:22 完 · 剩 ~13h32m（2并发估算）",
+        "text": "预计 01-02 15:24 完 · 剩 ~13h32m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2800,10 +2800,10 @@
         "remaining_h": 59.19,
         "own_remaining_h": 34.12,
         "queued_after_h": 25.07,
-        "finish_cst": "01-04 13:02",
+        "finish_cst": "01-04 13:03",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-04 13:02 完 · 排队 +25h04m / 纯耗时 ~34h07m（2并发估算）",
+        "text": "顺延预计 01-04 13:03 完 · 排队 +25h04m / 纯耗时 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3334,10 +3334,10 @@
         "remaining_h": 16.47,
         "own_remaining_h": 16.47,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 18:18",
+        "finish_cst": "01-02 18:20",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "预计 01-02 18:18 完 · 剩 ~16h28m（2并发估算）",
+        "text": "预计 01-02 18:20 完 · 剩 ~16h28m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3403,10 +3403,10 @@
         "remaining_h": 14.71,
         "own_remaining_h": 1.18,
         "queued_after_h": 13.53,
-        "finish_cst": "01-02 16:33",
+        "finish_cst": "01-02 16:34",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-02 16:33 完 · 排队 +13h32m / 纯耗时 ~1h11m（2并发估算）",
+        "text": "顺延预计 01-02 16:34 完 · 排队 +13h32m / 纯耗时 ~1h11m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3457,10 +3457,10 @@
         "remaining_h": 17.06,
         "own_remaining_h": 0.59,
         "queued_after_h": 16.47,
-        "finish_cst": "01-02 18:54",
+        "finish_cst": "01-02 18:55",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-02 18:54 完 · 排队 +16h28m / 纯耗时 ~35m（2并发估算）",
+        "text": "顺延预计 01-02 18:55 完 · 排队 +16h28m / 纯耗时 ~35m（2并发估算）",
         "source": "lane_estimate"
       }
     },
