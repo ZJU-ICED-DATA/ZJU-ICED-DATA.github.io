@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T19:15:23Z",
-  "generated_cst": "2027-01-02 03:15:23 +08:00",
+  "generated_utc": "2027-01-01T19:16:26Z",
+  "generated_cst": "2027-01-02 03:16:26 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 7,
@@ -99,8 +99,8 @@
       "lease": null,
       "eta": {
         "remaining_h": 39.04,
-        "finish_cst": "01-03 18:17",
-        "text": "全部清空预计 01-03 18:17 · 剩 ~39h02m（含实测速率）",
+        "finish_cst": "01-03 18:18",
+        "text": "全部清空预计 01-03 18:18 · 剩 ~39h02m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -173,8 +173,8 @@
       "lease": null,
       "eta": {
         "remaining_h": 22.3,
-        "finish_cst": "01-03 01:33",
-        "text": "全部清空预计 01-03 01:33 · 剩 ~22h18m（含实测速率）",
+        "finish_cst": "01-03 01:34",
+        "text": "全部清空预计 01-03 01:34 · 剩 ~22h18m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -320,8 +320,8 @@
       "lease": null,
       "eta": {
         "remaining_h": 4.53,
-        "finish_cst": "01-02 07:47",
-        "text": "全部清空预计 01-02 07:47 · 剩 ~4h32m（含实测速率）",
+        "finish_cst": "01-02 07:48",
+        "text": "全部清空预计 01-02 07:48 · 剩 ~4h32m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -389,8 +389,8 @@
       "lease": null,
       "eta": {
         "remaining_h": 16.47,
-        "finish_cst": "01-02 19:43",
-        "text": "全部清空预计 01-02 19:43 · 剩 ~16h28m（2并发估算）",
+        "finish_cst": "01-02 19:44",
+        "text": "全部清空预计 01-02 19:44 · 剩 ~16h28m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -743,10 +743,10 @@
         "remaining_h": 4.53,
         "own_remaining_h": 4.53,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 07:47",
+        "finish_cst": "01-02 07:48",
         "rate_tph": 1.09,
         "tag": "实测 1.1项/h",
-        "text": "预计 01-02 07:47 完 · 剩 ~4h32m（实测 1.1项/h）",
+        "text": "预计 01-02 07:48 完 · 剩 ~4h32m（实测 1.1项/h）",
         "source": "git_measured"
       }
     },
@@ -1330,10 +1330,10 @@
         "remaining_h": 18.45,
         "own_remaining_h": 18.45,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:42",
+        "finish_cst": "01-02 21:43",
         "rate_tph": 1.9,
         "tag": "实测 1.9项/h",
-        "text": "预计 01-02 21:42 完 · 剩 ~18h27m（实测 1.9项/h）",
+        "text": "预计 01-02 21:43 完 · 剩 ~18h27m（实测 1.9项/h）",
         "source": "git_measured"
       }
     },
@@ -1689,10 +1689,10 @@
         "remaining_h": 22.3,
         "own_remaining_h": 22.3,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 01:33",
+        "finish_cst": "01-03 01:34",
         "rate_tph": 0.9,
         "tag": "实测 0.9项/h",
-        "text": "预计 01-03 01:33 完 · 剩 ~22h18m（实测 0.9项/h）",
+        "text": "预计 01-03 01:34 完 · 剩 ~22h18m（实测 0.9项/h）",
         "source": "git_measured"
       }
     },
@@ -2374,10 +2374,10 @@
         "remaining_h": 39.04,
         "own_remaining_h": 20.59,
         "queued_after_h": 18.45,
-        "finish_cst": "01-03 18:17",
+        "finish_cst": "01-03 18:18",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-03 18:17 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）",
+        "text": "顺延预计 01-03 18:18 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2918,10 +2918,10 @@
         "remaining_h": 16.47,
         "own_remaining_h": 16.47,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 19:43",
+        "finish_cst": "01-02 19:44",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "预计 01-02 19:43 完 · 剩 ~16h28m（2并发估算）",
+        "text": "预计 01-02 19:44 完 · 剩 ~16h28m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3344,6 +3344,7 @@
         "ceo2-dac-levela",
         "ceo2-dac"
       ],
+      "latest_updated": "2027-01-02T02:42:35+0800",
       "counts": {
         "total": 221,
         "done": 78,
@@ -3400,8 +3401,8 @@
       ],
       "eta": {
         "remaining_h": 39.04,
-        "finish_cst": "01-03 18:17",
-        "text": "预计 01-03 18:17 完 · 剩 ~39h02m（3台机并行）",
+        "finish_cst": "01-03 18:18",
+        "text": "预计 01-03 18:18 完 · 剩 ~39h02m（3台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3416,7 +3417,7 @@
           "transferred_count": 0,
           "progress_pct": 67.6,
           "running": 2,
-          "eta_text": "预计 01-02 21:42 完 · 剩 ~18h27m（实测 1.9项/h）"
+          "eta_text": "预计 01-02 21:43 完 · 剩 ~18h27m（实测 1.9项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3429,7 +3430,7 @@
           "transferred_count": 23,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 18:17 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）"
+          "eta_text": "顺延预计 01-03 18:18 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3442,7 +3443,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "预计 01-02 19:43 完 · 剩 ~16h28m（2并发估算）"
+          "eta_text": "预计 01-02 19:44 完 · 剩 ~16h28m（2并发估算）"
         },
         {
           "slug": "ceo2-dac",
@@ -3455,7 +3456,7 @@
           "transferred_count": 0,
           "progress_pct": 12.5,
           "running": 0,
-          "eta_text": "预计 01-03 01:33 完 · 剩 ~22h18m（实测 0.9项/h）"
+          "eta_text": "预计 01-03 01:34 完 · 剩 ~22h18m（实测 0.9项/h）"
         }
       ]
     },
@@ -3465,6 +3466,7 @@
       "slugs": [
         "pd-ito"
       ],
+      "latest_updated": "2027-01-02T03:15:07+0800",
       "counts": {
         "total": 59,
         "done": 40,
@@ -3499,8 +3501,8 @@
       ],
       "eta": {
         "remaining_h": 4.53,
-        "finish_cst": "01-02 07:47",
-        "text": "预计 01-02 07:47 完 · 剩 ~4h32m（1台机并行）",
+        "finish_cst": "01-02 07:48",
+        "text": "预计 01-02 07:48 完 · 剩 ~4h32m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3515,7 +3517,7 @@
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 2,
-          "eta_text": "预计 01-02 07:47 完 · 剩 ~4h32m（实测 1.1项/h）"
+          "eta_text": "预计 01-02 07:48 完 · 剩 ~4h32m（实测 1.1项/h）"
         }
       ]
     },
@@ -3525,6 +3527,7 @@
       "slugs": [
         "tonanlin"
       ],
+      "latest_updated": "2026-12-30T21:10:00+0800",
       "counts": {
         "total": 16,
         "done": 13,
@@ -3580,6 +3583,7 @@
       "slugs": [
         "paper1_q1_batch1"
       ],
+      "latest_updated": "2027-01-01T15:17:20+0800",
       "counts": {
         "total": 17,
         "done": 17,
@@ -3623,6 +3627,7 @@
       "slugs": [
         "ss-ceo2"
       ],
+      "latest_updated": "2026-12-30T21:10:00+0800",
       "counts": {
         "total": 10,
         "done": 10,
@@ -3661,54 +3666,12 @@
       ]
     },
     {
-      "family_id": "scr-tnt",
-      "display_name": "SCR-TNT",
-      "slugs": [
-        "scr-tnt"
-      ],
-      "counts": {
-        "total": 7,
-        "done": 7,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 7,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
-      "progress_pct": 100.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
-      "eta": null,
-      "sub_projects": [
-        {
-          "slug": "scr-tnt",
-          "name": "SCR-TNT",
-          "machine_id": "epyc-9654-96c",
-          "machine_short": "9654-503",
-          "done": 7,
-          "effective_total": 7,
-          "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
-        }
-      ]
-    },
-    {
       "family_id": "bench-9654-parallel-20261231",
       "display_name": "bench-9654-parallel-20261231",
       "slugs": [
         "bench-9654-parallel-20261231"
       ],
+      "latest_updated": "2026-12-31T15:12:48+0800",
       "counts": {
         "total": 6,
         "done": 6,
@@ -3752,6 +3715,7 @@
       "slugs": [
         "vasp-slm"
       ],
+      "latest_updated": "2027-01-02T03:10:15+0800",
       "counts": {
         "total": 5,
         "done": 5,
@@ -3795,6 +3759,7 @@
       "slugs": [
         "ceo2-dac-phase1c"
       ],
+      "latest_updated": "2026-12-30T19:30:00+0800",
       "counts": {
         "total": 0,
         "done": 0,
@@ -3824,6 +3789,7 @@
       "slugs": [
         "cof-s-pt-uo2"
       ],
+      "latest_updated": "2026-12-30T19:30:00+0800",
       "counts": {
         "total": 0,
         "done": 0,
@@ -3853,6 +3819,7 @@
       "slugs": [
         "wzy-abcd"
       ],
+      "latest_updated": "2026-12-30T19:30:00+0800",
       "counts": {
         "total": 0,
         "done": 0,
@@ -3882,6 +3849,7 @@
       "slugs": [
         "wzy-pd"
       ],
+      "latest_updated": "2026-12-30T19:30:00+0800",
       "counts": {
         "total": 0,
         "done": 0,
