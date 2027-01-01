@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T07:59:18Z",
-  "generated_cst": "2027-01-01 15:59:18 +08:00",
+  "generated_utc": "2027-01-01T08:15:55Z",
+  "generated_cst": "2027-01-01 16:15:55 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 8,
@@ -104,8 +104,8 @@
       "partition": "master",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T07:45:36Z",
-      "timestamp_local": "2027-01-01 15:45:36",
+      "timestamp_utc": "2027-01-01T08:15:36Z",
+      "timestamp_local": "2027-01-01 16:15:36",
       "queue": {
         "running_count": 2,
         "pending_count": 8,
@@ -117,7 +117,7 @@
             "job_id": "1147",
             "name": "S1-PathA_O49-FS-freq",
             "state": "RUNNING",
-            "time": "13:46",
+            "time": "43:46",
             "cpus": 112,
             "nodelist_reason": "112核"
           },
@@ -125,7 +125,7 @@
             "job_id": "1172",
             "name": "S2v2-CO3-r3",
             "state": "RUNNING",
-            "time": "2:27:38",
+            "time": "2:57:38",
             "cpus": 112,
             "nodelist_reason": "112核"
           },
@@ -196,20 +196,20 @@
         ]
       },
       "system": {
-        "uptime": "28 days,  3:02",
+        "uptime": "28 days,  3:32",
         "load_avg": [
-          112.87,
-          112.82,
+          112.78,
+          112.92,
           112.86
         ],
-        "cpu_us": 46.3,
-        "cpu_sy": 4.1,
-        "cpu_id": 49.6,
-        "cpu_busy": 50.4,
+        "cpu_us": 47.8,
+        "cpu_sy": 2.5,
+        "cpu_id": 49.7,
+        "cpu_busy": 50.3,
         "mem_total_gib": 377.5,
-        "mem_used_gib": 39.1,
-        "mem_avail_gib": 333.3,
-        "mem_used_pct": 10.4,
+        "mem_used_gib": 36.6,
+        "mem_avail_gib": 335.8,
+        "mem_used_pct": 9.7,
         "running_tasks": 113,
         "top_processes": []
       },
