@@ -1313,7 +1313,13 @@
                   <div class="seg-q" style="width:${wQ}%"></div>
                 </div>
                 <div class="proj-foot">
-                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-" ? ` · 约 ${esc(p.eta_rem_label)}` : (p.eta && p.eta.finish_cst ? ` · 预计 ${esc(p.eta.finish_cst)}` : "")}</span>
+                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-"
+                    ? ` · 约 ${esc(p.eta_rem_label)}`
+                    : (p.eta && p.eta.finish_cst
+                        ? (p.eta.queued_after_h >= 0.2
+                            ? ` · 顺延预计 ${esc(p.eta.finish_cst)} (纯耗时 ~${esc(formatRemHours(p.eta.own_remaining_h))})`
+                            : ` · 预计 ${esc(p.eta.finish_cst)}`)
+                        : "")}</span>
                   <span class="proj-toggle-hint">${isOpen ? "收起" : `明细 (${tasks.length})`}${ICON_CHEVRON}</span>
                 </div>
               </button>
