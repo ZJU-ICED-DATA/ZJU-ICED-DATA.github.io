@@ -1111,13 +1111,14 @@
           : allProjects.filter((p) => p.machine_id === state.machine);
         const runJobs = machines.reduce((a, m) => a + (m.queue.running_count || 0), 0);
         const pdJobs = machines.reduce((a, m) => a + (m.queue.pending_count || 0), 0);
+        const planTasks = scoped.reduce((a, p) => a + ((p.counts && p.counts.todo) || 0), 0);
         const remTasks = scoped.reduce((a, p) => a + (p.remaining_count || 0), 0);
         const allEta = pickLatestEta(machines, "all_eta_iso", "all_eta_label", "已完成");
 
         document.getElementById("summaryStrip").innerHTML = `
           <div class="sum-cell">
-            <div class="sum-label">运行 / 排队</div>
-            <div class="sum-val"><span class="c-green">${runJobs}</span> <span class="c-muted">/</span> <span class="c-amber">${pdJobs}</span></div>
+            <div class="sum-label">运行 / 排队 / 计划</div>
+            <div class="sum-val"><span class="c-green">${runJobs}</span><span class="c-muted">/</span><span class="c-amber">${pdJobs}</span><span class="c-muted">/</span><span class="c-blue">${planTasks}</span></div>
           </div>
           <div class="sum-cell">
             <div class="sum-label">剩余总任务</div>
@@ -1150,15 +1151,22 @@
         `;
       }
 
-      function renderMachines(machines) {
+      function renderMachines(machines, allProjects) {
         const grid = document.getElementById("machinesGrid");
         grid.className = "machines-grid" + (machines.length > 1 ? " two-col" : "");
+
+        const planByMachine = new Map();
+        for (const p of (allProjects || [])) {
+          const mid = p.machine_id;
+          planByMachine.set(mid, (planByMachine.get(mid) || 0) + ((p.counts && p.counts.todo) || 0));
+        }
 
         grid.innerHTML = machines.map((m) => {
           const q = m.queue;
           const eta = m.eta || {};
           const sys = m.system || {};
           const disk = m.disk || {};
+          const planCount = planByMachine.get(m.machine_id) || 0;
           const isUnlinked = !m.timestamp_utc && !q.total_count && !m.project_summary.total_remaining;
           const age = isUnlinked ? { text: "未接入", cls: "", level: 0 } : formatAge(m.timestamp_utc);
           const hbShort = (m.timestamp_local || "").slice(11, 16) || "-";
@@ -1195,10 +1203,14 @@
               }).join("")}</div>`
             : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
 
-          const queueEtaMain = eta.queue_eta_label || (q.total_count ? `${q.running_count} 跑 / ${q.pending_count} 排` : "当前空闲");
+          const queueEtaMainHtml = eta.queue_eta_label
+            ? esc(eta.queue_eta_label)
+            : (q.total_count || planCount
+                ? `<span class="c-green">${q.running_count}</span><span class="c-muted">/</span><span class="c-amber">${q.pending_count}</span><span class="c-muted">/</span><span class="c-blue">${planCount}</span>`
+                : "当前空闲");
           const queueEtaSub = eta.queue_eta_label
             ? (q.total_count ? `约 ${eta.queue_rem_label} · ${q.total_count} 作业` : "当前空闲")
-            : (q.total_count ? `共 ${q.total_count} 个队列作业` : "无排队作业");
+            : (q.total_count || planCount ? `队列 ${q.total_count} 作业 · 计划 ${planCount} 项` : "无排队与计划作业");
           const allEtaMain = eta.all_eta_label || eta.finish_cst || (m.project_summary.total_remaining ? "估算中" : "已完成");
           const allEtaRem = eta.all_rem_label || (eta.remaining_h != null ? formatRemHours(eta.remaining_h) : "-");
           const allEtaSub = eta.all_eta_label || eta.finish_cst
@@ -1215,13 +1227,14 @@
                 <div class="m-badges">
                   <span class="pill pill-green">${q.running_count}/${m.max_concurrent_jobs || 2} RUN</span>
                   <span class="pill ${q.pending_count > 0 ? "pill-amber" : "pill-muted"}">${q.pending_count} PD</span>
+                  ${planCount > 0 ? `<span class="pill pill-blue">${planCount} 计划</span>` : ""}
                 </div>
               </div>
 
               <div class="eta-row">
                 <div class="eta-col">
-                  <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "当前队列状态"}</div>
-                  <div class="eta-main">${esc(queueEtaMain)}</div>
+                  <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "运行 / 排队 / 计划"}</div>
+                  <div class="eta-main">${queueEtaMainHtml}</div>
                   <div class="eta-sub">${esc(queueEtaSub)}</div>
                 </div>
                 <div class="eta-col">
@@ -1325,7 +1338,7 @@
         const projects = getFilteredProjects();
         renderHeaderMetaAndAlerts(allMachines, allProjects);
         renderSummary(machines, allProjects);
-        renderMachines(machines);
+        renderMachines(machines, allProjects);
         renderProjects(projects);
         requestAnimationFrame(syncAllPills);
       }
