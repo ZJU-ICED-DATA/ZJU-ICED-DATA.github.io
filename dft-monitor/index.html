@@ -19,8 +19,8 @@
       --border-strong: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
       --text-secondary: #cbd5e1;
-      --muted: #8b9bb4;
-      --subtle: #64748b;
+      --muted: #a3b4cc;
+      --subtle: #8a9bb5;
 
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.14);
@@ -43,6 +43,12 @@
       --viz-4: #a78bfa;
       --viz-5: #fb7185;
       --viz-6: #2dd4bf;
+      --fs-xs: 12.5px;
+      --fs-sm: 13.5px;
+      --fs-base: 15px;
+      --fs-md: 16.5px;
+      --fs-lg: 19px;
+      --fs-xl: 22px;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
@@ -101,10 +107,19 @@
       background-size: 28px 28px;
       color: var(--text);
       font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: var(--fs-base);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+    }
+
+    .brand-title,
+    .sec-title,
+    .viz-title,
+    .viz-card-title,
+    .proj-name {
+      text-wrap: balance;
     }
 
     button {
@@ -156,7 +171,7 @@
       gap: 2px;
     }
     .brand-title {
-      font-size: 16px;
+      font-size: var(--fs-lg);
       font-weight: 700;
       letter-spacing: -0.01em;
       display: flex;
@@ -181,7 +196,7 @@
       box-shadow: 0 0 0 3px var(--red-bg), 0 0 10px var(--red);
     }
     .brand-meta {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -201,11 +216,11 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      height: 38px;
-      min-width: 38px;
-      padding: 0 11px;
+      height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -218,7 +233,7 @@
       border-color: var(--border-strong);
     }
     .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.icon-only { padding: 0; width: 38px; }
+    .icon-btn.icon-only { padding: 0; width: 42px; }
     .icon-btn.spinning .spin-icon { animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -238,10 +253,10 @@
       border: 1px solid var(--amber-border);
       background: var(--amber-bg);
       color: var(--amber);
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       margin-bottom: 12px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .alert-banner.show { display: flex; }
     .alert-banner.crit {
@@ -265,7 +280,7 @@
       opacity: 0.8;
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       flex: none;
       transition: opacity 0.15s ease, background 0.15s ease;
@@ -290,12 +305,12 @@
       margin: 6px 2px -2px;
       padding-top: 8px;
       border-top: 1px dashed var(--border-strong);
-      font-size: 13px;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: var(--text-secondary);
     }
     .gpu-section-sub {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 500;
       color: var(--muted);
       font-family: var(--mono);
@@ -330,7 +345,7 @@
       background: var(--border);
     }
     .sum-label {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       margin-bottom: 3px;
       white-space: nowrap;
@@ -339,7 +354,7 @@
     }
     .sum-val {
       font-family: var(--mono);
-      font-size: clamp(14px, 3.8vw, 18px);
+      font-size: var(--fs-xl);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
@@ -349,7 +364,7 @@
     }
     @media (min-width: 640px) {
       .sum-cell { padding: 13px 16px; }
-      .sum-val { font-size: 20px; }
+      .sum-val { font-size: 24px; }
     }
     .c-green { color: var(--green); }
     .c-amber { color: var(--amber); }
@@ -400,10 +415,10 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      height: 38px;
-      padding: 0 13px;
+      height: 42px;
+      padding: 0 15px;
       border-radius: 999px;
       white-space: nowrap;
       scroll-snap-align: center;
@@ -414,8 +429,8 @@
       .seg-btn {
         flex: 1 1 0;
         min-width: 0;
-        height: 36px;
-        padding: 0 8px;
+        height: 42px;
+        padding: 0 15px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -444,7 +459,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -471,7 +486,7 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 7px;
-      font-size: 13px;
+      font-size: var(--fs-md);
       font-weight: 700;
       background: var(--blue-bg);
       color: var(--blue);
@@ -479,7 +494,7 @@
       font-family: var(--mono);
     }
     .m-hb {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -493,7 +508,7 @@
       align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -522,13 +537,13 @@
       border-left: 1px solid var(--border);
     }
     .eta-title {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       margin-bottom: 2px;
     }
     .eta-main {
       font-family: var(--mono);
-      font-size: 15px;
+      font-size: var(--fs-lg);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text);
@@ -538,7 +553,7 @@
       text-overflow: ellipsis;
     }
     .eta-sub {
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--subtle);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -565,7 +580,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 4px;
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
     }
@@ -589,7 +604,7 @@
     .meter-fill.warn { background: var(--amber); }
     .meter-fill.crit { background: var(--red); }
     .meter-sub {
-      font-size: 10px;
+      font-size: var(--fs-xs);
       color: var(--subtle);
       font-family: var(--mono);
       white-space: nowrap;
@@ -622,7 +637,7 @@
     }
     .job-name {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: var(--fs-base);
       font-weight: 700;
       word-break: break-all;
       color: var(--text);
@@ -634,7 +649,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px 10px;
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -644,10 +659,10 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text-secondary);
-      padding: 1px 6px;
+      padding: 2px 8px;
       border-radius: 5px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-sm);
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -657,7 +672,7 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .job-id-btn .svg-icon { width: 11px; height: 11px; }
+    .job-id-btn .svg-icon { width: 13px; height: 13px; }
     .job-eta {
       color: var(--blue);
       font-weight: 600;
@@ -668,7 +683,7 @@
       padding: 14px 12px;
       text-align: center;
       color: var(--subtle);
-      font-size: 12px;
+      font-size: var(--fs-sm);
       background: var(--card-2);
       border-radius: var(--radius-sm);
       border: 1px dashed var(--border);
@@ -683,7 +698,7 @@
       margin: 20px 2px 10px;
     }
     .sec-title {
-      font-size: 14px;
+      font-size: var(--fs-md);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -691,7 +706,7 @@
     }
     .sec-count {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       font-weight: 600;
     }
@@ -725,10 +740,10 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      height: 28px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       white-space: nowrap;
       transition: color 0.2s ease;
@@ -779,9 +794,9 @@
       min-width: 0;
     }
     .proj-m-tag {
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 5px;
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       background: var(--card-2);
       color: var(--muted);
@@ -789,13 +804,13 @@
       font-family: var(--mono);
     }
     .proj-name {
-      font-size: 14px;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: var(--text);
     }
     .proj-pct {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       flex: none;
@@ -819,7 +834,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -868,22 +883,22 @@
     }
     .task-id {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: var(--fs-base);
       font-weight: 600;
       word-break: break-all;
       color: var(--text-secondary);
     }
     .task-eta {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: var(--blue);
       line-height: 1.35;
     }
     .task-desc {
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -897,7 +912,7 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--accent);
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -926,14 +941,14 @@
     .viz-panel.collapsed .viz-head { border-bottom-color: transparent; }
     .viz-head-l { min-width: 0; }
     .viz-title {
-      font-size: 14px;
+      font-size: var(--fs-md);
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--text);
       line-height: 1.3;
     }
     .viz-subtitle {
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       margin-top: 1px;
     }
@@ -943,13 +958,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      height: 32px;
-      padding: 0 10px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
@@ -966,7 +981,7 @@
     }
     .viz-panel.collapsed .viz-toggle-icon { transform: rotate(180deg); }
     .viz-body {
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -985,7 +1000,7 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 16px;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -999,12 +1014,12 @@
       flex-wrap: wrap;
     }
     .viz-card-title {
-      font-size: 12.5px;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: var(--text);
     }
     .viz-card-sub {
-      font-size: 10.5px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       margin-top: 1px;
     }
@@ -1012,7 +1027,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 10px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       font-family: var(--mono);
       flex: none;
@@ -1057,18 +1072,18 @@
     }
     .viz-load-name {
       fill: var(--text);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 700;
       font-family: var(--sans);
     }
     .viz-load-sub {
       fill: var(--subtle);
-      font-size: 8.5px;
+      font-size: 12.5px;
       font-family: var(--mono);
     }
     .viz-metric-label {
       fill: var(--muted);
-      font-size: 8.5px;
+      font-size: 12.5px;
       font-family: var(--sans);
     }
     .viz-bar-track { fill: var(--track); }
@@ -1077,7 +1092,7 @@
     .viz-bar.crit { fill: var(--red); }
     .viz-bar.none { fill: var(--border-strong); }
     .viz-load-val {
-      font-size: 8.5px;
+      font-size: 13px;
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
       text-anchor: end;
@@ -1094,8 +1109,8 @@
       min-width: 0;
     }
     .viz-donut {
-      width: 150px;
-      height: 150px;
+      width: 200px;
+      height: 200px;
       flex: none;
       margin: 0 auto;
     }
@@ -1116,12 +1131,12 @@
     .viz-slice:hover { opacity: 0.85; }
     .viz-donut-cap {
       fill: var(--muted);
-      font-size: 9.5px;
+      font-size: 13px;
       font-family: var(--sans);
     }
     .viz-donut-num {
       fill: var(--text);
-      font-size: 36px;
+      font-size: 28px;
       font-weight: 700;
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
@@ -1157,9 +1172,9 @@
       grid-template-columns: 10px minmax(0, 1fr) auto auto;
       align-items: center;
       gap: 7px;
-      padding: 5px 7px;
+      padding: 6px 8px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 13px;
       text-align: left;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -1176,6 +1191,7 @@
     }
     .viz-legend-name {
       font-family: var(--mono);
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -1185,6 +1201,7 @@
     }
     .viz-legend-val {
       font-family: var(--mono);
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
       font-weight: 600;
@@ -1192,9 +1209,10 @@
     }
     .viz-legend-pct {
       font-family: var(--mono);
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
-      min-width: 42px;
+      min-width: 48px;
       text-align: right;
       white-space: nowrap;
     }
@@ -1216,10 +1234,10 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: var(--fs-sm);
       font-weight: 600;
-      height: 28px;
-      padding: 0 11px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease;
@@ -1237,7 +1255,7 @@
     }
     .viz-sched-row {
       display: grid;
-      grid-template-columns: 92px minmax(0, 1fr) 226px;
+      grid-template-columns: 104px minmax(0, 1fr) 268px;
       align-items: center;
       gap: 10px;
       padding: 8px 4px;
@@ -1260,7 +1278,7 @@
     }
     .viz-sched-name {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
@@ -1268,7 +1286,7 @@
       text-overflow: ellipsis;
     }
     .viz-sched-sub {
-      font-size: 9.5px;
+      font-size: 13px;
       color: var(--subtle);
       font-family: var(--mono);
       white-space: nowrap;
@@ -1277,7 +1295,7 @@
     }
     .viz-sched-track {
       position: relative;
-      height: 18px;
+      height: 22px;
       border-radius: 999px;
       background: var(--track);
       overflow: hidden;
@@ -1286,8 +1304,8 @@
     .viz-sched-bar {
       position: absolute;
       left: 0;
-      top: 0;
-      bottom: 0;
+      top: 4px;
+      height: 14px;
       border-radius: 999px;
       transition: width 0.3s ease;
       display: flex;
@@ -1326,7 +1344,7 @@
     }
     .viz-sched-meta {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
       text-align: right;
@@ -1339,13 +1357,13 @@
     }
     .viz-sched-ruler {
       position: relative;
-      height: 18px;
-      margin: 2px 236px 0 102px;
+      height: 20px;
+      margin: 2px 278px 0 114px;
     }
     .viz-tick {
       position: absolute;
       top: 0;
-      font-size: 10px;
+      font-size: 12.5px;
       font-family: var(--mono);
       color: var(--subtle);
       transform: translateX(-50%);
@@ -1358,7 +1376,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 14px;
-      font-size: 10.5px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       padding-top: 2px;
     }
@@ -1393,16 +1411,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 5px 10px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.6;
     }
     .viz-ref-tag {
-      font-size: 10px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -1420,7 +1438,7 @@
       padding: 0;
       margin: 0;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--green);
       text-decoration: underline;
@@ -1438,7 +1456,7 @@
       padding: 14px;
       text-align: center;
       color: var(--subtle);
-      font-size: 11px;
+      font-size: var(--fs-sm);
     }
 
     /* Toast */
@@ -1452,7 +1470,7 @@
       border: 1px solid rgba(148, 163, 184, 0.28);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       opacity: 0;
@@ -1465,7 +1483,7 @@
     footer {
       margin-top: 22px;
       text-align: center;
-      font-size: 11px;
+      font-size: var(--fs-xs);
       color: var(--subtle);
       font-family: var(--mono);
     }
@@ -1478,15 +1496,16 @@
         padding: 10px 10px max(32px, env(safe-area-inset-bottom));
       }
       .icon-btn {
-        height: 40px;
-        min-width: 40px;
+        height: 42px;
+        min-width: 42px;
         padding: 0 10px;
       }
-      .icon-btn.icon-only { width: 40px; }
+      .icon-btn.icon-only { width: 42px; }
+      .summary-strip { grid-template-columns: 1.25fr 0.85fr 0.9fr; }
       .sum-cell { padding: 10px 8px; }
-      .sum-label { font-size: 10.5px; }
-      .sum-val { font-size: clamp(13px, 3.6vw, 16px); }
-      .card { padding: 12px; gap: 10px; }
+      .sum-label { font-size: var(--fs-xs); }
+      .sum-val { font-size: var(--fs-xl); }
+      .card { padding: 14px; gap: 12px; }
       .m-head {
         flex-wrap: wrap;
         align-items: flex-start;
@@ -1500,14 +1519,14 @@
         padding: 9px 10px;
         gap: 8px;
       }
-      .eta-main { font-size: 14px; }
+      .eta-main { font-size: var(--fs-lg); }
       .meters { gap: 8px; }
-      .meter-top { font-size: 10.5px; }
+      .meter-top { font-size: var(--fs-xs); }
       .job-item { padding: 9px 10px; }
       .job-id-btn {
-        min-height: 28px;
+        min-height: 32px;
         padding: 3px 8px;
-        font-size: 11.5px;
+        font-size: var(--fs-sm);
       }
       .sec-head {
         flex-wrap: wrap;
@@ -1515,38 +1534,38 @@
         margin: 16px 2px 10px;
       }
       .chip {
-        height: 32px;
+        height: 36px;
         padding: 0 14px;
-        font-size: 12.5px;
+        font-size: var(--fs-sm);
       }
-      .proj-summary { padding: 12px; }
+      .proj-summary { padding: 14px; }
       .proj-top {
         flex-wrap: wrap;
         row-gap: 4px;
       }
-      .proj-name { font-size: 13.5px; }
-      .more-btn { height: 42px; font-size: 13px; }
-      .viz-head { padding: 10px 11px; }
-      .viz-title { font-size: 13px; }
-      .viz-subtitle { font-size: 10.5px; }
-      .viz-toggle-btn { height: 34px; padding: 0 10px; }
-      .viz-body { padding: 10px; gap: 10px; }
-      .viz-card { padding: 10px; }
+      .proj-name { font-size: var(--fs-md); }
+      .more-btn { height: 42px; font-size: var(--fs-sm); }
+      .viz-head { padding: 12px 14px; }
+      .viz-title { font-size: var(--fs-md); }
+      .viz-subtitle { font-size: var(--fs-sm); }
+      .viz-toggle-btn { height: 36px; padding: 0 12px; }
+      .viz-body { padding: 12px; gap: 12px; }
+      .viz-card { padding: 14px; }
       .viz-donut-wrap {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
       }
-      .viz-donut { width: 140px; height: 140px; }
+      .viz-donut { width: 200px; height: 200px; }
       .viz-donut-legend { width: 100%; gap: 3px; }
-      .viz-legend-item { padding: 7px 8px; font-size: 12px; }
+      .viz-legend-item { padding: 7px 8px; font-size: 13px; }
       .viz-sched-head { align-items: flex-start; }
       .viz-mode-pills { width: 100%; }
       .viz-mode-btn {
         flex: 1 1 0;
-        height: 32px;
-        padding: 0 8px;
-        font-size: 11.5px;
+        height: 36px;
+        padding: 0 10px;
+        font-size: var(--fs-sm);
       }
       .viz-sched-row {
         grid-template-columns: minmax(0, 1fr);
@@ -1556,13 +1575,18 @@
       .viz-sched-meta {
         text-align: left;
         white-space: normal;
-        font-size: 10.5px;
+        font-size: 13px;
       }
-      .viz-sched-track { height: 16px; }
+      .viz-sched-track { height: 20px; }
       .viz-sched-ruler {
         margin: 2px 0 0 0;
       }
-      .viz-ref-summary { font-size: 10.5px; padding: 8px; }
+      .viz-ref-summary { font-size: var(--fs-sm); padding: 10px; }
+    }
+
+    @media (max-width: 420px) {
+      .meters:not(.two-col) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meters:not(.two-col) .meter:last-child { grid-column: 1 / -1; }
     }
 
     @media (max-width: 360px) {
@@ -1576,9 +1600,9 @@
         border-top: 1px solid var(--border);
       }
       .viz-card-head { gap: 4px; }
-      .viz-grade-legend { font-size: 9.5px; }
-      .viz-legend-pct { min-width: 38px; }
-      .viz-mode-btn { font-size: 11px; padding: 0 6px; }
+      .viz-grade-legend { font-size: var(--fs-xs); }
+      .viz-legend-pct { min-width: 46px; }
+      .viz-mode-btn { font-size: var(--fs-sm); padding: 0 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2287,14 +2311,15 @@
           return;
         }
         const measured = Math.round(host.clientWidth || 0);
-        const W = Math.max(280, Math.min(720, measured || 500));
-        const rowH = 44;
-        const H = cpuMachines.length * rowH + 2;
+        const W = Math.max(240, Math.min(720, measured || 500));
         const compact = W < 380;
-        const labelW = compact ? 74 : 104;
-        const metricW = compact ? 28 : 34;
-        const valueW = compact ? 42 : 48;
+        const rowH = compact ? 58 : 56;
+        const H = cpuMachines.length * rowH + 2;
+        const labelW = compact ? 96 : 124;
+        const metricW = 38;
+        const valueW = 48;
         const barX = labelW + metricW;
+        const metricLabelX = labelW + (compact ? 12 : 6);
         const trackW = Math.max(56, W - barX - valueW - 2);
         const rows = cpuMachines.map((m, i) => {
           const y = i * rowH;
@@ -2323,14 +2348,14 @@
             },
           ];
           const barRows = bars.map((b, idx) => {
-            const by = y + 8 + idx * 14;
+            const by = y + 10 + idx * 18;
             const fillW = b.hasValue ? (b.pct / 100) * trackW : 0;
             const w = fillW > 0 ? Math.max(fillW, 4) : 0;
             return `
-              <text x="${labelW + 2}" y="${by + 7}" class="viz-metric-label">${esc(b.label)}</text>
-              <rect x="${barX}" y="${by}" width="${trackW}" height="8" rx="4" class="viz-bar-track"></rect>
-              ${w > 0 ? `<rect x="${barX}" y="${by}" width="${w.toFixed(1)}" height="8" rx="4" class="viz-bar ${b.sev}"></rect>` : ""}
-              <text x="${W - 2}" y="${by + 7}" class="viz-load-val ${b.sev}">${esc(b.val)}</text>
+              <text x="${metricLabelX}" y="${by + 9}" class="viz-metric-label">${esc(b.label)}</text>
+              <rect x="${barX}" y="${by}" width="${trackW}" height="10" rx="5" class="viz-bar-track"></rect>
+              ${w > 0 ? `<rect x="${barX}" y="${by}" width="${w.toFixed(1)}" height="10" rx="5" class="viz-bar ${b.sev}"></rect>` : ""}
+              <text x="${W - 2}" y="${by + 9}" class="viz-load-val ${b.sev}">${esc(b.val)}</text>
             `;
           }).join("");
           const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · 运行 ${running} / 排队 ${pending}`;
@@ -2338,8 +2363,8 @@
             <g class="viz-load-row${active ? " active" : ""}" data-select-machine="${esc(m.machine_id)}" role="button" tabindex="0" aria-label="${esc(title)}">
               <title>${esc(title)}</title>
               <rect x="0" y="${y + 1}" width="${W}" height="${rowH - 4}" rx="8" class="viz-row-hit"></rect>
-              <text x="4" y="${y + 18}" class="viz-load-name">${esc(m.short_label || m.machine_id)}</text>
-              <text x="4" y="${y + 32}" class="viz-load-sub">${esc(sub)}</text>
+              <text x="4" y="${y + 24}" class="viz-load-name">${esc(m.short_label || m.machine_id)}</text>
+              <text x="4" y="${y + 42}" class="viz-load-sub">${esc(sub)}</text>
               ${barRows}
             </g>
           `;
@@ -2358,9 +2383,9 @@
         const total = machines.reduce((acc, m) => {
           return acc + Number((m.project_summary && m.project_summary.total_remaining) || 0);
         }, 0);
-        const cx = 95;
-        const cy = 95;
-        const r = 63;
+        const cx = 105;
+        const cy = 105;
+        const r = 70;
         const C = 2 * Math.PI * r;
         const slicesData = machines.map((m, idx) => ({
           m,
@@ -2382,12 +2407,12 @@
           return el;
         }).join("");
         donutHost.innerHTML = `
-          <svg viewBox="0 0 190 190" role="img" aria-label="各机剩余任务分布环形图，共 ${total} 项">
+          <svg viewBox="0 0 210 210" role="img" aria-label="各机剩余任务分布环形图，共 ${total} 项">
             <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke-width="21" class="viz-donut-track"></circle>
             ${sliceEls}
-            <text x="${cx}" y="${cy - 32}" text-anchor="middle" class="viz-donut-cap">全机群剩余</text>
+            <text x="${cx}" y="${cy - 26}" text-anchor="middle" class="viz-donut-cap">全机群剩余</text>
             <text x="${cx}" y="${cy + 7}" text-anchor="middle" class="viz-donut-num">${total}</text>
-            <text x="${cx}" y="${cy + 26}" text-anchor="middle" class="viz-donut-unit">项</text>
+            <text x="${cx}" y="${cy + 28}" text-anchor="middle" class="viz-donut-unit">项</text>
           </svg>
         `;
         const legendHtml = slicesData.map((s) => {
