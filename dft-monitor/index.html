@@ -95,6 +95,7 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
 
     html, body {
       margin: 0;
@@ -1442,6 +1443,295 @@
       font-size: var(--fs-sm);
     }
 
+    /* View Switcher (Machine View / Project View) */
+    .view-bar {
+      display: flex;
+      margin-bottom: 12px;
+    }
+    .view-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      max-width: 100%;
+    }
+    .view-pill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), width 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+    }
+    .view-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .view-btn:hover:not(.active) { color: var(--text); }
+    .view-btn.active { color: var(--blue); }
+
+    /* Active Lease Badge on Machine Card */
+    .lease-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .lease-badge .svg-icon {
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+    }
+
+    /* Logical Project View Cards */
+    .pv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pv-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pv-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .pv-name {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .pv-dedup-tag {
+      font-family: var(--sans);
+    }
+    .pv-progress-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pv-progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .pv-progress-text {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .pv-progress-rem {
+      color: var(--muted);
+    }
+    .pv-progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+    .pv-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+    .pv-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pv-metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      min-width: 0;
+    }
+    .pv-metric-label {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pv-metric-val {
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .pv-metric-val.pv-eta {
+      font-size: var(--fs-sm);
+      color: var(--blue);
+    }
+    .pv-machines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pv-machine-chip {
+      flex: 1 1 220px;
+      min-width: 0;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pv-machine-chip.leased {
+      border-color: var(--amber-border);
+    }
+    .pv-mc-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pv-mc-name {
+      font-family: var(--mono);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pv-mc-meta {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .pv-details {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .pv-details > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 32px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .pv-details > summary::-webkit-details-marker { display: none; }
+    .pv-details > summary::after {
+      content: "▾";
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .pv-details[open] > summary::after { transform: rotate(180deg); }
+    .pv-table-wrap {
+      margin-top: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .pv-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: var(--fs-xs);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .pv-table th,
+    .pv-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+    .pv-table th {
+      background: var(--card-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pv-table tr:last-child td { border-bottom: none; }
+    .pv-table td.pv-td-name {
+      white-space: normal;
+      min-width: 120px;
+      font-family: var(--sans);
+      color: var(--text);
+    }
+    .pv-missing code {
+      font-family: var(--mono);
+      color: var(--blue);
+      background: var(--blue-bg);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    @media (max-width: 640px) {
+      .view-toggle { width: 100%; }
+      .view-btn { flex: 1 1 0; padding: 0 10px; }
+      .pv-card { padding: 14px; }
+      .pv-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pv-machine-chip { flex-basis: 100%; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1638,6 +1928,13 @@
       <button class="alert-close-btn" id="alertHideBtn" type="button" aria-label="隐藏警告栏">隐藏</button>
     </div>
 
+    <div class="view-bar">
+      <nav class="view-toggle" id="viewToggle" role="group" aria-label="切换视图">
+        <div class="view-pill" id="viewPill" aria-hidden="true"></div>
+        <button class="view-btn active" data-view="machine" type="button" aria-pressed="true">按机器视图</button>
+        <button class="view-btn" data-view="project" type="button" aria-pressed="false">按项目视图</button>
+      </nav>
+    </div>
     <nav class="seg-bar" id="machineTabs" aria-label="切换机器">
       <div class="seg-pill" id="machinePill" aria-hidden="true"></div>
       <button class="seg-btn active" data-machine="all" type="button">全部</button>
@@ -1712,7 +2009,7 @@
 
     <section class="machines-grid two-col" id="machinesGrid" aria-label="算力节点状态"></section>
 
-    <div class="sec-head">
+    <div class="sec-head" id="projSecHead">
       <div class="sec-title">
         <span>项目进度</span>
         <span class="sec-count" id="projCount"></span>
@@ -1725,6 +2022,8 @@
     </div>
     <section class="projects-list" id="projectsList" aria-label="项目任务列表"></section>
 
+    <section class="pv-list" id="projectViewList" aria-label="项目视图" hidden></section>
+
     <footer id="footerInfo">ETA 结合实测吞吐率、作业类型与依赖链估算</footer>
   </main>
 
@@ -1733,12 +2032,29 @@
   <script src="./data.js"></script>
   <script>
     (function () {
+      const VIEW_KEY = "dft_hub_view";
+      function readSavedView() {
+        try {
+          return localStorage.getItem(VIEW_KEY) === "project" ? "project" : "machine";
+        } catch (err) {
+          return "machine";
+        }
+      }
+      function saveView(view) {
+        try {
+          localStorage.setItem(VIEW_KEY, view);
+        } catch (err) {
+          // Ignore storage failures (private mode / restricted webview).
+        }
+      }
+
       const state = {
         data: window.__DFT_HUB_DATA__ || null,
         machine: "all",
         filter: "active",
         vizMode: "hours",
         hoverMachine: null,
+        view: readSavedView(),
         openProjects: new Set(),
         expandedLimits: new Map(),
       };
@@ -2001,6 +2317,20 @@
         const eta = m.eta || {};
         const sys = m.system || {};
         const disk = m.disk || {};
+        const lease = m.lease && m.lease.effective_status === "active" ? m.lease : null;
+        const leaseRemaining = lease
+          ? (lease.remaining_text || `${lease.remaining_min != null ? lease.remaining_min : "?"}m`)
+          : "";
+        const leaseHtml = lease
+          ? `
+            <div class="lease-badge" role="status">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span>跨机借调：${esc(lease.target_project || "-")} · 剩 ${esc(leaseRemaining)}（≤${esc(lease.max_lanes != null ? lease.max_lanes : "-")}车道）</span>
+            </div>`
+          : "";
         const isGpu = isGpuMachine(m);
         const planCount = planByMachine.get(m.machine_id) || 0;
         const ps = m.project_summary || {};
@@ -2094,6 +2424,7 @@
                 ${planCount > 0 ? `<span class="pill pill-blue">${planCount} 计划</span>` : ""}
               </div>
             </div>
+            ${leaseHtml}
 
             <div class="eta-row">
               <div class="eta-col">
@@ -2214,6 +2545,157 @@
             </article>
           `;
         }).join("");
+      }
+
+      function getProjectViewStatus(pv) {
+        const c = pv.counts || {};
+        const runningJobs = Number(pv.total_running_jobs || 0);
+        if (runningJobs > 0 || Number(c.running || 0) > 0 || Number(c.queued || 0) > 0) {
+          return { text: "运行中", cls: "pill-green" };
+        }
+        if (Number(pv.remaining_count || 0) > 0 || Number(c.todo || 0) > 0) {
+          return { text: "待办", cls: "pill-blue" };
+        }
+        return { text: "已完成", cls: "pill-muted" };
+      }
+
+      function renderProjectViewCard(pv) {
+        const c = pv.counts || {};
+        const status = getProjectViewStatus(pv);
+        const activeMachines = Array.isArray(pv.active_machines) ? pv.active_machines : [];
+        const subProjects = Array.isArray(pv.sub_projects) ? pv.sub_projects : [];
+        const done = Number(c.done || 0);
+        const effectiveTotal = pv.effective_total != null ? Number(pv.effective_total) : Number(c.total || 0);
+        const remaining = Number(pv.remaining_count || 0);
+        const pctRaw = pv.progress_pct != null
+          ? Number(pv.progress_pct)
+          : (effectiveTotal > 0 ? (done / effectiveTotal) * 100 : 0);
+        const pct = Number.isFinite(pctRaw) ? Math.max(0, Math.min(100, pctRaw)) : 0;
+        const pctText = pv.progress_pct != null ? pv.progress_pct : Math.round(pct * 10) / 10;
+        const dedup = Number(pv.dedup_transferred_count || 0);
+        const etaText = pv.eta && pv.eta.text ? pv.eta.text : "已完成 / 待排期";
+        const displayName = pv.display_name || (Array.isArray(pv.slugs) && pv.slugs[0]) || pv.family_id || "未命名项目";
+
+        const machinesHtml = activeMachines.length
+          ? `<div class="pv-machines">${activeMachines.map((am) => {
+              const leased = !!am.is_leased;
+              const transferredOut = Number(am.transferred_out || 0);
+              const etaH = am.eta_h != null && Number.isFinite(Number(am.eta_h)) && Number(am.eta_h) > 0
+                ? ` · ETA ~${esc(formatRemHours(am.eta_h))}`
+                : "";
+              return `
+                <div class="pv-machine-chip${leased ? " leased" : ""}">
+                  <div class="pv-mc-head">
+                    <span class="pv-mc-name">${esc(am.short_label || am.machine_id || "-")}</span>
+                    ${leased ? `<span class="pill pill-amber">限时借调</span>` : ""}
+                    ${transferredOut > 0 ? `<span class="pill pill-blue">转出 ${esc(transferredOut)}</span>` : ""}
+                  </div>
+                  <div class="pv-mc-meta">
+                    运行 ${esc(am.running_jobs != null ? am.running_jobs : 0)} 作业 · ${esc(am.allocated_cpus != null ? am.allocated_cpus : 0)} 核 · 已完成 ${esc(am.done_count != null ? am.done_count : 0)} / 剩 ${esc(am.remaining_count != null ? am.remaining_count : 0)}${etaH}
+                  </div>
+                </div>`;
+            }).join("")}</div>`
+          : `<div class="empty-msg">暂无参与机器</div>`;
+
+        const subRowsHtml = subProjects.map((sp) => {
+          const spDone = Number(sp.done || 0);
+          const spEff = sp.effective_total != null ? Number(sp.effective_total) : 0;
+          const spPct = sp.progress_pct != null
+            ? sp.progress_pct
+            : (spEff > 0 ? Math.round((spDone / spEff) * 1000) / 10 : 0);
+          const spTrans = Number(sp.transferred_count || 0);
+          return `
+            <tr>
+              <td>${esc(sp.machine_short || sp.machine_id || "-")}</td>
+              <td class="pv-td-name">${esc(sp.name || sp.slug || "-")}</td>
+              <td>${esc(spDone)}/${esc(spEff)} (${esc(spPct)}%)</td>
+              <td>${esc(sp.running != null ? sp.running : 0)}</td>
+              <td>${esc(sp.remaining_count != null ? sp.remaining_count : 0)}</td>
+              <td>${spTrans > 0 ? `转出 ${esc(spTrans)}` : "-"}</td>
+              <td>${esc(sp.eta_text || "-")}</td>
+            </tr>`;
+        }).join("");
+        const subTableHtml = subProjects.length
+          ? `<div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr>
+                    <th>机器</th>
+                    <th>子批次</th>
+                    <th>进度</th>
+                    <th>运行中</th>
+                    <th>剩余</th>
+                    <th>核销</th>
+                    <th>ETA</th>
+                  </tr>
+                </thead>
+                <tbody>${subRowsHtml}</tbody>
+              </table>
+            </div>`
+          : `<div class="empty-msg">暂无子批次</div>`;
+
+        return `
+          <article class="pv-card">
+            <div class="pv-head">
+              <div class="pv-title-wrap">
+                <span class="pv-name">${esc(displayName)}</span>
+                <span class="pill ${status.cls}">${esc(status.text)}</span>
+                ${dedup > 0 ? `<span class="pill pill-amber pv-dedup-tag">跨机核销 ${esc(dedup)} 项</span>` : ""}
+              </div>
+            </div>
+
+            <div class="pv-progress-row">
+              <div class="pv-progress-head">
+                <span class="pv-progress-text">${esc(done)} / ${esc(effectiveTotal)} (${esc(pctText)}%)</span>
+                <span class="pv-progress-rem">剩余 ${esc(remaining)} 项</span>
+              </div>
+              <div class="pv-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${esc(pct)}" aria-label="${esc(displayName)} 进度">
+                <div class="pv-progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="pv-metrics">
+              <div class="pv-metric">
+                <div class="pv-metric-label">投入机器数</div>
+                <div class="pv-metric-val">${esc(pv.total_active_machines != null ? pv.total_active_machines : activeMachines.length)} 台</div>
+              </div>
+              <div class="pv-metric">
+                <div class="pv-metric-label">运行作业数</div>
+                <div class="pv-metric-val">${esc(pv.total_running_jobs != null ? pv.total_running_jobs : 0)} 个</div>
+              </div>
+              <div class="pv-metric">
+                <div class="pv-metric-label">占用核数</div>
+                <div class="pv-metric-val">${esc(pv.total_allocated_cpus != null ? pv.total_allocated_cpus : 0)} 核</div>
+              </div>
+              <div class="pv-metric">
+                <div class="pv-metric-label">预计剩余耗时</div>
+                <div class="pv-metric-val pv-eta">${esc(etaText)}</div>
+              </div>
+            </div>
+
+            ${machinesHtml}
+
+            <details class="pv-details">
+              <summary>子批次明细 (${esc(subProjects.length)})</summary>
+              ${subTableHtml}
+            </details>
+          </article>
+        `;
+      }
+
+      function renderProjectViews() {
+        const host = document.getElementById("projectViewList");
+        if (!host) return;
+        const views = state.data && Array.isArray(state.data.project_views) ? state.data.project_views : null;
+        if (!views) {
+          host.innerHTML = `<div class="empty-msg pv-missing">暂无项目视图数据，请重新运行 <code>build_dashboard.py</code> 生成项目视图数据</div>`;
+          return;
+        }
+        if (!views.length) {
+          host.innerHTML = `<div class="empty-msg">暂无项目视图数据</div>`;
+          return;
+        }
+        host.innerHTML = views.map((pv) => renderProjectViewCard(pv)).join("");
       }
 
       function renderMachineTabs(allMachines) {
@@ -2763,6 +3245,7 @@
           document.getElementById("machinesGrid").innerHTML = `<div class="empty-msg">未加载到数据，请点击刷新</div>`;
           return;
         }
+        const isProjectView = state.view === "project";
         const allMachines = state.data.machines || [];
         const allProjects = (state.data.projects || []).filter((p) => !isSmokeProject(p));
         state.hoverMachine = null;
@@ -2770,11 +3253,44 @@
         const machines = getFilteredMachines();
         const projects = getFilteredProjects();
         renderHeaderMetaAndAlerts(allMachines, allProjects);
-        updateVizSubtitle(allMachines, allProjects);
-        renderViz(allMachines, allProjects);
-        renderMachines(machines, allProjects);
-        renderProjects(projects);
+        syncViewToggle();
+        applyViewVisibility(isProjectView);
+        if (isProjectView) {
+          renderProjectViews();
+        } else {
+          updateVizSubtitle(allMachines, allProjects);
+          renderViz(allMachines, allProjects);
+          renderMachines(machines, allProjects);
+          renderProjects(projects);
+        }
         requestAnimationFrame(syncAllPills);
+      }
+
+      function syncViewToggle() {
+        const nav = document.getElementById("viewToggle");
+        if (!nav) return;
+        nav.querySelectorAll(".view-btn").forEach((btn) => {
+          const active = btn.dataset.view === state.view;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function applyViewVisibility(isProjectView) {
+        ["machineTabs", "vizPanel", "machinesGrid", "projSecHead", "projectsList"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.hidden = isProjectView;
+        });
+        const projectViewList = document.getElementById("projectViewList");
+        if (projectViewList) projectViewList.hidden = !isProjectView;
+      }
+
+      function selectView(view) {
+        const next = view === "project" ? "project" : "machine";
+        if (state.view === next) return;
+        state.view = next;
+        saveView(next);
+        render();
       }
 
       async function fetchLatest(manual) {
@@ -2811,7 +3327,7 @@
         const pill = document.getElementById(pillId);
         if (!container || !pill) return;
         const activeBtn = container.querySelector(activeSelector);
-        if (!activeBtn) {
+        if (!activeBtn || !activeBtn.offsetWidth || container.hidden) {
           pill.style.opacity = "0";
           return;
         }
@@ -2823,6 +3339,7 @@
       function syncAllPills() {
         syncPill("machineTabs", "machinePill", ".seg-btn.active");
         syncPill("projFilters", "filterPill", ".chip.active");
+        syncPill("viewToggle", "viewPill", ".view-btn.active");
       }
 
       function selectMachine(mid) {
@@ -2846,6 +3363,12 @@
         const btn = e.target.closest(".seg-btn");
         if (!btn) return;
         selectMachine(btn.dataset.machine);
+      });
+
+      document.getElementById("viewToggle").addEventListener("click", (e) => {
+        const btn = e.target.closest(".view-btn");
+        if (!btn) return;
+        selectView(btn.dataset.view);
       });
 
       document.getElementById("vizPanel").addEventListener("click", (e) => {
