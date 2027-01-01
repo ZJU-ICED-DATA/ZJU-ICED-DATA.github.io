@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T09:10:32Z",
-  "generated_cst": "2027-01-01 17:10:32 +08:00",
+  "generated_utc": "2027-01-01T09:11:20Z",
+  "generated_cst": "2027-01-01 17:11:20 +08:00",
   "summary": {
     "total_running_jobs": 8,
     "total_pending_jobs": 8,
@@ -91,7 +91,13 @@
           "level": "critical",
           "msg": "磁盘占用 91%（剩余 379G）"
         }
-      ]
+      ],
+      "eta": {
+        "remaining_h": 85.35,
+        "finish_cst": "01-05 06:32",
+        "text": "全部清空预计 01-05 06:32 · 剩 ~3.6天（含实测速率）",
+        "source": "git_measured"
+      }
     },
     {
       "machine_id": "xeon-8480l-112c",
@@ -237,7 +243,13 @@
           "level": "warn",
           "msg": "磁盘占用 86%（剩余 127G）"
         }
-      ]
+      ],
+      "eta": {
+        "remaining_h": 62.07,
+        "finish_cst": "01-04 07:15",
+        "text": "全部清空预计 01-04 07:15 · 剩 ~2.6天（含实测速率）",
+        "source": "git_measured"
+      }
     },
     {
       "machine_id": "rtx4090-gpu-8x",
@@ -250,8 +262,8 @@
       "partition": "gpu",
       "max_concurrent_jobs": 8,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T09:10:09Z",
-      "timestamp_local": "2027-01-01 17:10:09",
+      "timestamp_utc": "2027-01-01T09:05:13Z",
+      "timestamp_local": "2027-01-01 17:05:12",
       "queue": {
         "running_count": 4,
         "pending_count": 0,
@@ -263,7 +275,7 @@
             "job_id": "1467745",
             "name": "xflow_prod_4b",
             "state": "RUNNING",
-            "time": "2:11:36",
+            "time": "2:06:40",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -271,7 +283,7 @@
             "job_id": "1467747",
             "name": "vasp_r3_seed43",
             "state": "RUNNING",
-            "time": "2:11:36",
+            "time": "2:06:40",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -279,7 +291,7 @@
             "job_id": "1467749",
             "name": "vasp_r3_seed44",
             "state": "RUNNING",
-            "time": "2:11:36",
+            "time": "2:06:40",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -287,7 +299,7 @@
             "job_id": "1467911",
             "name": "vasp_r3_dpo",
             "state": "RUNNING",
-            "time": "59:31",
+            "time": "54:35",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           }
@@ -326,7 +338,13 @@
         "total_failed": 0,
         "total_paused": 0
       },
-      "alerts": []
+      "alerts": [],
+      "eta": {
+        "remaining_h": 7.4,
+        "finish_cst": "01-02 00:35",
+        "text": "首包约 01-01 20:41 · 全部预计 01-02 00:35 完（剩 7h24m）",
+        "source": "live_tqdm"
+      }
     }
   ],
   "projects": [
@@ -335,7 +353,7 @@
       "name": "VASP-SLM-4090-R3",
       "machine_id": "rtx4090-gpu-8x",
       "machine_short": "4090×8",
-      "updated": "2027-01-01T17:10:09+0800",
+      "updated": "2027-01-01T16:55:08+0800",
       "note": "",
       "counts": {
         "total": 5,
@@ -364,7 +382,11 @@
           "batch": "Paper1_R3_Seed42",
           "dir": "",
           "desc": "Paper1_R3_Seed42",
-          "order": 2
+          "order": 2,
+          "progress_pct": 11,
+          "eta_remaining_h": 3.5,
+          "eta_finish_cst": "01-01 20:30",
+          "eta_text": "DPO 11% (37/350) · 预计 01-01 20:30 完"
         },
         {
           "id": "taskA_xflow_prod_4b",
@@ -375,7 +397,11 @@
           "batch": "XFlow_Prod_4B",
           "dir": "",
           "desc": "XFlow_Prod_4B",
-          "order": 3
+          "order": 3,
+          "progress_pct": 43,
+          "eta_remaining_h": 6.2,
+          "eta_finish_cst": "01-01 23:10",
+          "eta_text": "SFT 43% (534/1245) · 预计 01-01 23:10 完"
         },
         {
           "id": "taskB_r3_seed43",
@@ -386,7 +412,11 @@
           "batch": "Paper1_R3_MultiSeed",
           "dir": "",
           "desc": "Paper1_R3_MultiSeed",
-          "order": 4
+          "order": 4,
+          "progress_pct": 43,
+          "eta_remaining_h": 7.1,
+          "eta_finish_cst": "01-02 00:05",
+          "eta_text": "M1 43% (488/1131) · 预计 01-02 00:05 完"
         },
         {
           "id": "taskB_r3_seed44",
@@ -397,9 +427,21 @@
           "batch": "Paper1_R3_MultiSeed",
           "dir": "",
           "desc": "Paper1_R3_MultiSeed",
-          "order": 5
+          "order": 5,
+          "progress_pct": 43,
+          "eta_remaining_h": 7.4,
+          "eta_finish_cst": "01-02 00:20",
+          "eta_text": "M1 43% (490/1131) · 预计 01-02 00:20 完"
         }
       ],
+      "eta": {
+        "remaining_h": 7.4,
+        "first_h": 3.5,
+        "finish_cst": "01-02 00:35",
+        "first_finish_cst": "01-01 20:41",
+        "text": "首包约 01-01 20:41 · 全清约 01-02 00:35（剩 7h24m）",
+        "source": "live_tqdm"
+      },
       "live_job_ids": [
         "1467745",
         "1467747",
@@ -442,7 +484,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 38
+          "order": 38,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdMn_long_P_CH",
@@ -453,7 +499,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 44
+          "order": 44,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdMn_long_P_W",
@@ -464,7 +514,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 45
+          "order": 45,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_P_H",
@@ -475,7 +529,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 46
+          "order": 46,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_P_CH",
@@ -486,7 +544,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 47
+          "order": 47,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_P_W",
@@ -497,7 +559,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 48
+          "order": 48,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNi_A_P_V36_Q_H",
@@ -508,7 +574,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 49
+          "order": 49,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNi_A_P_V36_Q_CH",
@@ -519,7 +589,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 50
+          "order": 50,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNi_A_P_V36_Q_W",
@@ -530,7 +604,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 51
+          "order": 51,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCu_C1_P_V36_Q_H",
@@ -541,7 +619,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 52
+          "order": 52,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCu_C1_P_V36_Q_CH",
@@ -552,7 +634,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 53
+          "order": 53,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCu_C1_P_V36_Q_W",
@@ -563,7 +649,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 54
+          "order": 54,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdGa_D1_Q_V36_Q_H",
@@ -574,7 +664,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 55
+          "order": 55,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdGa_D1_Q_V36_Q_CH",
@@ -585,7 +679,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 56
+          "order": 56,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdGa_D1_Q_V36_Q_W",
@@ -596,7 +694,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 57
+          "order": 57,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdSn_D1_Q_V36_Q_H",
@@ -607,7 +709,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 58
+          "order": 58,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdSn_D1_Q_V36_Q_CH",
@@ -618,7 +724,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 59
+          "order": 59,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdSn_D1_Q_V36_Q_W",
@@ -629,7 +739,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 60
+          "order": 60,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdTi_D1_Q_V36_Q_H",
@@ -640,7 +754,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 61
+          "order": 61,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdTi_D1_Q_V36_Q_CH",
@@ -651,7 +769,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 62
+          "order": 62,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdTi_D1_Q_V36_Q_W",
@@ -662,7 +784,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 63
+          "order": 63,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdZn_C1_P_V36_Q_H",
@@ -673,7 +799,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 64
+          "order": 64,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdZn_C1_P_V36_Q_CH",
@@ -684,7 +814,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 65
+          "order": 65,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdZn_C1_P_V36_Q_W",
@@ -695,7 +829,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 66
+          "order": 66,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPd_D1_Q_V36_Q_H",
@@ -706,7 +844,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 67
+          "order": 67,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPd_D1_Q_V36_Q_CH",
@@ -717,7 +859,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 68
+          "order": 68,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPd_D1_Q_V36_Q_W",
@@ -728,7 +874,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 69
+          "order": 69,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdAu_D1_P_V36_Q_H",
@@ -739,7 +889,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 70
+          "order": 70,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdAu_D1_P_V36_Q_CH",
@@ -750,7 +904,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 71
+          "order": 71,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdAu_D1_P_V36_Q_W",
@@ -761,7 +919,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 72
+          "order": 72,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdIn_C2_P_V36_Q_H",
@@ -772,7 +934,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 73
+          "order": 73,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdIn_C2_P_V36_Q_CH",
@@ -783,7 +949,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 74
+          "order": 74,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdIn_C2_P_V36_Q_W",
@@ -794,7 +964,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 75
+          "order": 75,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCo_A_Q_V36_Q_H",
@@ -805,7 +979,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 76
+          "order": 76,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCo_A_Q_V36_Q_CH",
@@ -816,7 +994,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 77
+          "order": 77,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdCo_A_Q_V36_Q_W",
@@ -827,7 +1009,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 78
+          "order": 78,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdFe_V36_Q_H",
@@ -838,7 +1024,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 79
+          "order": 79,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdFe_V36_Q_CH",
@@ -849,7 +1039,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 80
+          "order": 80,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdFe_V36_Q_W",
@@ -860,7 +1054,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 81
+          "order": 81,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNb_D1_Q_V36_Q_H",
@@ -871,7 +1069,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 82
+          "order": 82,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNb_D1_Q_V36_Q_CH",
@@ -882,7 +1084,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 83
+          "order": 83,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdNb_D1_Q_V36_Q_W",
@@ -893,7 +1099,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 84
+          "order": 84,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPt_C2_P_V20_Q_H",
@@ -904,7 +1114,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 85
+          "order": 85,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPt_C2_P_V20_Q_CH",
@@ -915,7 +1129,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 86
+          "order": 86,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdPt_C2_P_V20_Q_W",
@@ -926,7 +1144,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 87
+          "order": 87,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdRh_G_Q_V36_Q_H",
@@ -937,7 +1159,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 88
+          "order": 88,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdRh_G_Q_V36_Q_CH",
@@ -948,7 +1174,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 89
+          "order": 89,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdRh_G_Q_V36_Q_W",
@@ -959,7 +1189,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 90
+          "order": 90,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdMn_long_Q_H",
@@ -970,7 +1204,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 91
+          "order": 91,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdMn_long_Q_CH",
@@ -981,7 +1219,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 92
+          "order": 92,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "PdMn_long_Q_W",
@@ -992,7 +1234,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 93
+          "order": 93,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_Q_H",
@@ -1003,7 +1249,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 94
+          "order": 94,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_Q_CH",
@@ -1014,7 +1264,11 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 95
+          "order": 95,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "Pd1_A_Q_W",
@@ -1025,9 +1279,20 @@
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
-          "order": 96
+          "order": 96,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         }
       ],
+      "eta": {
+        "remaining_h": 51.23,
+        "finish_cst": "01-03 20:25",
+        "rate_tph": 1.05,
+        "text": "预计 01-03 20:25 完 · 剩 ~2.1天（实测 1.1项/h）",
+        "source": "git_measured"
+      },
       "live_job_ids": [
         "5269",
         "5271"
@@ -1068,7 +1333,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 12
+          "order": 12,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P2-solpp-PathA-FS",
@@ -1079,7 +1348,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 50
+          "order": 50,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-retry-CO3-r3",
@@ -1090,7 +1363,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 51
+          "order": 51,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST1-TS-scf-diag-SSgeo-damped",
@@ -1101,7 +1378,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 52
+          "order": 52,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P2-solpp-retries",
@@ -1112,7 +1393,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 53
+          "order": 53,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-relax",
@@ -1123,7 +1408,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 25
+          "order": 25,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P2-solpp",
@@ -1134,7 +1423,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 26
+          "order": 26,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-retry-CO3",
@@ -1145,7 +1438,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 43
+          "order": 43,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-retry-H2O",
@@ -1156,7 +1453,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 44
+          "order": 44,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST1-TS-scf-diag",
@@ -1167,7 +1468,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 46
+          "order": 46,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-retry-CO3-r2",
@@ -1178,7 +1483,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 47
+          "order": 47,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST1-TS-scf-diag-SSgeo",
@@ -1189,7 +1498,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 48
+          "order": 48,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P2-solpp-PathB",
@@ -1200,7 +1513,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 49
+          "order": 49,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2-NEB",
@@ -1211,7 +1528,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 18
+          "order": 18,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2-O2",
@@ -1222,7 +1543,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 19
+          "order": 19,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P2-TS-check",
@@ -1233,7 +1558,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 27
+          "order": 27,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "P3-bottleneck-solpp",
@@ -1244,7 +1573,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 28
+          "order": 28,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "ST2v2-controller",
@@ -1255,9 +1588,20 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 38
+          "order": 38,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         }
       ],
+      "eta": {
+        "remaining_h": 62.07,
+        "finish_cst": "01-04 07:15",
+        "rate_tph": 0.14,
+        "text": "预计 01-04 07:15 完 · 剩 ~2.6天（实测 0.1项/h）",
+        "source": "git_measured"
+      },
       "live_job_ids": [
         "1147",
         "1148",
@@ -1306,7 +1650,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 1
+          "order": 1,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_A_S",
@@ -1317,7 +1665,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 2
+          "order": 2,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_B_R",
@@ -1328,7 +1680,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 3
+          "order": 3,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_B_S",
@@ -1339,7 +1695,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 4
+          "order": 4,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_C_R",
@@ -1350,7 +1710,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 5
+          "order": 5,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_C_S",
@@ -1361,7 +1725,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 6
+          "order": 6,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdNi_L_R",
@@ -1372,7 +1740,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 7
+          "order": 7,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_A_R",
@@ -1383,7 +1755,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 8
+          "order": 8,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_A_S",
@@ -1394,7 +1770,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 9
+          "order": 9,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_B_R",
@@ -1405,7 +1785,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 10
+          "order": 10,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_B_S",
@@ -1416,7 +1800,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 11
+          "order": 11,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_C_R",
@@ -1427,7 +1815,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 12
+          "order": 12,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_C_S",
@@ -1438,7 +1830,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 13
+          "order": 13,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdCu_L_R",
@@ -1449,7 +1845,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 14
+          "order": 14,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_A_R",
@@ -1460,7 +1860,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 15
+          "order": 15,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_A_S",
@@ -1471,7 +1875,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 16
+          "order": 16,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_B_R",
@@ -1482,7 +1890,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 17
+          "order": 17,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_B_S",
@@ -1493,7 +1905,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 18
+          "order": 18,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_C_R",
@@ -1504,7 +1920,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 19
+          "order": 19,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_C_S",
@@ -1515,7 +1935,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 20
+          "order": 20,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdGa_L_R",
@@ -1526,7 +1950,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 21
+          "order": 21,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_A_R",
@@ -1537,7 +1965,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 22
+          "order": 22,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_A_S",
@@ -1548,7 +1980,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 23
+          "order": 23,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_B_R",
@@ -1559,7 +1995,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 24
+          "order": 24,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_B_S",
@@ -1570,7 +2010,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 25
+          "order": 25,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_C_R",
@@ -1581,7 +2025,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 26
+          "order": 26,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_C_S",
@@ -1592,7 +2040,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 27
+          "order": 27,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdSn_L_R",
@@ -1603,7 +2055,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 28
+          "order": 28,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_A_R",
@@ -1614,7 +2070,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 29
+          "order": 29,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_A_S",
@@ -1625,7 +2085,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 30
+          "order": 30,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_B_R",
@@ -1636,7 +2100,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 31
+          "order": 31,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_B_S",
@@ -1647,7 +2115,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 32
+          "order": 32,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_C_R",
@@ -1658,7 +2130,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 33
+          "order": 33,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_C_S",
@@ -1669,7 +2145,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 34
+          "order": 34,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "V_PdTi_L_R",
@@ -1680,7 +2160,11 @@
           "batch": "V1",
           "dir": "",
           "desc": "V1",
-          "order": 35
+          "order": 35,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_M1_R",
@@ -1691,7 +2175,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 36
+          "order": 36,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_M1_S",
@@ -1702,7 +2190,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 37
+          "order": 37,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_M2_R",
@@ -1713,7 +2205,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 38
+          "order": 38,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_M2_S",
@@ -1724,7 +2220,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 39
+          "order": 39,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_D1_R",
@@ -1735,7 +2235,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 40
+          "order": 40,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_D1_S",
@@ -1746,7 +2250,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 41
+          "order": 41,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_D2_R",
@@ -1757,7 +2265,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 42
+          "order": 42,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "W_Zn_D2_S",
@@ -1768,7 +2280,11 @@
           "batch": "W",
           "dir": "",
           "desc": "W",
-          "order": 43
+          "order": 43,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "D_PdZn_O35",
@@ -1779,7 +2295,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 44
+          "order": 44,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "D_PdZn_W",
@@ -1790,7 +2310,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 45
+          "order": 45,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "D_PdPd_O35",
@@ -1801,7 +2325,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 46
+          "order": 46,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "D_PdPd_W",
@@ -1812,7 +2340,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 47
+          "order": 47,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdNi_O36",
@@ -1823,7 +2355,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 48
+          "order": 48,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdNi_O35",
@@ -1834,7 +2370,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 49
+          "order": 49,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdNi_CH",
@@ -1845,7 +2385,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 50
+          "order": 50,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdCo_O36",
@@ -1856,7 +2400,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 51
+          "order": 51,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdCo_O35",
@@ -1867,7 +2415,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 52
+          "order": 52,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "U_PdCo_CH",
@@ -1878,7 +2430,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 53
+          "order": 53,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "F_PdGa_O36",
@@ -1889,7 +2445,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 54
+          "order": 54,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "F_PdGa_O35",
@@ -1900,7 +2460,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 55
+          "order": 55,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "K_PdZn_O35",
@@ -1911,7 +2475,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 56
+          "order": 56,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "K_PdZn_W",
@@ -1922,7 +2490,11 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 57
+          "order": 57,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "K_PdZn_CH",
@@ -1933,9 +2505,20 @@
           "batch": "SI",
           "dir": "",
           "desc": "SI",
-          "order": 58
+          "order": 58,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         }
       ],
+      "eta": {
+        "remaining_h": 34.12,
+        "finish_cst": "01-03 03:18",
+        "rate_tph": 1.7,
+        "text": "预计 01-03 03:18 完 · 剩 ~34h07m（2并发估算）",
+        "source": "lane_estimate"
+      },
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -1973,7 +2556,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 9
+          "order": 9,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "mn81-odown-opt",
@@ -1984,7 +2571,11 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 10
+          "order": 10,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         },
         {
           "id": "cenh3-freq",
@@ -1995,9 +2586,14 @@
           "batch": "",
           "dir": "",
           "desc": "",
-          "order": 11
+          "order": 11,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
         }
       ],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2026,6 +2622,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2054,6 +2651,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2082,6 +2680,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2110,6 +2709,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2138,6 +2738,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2166,6 +2767,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2194,6 +2796,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2222,6 +2825,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2250,6 +2854,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2278,6 +2883,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     },
@@ -2306,6 +2912,7 @@
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [],
+      "eta": null,
       "live_job_ids": [],
       "live_in_queue": false
     }
