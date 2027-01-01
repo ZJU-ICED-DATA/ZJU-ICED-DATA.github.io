@@ -81,6 +81,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      overflow-x: clip;
       background-color: var(--bg);
       background-image:
         linear-gradient(var(--bg-grid) 1px, transparent 1px),
@@ -296,7 +297,7 @@
     .c-red { color: var(--red); }
     .c-muted { color: var(--muted); font-weight: 500; }
 
-    /* Segmented Machine Switcher (Single-row + Sliding Capsule) */
+    /* Segmented Machine Switcher (Single-row + Sliding Capsule; scrollable on mobile) */
     .seg-bar {
       position: relative;
       display: flex;
@@ -308,8 +309,13 @@
       padding: 4px;
       gap: 2px;
       margin-bottom: 14px;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
     }
+    .seg-bar::-webkit-scrollbar { display: none; }
     .seg-pill {
       position: absolute;
       top: 4px;
@@ -329,21 +335,30 @@
     .seg-btn {
       position: relative;
       z-index: 1;
-      flex: 1 1 0;
-      min-width: 0;
+      flex: 0 0 auto;
       appearance: none;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: clamp(11px, 2.9vw, 13px);
+      font-size: 13px;
       font-weight: 600;
-      height: 36px;
-      padding: 0 6px;
+      height: 38px;
+      padding: 0 13px;
       border-radius: 999px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      scroll-snap-align: center;
       transition: color 0.22s ease;
+    }
+    @media (min-width: 760px) {
+      .seg-bar { overflow: hidden; }
+      .seg-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 36px;
+        padding: 0 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
     .seg-btn:hover:not(.active) {
       color: var(--text);
@@ -860,6 +875,76 @@
       font-family: var(--mono);
     }
 
+    @media (max-width: 640px) {
+      .topbar {
+        padding: max(10px, env(safe-area-inset-top)) 10px 10px;
+      }
+      .container {
+        padding: 10px 10px max(32px, env(safe-area-inset-bottom));
+      }
+      .icon-btn {
+        height: 40px;
+        min-width: 40px;
+        padding: 0 10px;
+      }
+      .icon-btn.icon-only { width: 40px; }
+      .sum-cell { padding: 10px 8px; }
+      .sum-label { font-size: 10.5px; }
+      .sum-val { font-size: clamp(13px, 3.6vw, 16px); }
+      .card { padding: 12px; gap: 10px; }
+      .m-head {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px 8px;
+      }
+      .m-badges {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .eta-row {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .eta-main { font-size: 14px; }
+      .meters { gap: 8px; }
+      .meter-top { font-size: 10.5px; }
+      .job-item { padding: 9px 10px; }
+      .job-id-btn {
+        min-height: 28px;
+        padding: 3px 8px;
+        font-size: 11.5px;
+      }
+      .sec-head {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        margin: 16px 2px 10px;
+      }
+      .chip {
+        height: 32px;
+        padding: 0 14px;
+        font-size: 12.5px;
+      }
+      .proj-summary { padding: 12px; }
+      .proj-top {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      .proj-name { font-size: 13.5px; }
+      .more-btn { height: 42px; font-size: 13px; }
+    }
+
+    @media (max-width: 360px) {
+      .eta-row {
+        grid-template-columns: 1fr;
+      }
+      .eta-col + .eta-col {
+        padding-left: 0;
+        padding-top: 8px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -914,6 +999,7 @@
       <button class="seg-btn" data-machine="epyc-9654-96c" type="button">9654-503</button>
       <button class="seg-btn" data-machine="epyc-9654-96c-2" type="button">9654-Xiong</button>
       <button class="seg-btn" data-machine="xeon-8480l-112c" type="button">8480-RN</button>
+      <button class="seg-btn" data-machine="xeon-8375c-64c" type="button">8375C-64c</button>
       <button class="seg-btn" data-machine="rtx4090-gpu-8x" type="button">Para-4090</button>
     </nav>
 
@@ -1332,6 +1418,27 @@
         }).join("");
       }
 
+      function renderMachineTabs(allMachines) {
+        const nav = document.getElementById("machineTabs");
+        if (!nav || !allMachines || !allMachines.length) return;
+        const ids = allMachines.map((m) => m.machine_id);
+        if (state.machine !== "all" && !ids.includes(state.machine)) {
+          state.machine = "all";
+        }
+        const sig = ids.join("|");
+        if (nav.dataset.sig !== sig) {
+          nav.dataset.sig = sig;
+          nav.innerHTML = `<div class="seg-pill" id="machinePill" aria-hidden="true"></div>` +
+            `<button class="seg-btn" data-machine="all" type="button">全部</button>` +
+            allMachines.map((m) =>
+              `<button class="seg-btn" data-machine="${esc(m.machine_id)}" type="button">${esc(m.short_label || m.machine_id)}</button>`
+            ).join("");
+        }
+        nav.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.machine === state.machine);
+        });
+      }
+
       function render() {
         if (!state.data) {
           document.getElementById("machinesGrid").innerHTML = `<div class="empty-msg">未加载到数据，请点击刷新</div>`;
@@ -1339,6 +1446,7 @@
         }
         const allMachines = state.data.machines || [];
         const allProjects = state.data.projects || [];
+        renderMachineTabs(allMachines);
         const machines = getFilteredMachines();
         const projects = getFilteredProjects();
         renderHeaderMetaAndAlerts(allMachines, allProjects);
@@ -1401,6 +1509,9 @@
         if (!btn) return;
         state.machine = btn.dataset.machine;
         document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (btn.scrollIntoView) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
         syncPill("machineTabs", "machinePill", ".seg-btn.active");
         render();
       });
