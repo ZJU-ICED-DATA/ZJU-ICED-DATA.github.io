@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T19:27:55Z",
-  "generated_cst": "2027-01-02 03:27:55 +08:00",
+  "generated_utc": "2027-01-01T19:29:21Z",
+  "generated_cst": "2027-01-02 03:29:21 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 7,
@@ -24,8 +24,8 @@
       "partition": "test",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T18:59:05Z",
-      "timestamp_local": "2027-01-02 02:59:05",
+      "timestamp_utc": "2027-01-01T19:29:05Z",
+      "timestamp_local": "2027-01-02 03:29:05",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -34,18 +34,18 @@
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5314",
-            "name": "P2A_PdTi_D1_Q_V36_Q_H",
+            "job_id": "5316",
+            "name": "P2A_PdTi_D1_Q_V36_Q_CH",
             "state": "RUNNING",
-            "time": "36:07",
+            "time": "53:35",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5316",
-            "name": "P2A_PdTi_D1_Q_V36_Q_CH",
+            "job_id": "5318",
+            "name": "P2A_PdTi_D1_Q_V36_Q_H",
             "state": "RUNNING",
-            "time": "23:34",
+            "time": "10:31",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -54,20 +54,20 @@
         "squeue_error": ""
       },
       "system": {
-        "uptime": "38 days,  5:00",
+        "uptime": "38 days,  5:30",
         "load_avg": [
-          96.32,
-          96.43,
-          95.8
+          96.48,
+          96.13,
+          95.85
         ],
-        "cpu_us": 49.9,
-        "cpu_sy": 0.7,
-        "cpu_id": 49.1,
-        "cpu_busy": 50.6,
+        "cpu_us": 49.3,
+        "cpu_sy": 0.8,
+        "cpu_id": 49.7,
+        "cpu_busy": 50.1,
         "mem_total_gib": 188.3,
-        "mem_used_gib": 19.9,
-        "mem_avail_gib": 161.6,
-        "mem_used_pct": 10.6,
+        "mem_used_gib": 19.8,
+        "mem_avail_gib": 162.2,
+        "mem_used_pct": 10.5,
         "running_tasks": 97,
         "top_processes": []
       },
@@ -75,7 +75,7 @@
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "350G",
+        "avail": "349G",
         "use_pct": 92,
         "mount": "/home"
       },
@@ -93,7 +93,7 @@
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘占用 92%（剩余 350G）"
+          "msg": "磁盘占用 92%（剩余 349G）"
         }
       ],
       "lease": {
@@ -114,13 +114,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1431,
-        "remaining_text": "23h51m"
+        "remaining_min": 1430,
+        "remaining_text": "23h50m"
       },
       "eta": {
-        "remaining_h": 39.04,
-        "finish_cst": "01-03 18:30",
-        "text": "全部清空预计 01-03 18:30 · 剩 ~39h02m（含实测速率）",
+        "remaining_h": 43.96,
+        "finish_cst": "01-03 23:26",
+        "text": "全部清空预计 01-03 23:26 · 剩 ~43h58m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -208,13 +208,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1431,
-        "remaining_text": "23h51m"
+        "remaining_min": 1430,
+        "remaining_text": "23h50m"
       },
       "eta": {
         "remaining_h": 22.3,
-        "finish_cst": "01-03 01:45",
-        "text": "全部清空预计 01-03 01:45 · 剩 ~22h18m（含实测速率）",
+        "finish_cst": "01-03 01:47",
+        "text": "全部清空预计 01-03 01:47 · 剩 ~22h18m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -376,13 +376,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1431,
-        "remaining_text": "23h51m"
+        "remaining_min": 1430,
+        "remaining_text": "23h50m"
       },
       "eta": {
         "remaining_h": 4.53,
-        "finish_cst": "01-02 07:59",
-        "text": "全部清空预计 01-02 07:59 · 剩 ~4h32m（含实测速率）",
+        "finish_cst": "01-02 08:01",
+        "text": "全部清空预计 01-02 08:01 · 剩 ~4h32m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -465,13 +465,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1431,
-        "remaining_text": "23h51m"
+        "remaining_min": 1430,
+        "remaining_text": "23h50m"
       },
       "eta": {
         "remaining_h": 16.47,
-        "finish_cst": "01-02 19:56",
-        "text": "全部清空预计 01-02 19:56 · 剩 ~16h28m（2并发估算）",
+        "finish_cst": "01-02 19:57",
+        "text": "全部清空预计 01-02 19:57 · 剩 ~16h28m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -538,305 +538,11 @@
   ],
   "projects": [
     {
-      "slug": "pd-ito",
-      "name": "Pd-ITO",
-      "machine_id": "xeon-8480l-112c",
-      "machine_short": "8480-RN",
-      "updated": "2027-01-02T03:15:07+0800",
-      "note": "",
-      "counts": {
-        "total": 59,
-        "done": 40,
-        "running": 2,
-        "queued": 1,
-        "todo": 3,
-        "paused": 1,
-        "failed": 9,
-        "transferred": 0,
-        "cancelled": 3
-      },
-      "effective_total": 56,
-      "remaining_count": 6,
-      "progress_pct": 71.4,
-      "has_work": true,
-      "is_empty": false,
-      "handoff_updated": "",
-      "handoff_excerpt": "",
-      "remaining_tasks": [
-        {
-          "id": "P3-bottleneck-solpp",
-          "name": "Phase 4 碳酸盐/水脱附瓶颈恒电势对比",
-          "status": "running",
-          "bucket": "running",
-          "job": "1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 28,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST1-dimer-damped-r2",
-          "name": "TS Dimer PathA r2 稳健阻尼重启（TIME=0.15/DRotMax=4，SIGNED_RED_LIGHT_OVERRIDE）",
-          "status": "running",
-          "bucket": "running",
-          "job": "1184",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 55,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "P2-solpp-PathA-FS-retry-EFp06",
-          "name": "PathA FS VASPsol++ EF+0.6_retry（冷缓冲+小混合）",
-          "status": "queued",
-          "bucket": "queued",
-          "job": "1182",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 58,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST1-freq",
-          "name": "频率 / 虚频验收 / ZPE-TS",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1146,1147,1148,1149",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 12,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2v2-retry-CO3",
-          "name": "CO3_retry 构建并提交",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1142",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 43,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2v2-retry-H2O",
-          "name": "H2O_retry 失败",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1138",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 44,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST1-TS-scf-diag",
-          "name": "TS 方案① 单点 SCF 诊断",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1145",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 46,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2v2-retry-CO3-r2",
-          "name": "CO3_retry2（修复 #1142 ZBRENT；IBRION=1）",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1155",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 47,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST1-TS-scf-diag-SSgeo",
-          "name": "TS 方案② SSgeo 干净基线单点 SCF 诊断",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1156",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 48,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "P2-solpp-PathB",
-          "name": "Phase 2 VASPsol++ PathB_Pd63 IS/FS 10 电位点",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1157,1158,1159,1160,1161,1162,1163,1164,1165,1166",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 49,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "P2-solpp-PathA-FS",
-          "name": "Phase 2 VASPsol++ PathA_O49 FS 5 电位点（#1144 密度）",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1167,1168,1169,1170,1171",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 50,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "P2-solpp-retries",
-          "name": "Phase 2 VASPsol++ 5 个 NLPCM 失败点冷缓冲续算",
-          "status": "failed",
-          "bucket": "failed",
-          "job": "1174,1175,1176,1177,1178",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 53,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2-NEB",
-          "name": "Stage 2 NEB（2a/2b/OH/H2O）",
-          "status": "waiting",
-          "bucket": "todo",
-          "job": "",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 18,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2-O2",
-          "name": "O2 补氧（接 sn-VO-int-VO-O2）",
-          "status": "waiting",
-          "bucket": "todo",
-          "job": "",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 19,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "P2-TS-check",
-          "name": "Phase 2 极端电势 TS 受力抽检",
-          "status": "waiting",
-          "bucket": "todo",
-          "job": "",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 27,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "ST2v2-controller",
-          "name": "Pd-ITO 轻量 controller（MAX_VASP=2）",
-          "status": "stopped",
-          "bucket": "paused",
-          "job": "none",
-          "batch": "",
-          "dir": "",
-          "desc": "",
-          "order": 38,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        }
-      ],
-      "transferred_tasks": [],
-      "dedup_transferred_count": 0,
-      "family_id": "pd-ito",
-      "family_name": "Pd-ITO",
-      "live_job_ids": [
-        "1184",
-        "1193",
-        "1194",
-        "1195",
-        "1196",
-        "1197",
-        "1198",
-        "1199",
-        "1200"
-      ],
-      "live_in_queue": true,
-      "eta": {
-        "remaining_h": 4.53,
-        "own_remaining_h": 4.53,
-        "queued_after_h": 0.0,
-        "finish_cst": "01-02 07:59",
-        "rate_tph": 1.09,
-        "tag": "实测 1.1项/h",
-        "text": "预计 01-02 07:59 完 · 剩 ~4h32m（实测 1.1项/h）",
-        "source": "git_measured"
-      }
-    },
-    {
       "slug": "ceo2-dac-phase2a",
       "name": "CeO2-dac-Phase2A",
       "machine_id": "epyc-9654-96c",
       "machine_short": "9654-503",
-      "updated": "2027-01-02T02:35:29+0800",
+      "updated": "2027-01-02T03:29:05+0800",
       "note": "",
       "counts": {
         "total": 111,
@@ -862,7 +568,7 @@
           "name": "PdTi_D1_Q_V36_Q_H",
           "status": "running",
           "bucket": "running",
-          "job": "5314",
+          "job": "5318",
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
@@ -1403,18 +1109,312 @@
       "family_id": "ceo2-dac",
       "family_name": "CeO2-DAC",
       "live_job_ids": [
-        "5314",
-        "5316"
+        "5316",
+        "5318"
       ],
       "live_in_queue": true,
       "eta": {
-        "remaining_h": 18.45,
-        "own_remaining_h": 18.45,
+        "remaining_h": 23.37,
+        "own_remaining_h": 23.37,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:54",
-        "rate_tph": 1.9,
-        "tag": "实测 1.9项/h",
-        "text": "预计 01-02 21:54 完 · 剩 ~18h27m（实测 1.9项/h）",
+        "finish_cst": "01-03 02:51",
+        "rate_tph": 1.51,
+        "tag": "实测 1.5项/h",
+        "text": "预计 01-03 02:51 完 · 剩 ~23h22m（实测 1.5项/h）",
+        "source": "git_measured"
+      }
+    },
+    {
+      "slug": "pd-ito",
+      "name": "Pd-ITO",
+      "machine_id": "xeon-8480l-112c",
+      "machine_short": "8480-RN",
+      "updated": "2027-01-02T03:15:07+0800",
+      "note": "",
+      "counts": {
+        "total": 59,
+        "done": 40,
+        "running": 2,
+        "queued": 1,
+        "todo": 3,
+        "paused": 1,
+        "failed": 9,
+        "transferred": 0,
+        "cancelled": 3
+      },
+      "effective_total": 56,
+      "remaining_count": 6,
+      "progress_pct": 71.4,
+      "has_work": true,
+      "is_empty": false,
+      "handoff_updated": "",
+      "handoff_excerpt": "",
+      "remaining_tasks": [
+        {
+          "id": "P3-bottleneck-solpp",
+          "name": "Phase 4 碳酸盐/水脱附瓶颈恒电势对比",
+          "status": "running",
+          "bucket": "running",
+          "job": "1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 28,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST1-dimer-damped-r2",
+          "name": "TS Dimer PathA r2 稳健阻尼重启（TIME=0.15/DRotMax=4，SIGNED_RED_LIGHT_OVERRIDE）",
+          "status": "running",
+          "bucket": "running",
+          "job": "1184",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 55,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "P2-solpp-PathA-FS-retry-EFp06",
+          "name": "PathA FS VASPsol++ EF+0.6_retry（冷缓冲+小混合）",
+          "status": "queued",
+          "bucket": "queued",
+          "job": "1182",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 58,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST1-freq",
+          "name": "频率 / 虚频验收 / ZPE-TS",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1146,1147,1148,1149",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 12,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2v2-retry-CO3",
+          "name": "CO3_retry 构建并提交",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1142",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 43,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2v2-retry-H2O",
+          "name": "H2O_retry 失败",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1138",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 44,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST1-TS-scf-diag",
+          "name": "TS 方案① 单点 SCF 诊断",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1145",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 46,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2v2-retry-CO3-r2",
+          "name": "CO3_retry2（修复 #1142 ZBRENT；IBRION=1）",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1155",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 47,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST1-TS-scf-diag-SSgeo",
+          "name": "TS 方案② SSgeo 干净基线单点 SCF 诊断",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1156",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 48,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "P2-solpp-PathB",
+          "name": "Phase 2 VASPsol++ PathB_Pd63 IS/FS 10 电位点",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1157,1158,1159,1160,1161,1162,1163,1164,1165,1166",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 49,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "P2-solpp-PathA-FS",
+          "name": "Phase 2 VASPsol++ PathA_O49 FS 5 电位点（#1144 密度）",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1167,1168,1169,1170,1171",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 50,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "P2-solpp-retries",
+          "name": "Phase 2 VASPsol++ 5 个 NLPCM 失败点冷缓冲续算",
+          "status": "failed",
+          "bucket": "failed",
+          "job": "1174,1175,1176,1177,1178",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 53,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2-NEB",
+          "name": "Stage 2 NEB（2a/2b/OH/H2O）",
+          "status": "waiting",
+          "bucket": "todo",
+          "job": "",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 18,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2-O2",
+          "name": "O2 补氧（接 sn-VO-int-VO-O2）",
+          "status": "waiting",
+          "bucket": "todo",
+          "job": "",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 19,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "P2-TS-check",
+          "name": "Phase 2 极端电势 TS 受力抽检",
+          "status": "waiting",
+          "bucket": "todo",
+          "job": "",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 27,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "ST2v2-controller",
+          "name": "Pd-ITO 轻量 controller（MAX_VASP=2）",
+          "status": "stopped",
+          "bucket": "paused",
+          "job": "none",
+          "batch": "",
+          "dir": "",
+          "desc": "",
+          "order": 38,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        }
+      ],
+      "transferred_tasks": [],
+      "dedup_transferred_count": 0,
+      "family_id": "pd-ito",
+      "family_name": "Pd-ITO",
+      "live_job_ids": [
+        "1184",
+        "1193",
+        "1194",
+        "1195",
+        "1196",
+        "1197",
+        "1198",
+        "1199",
+        "1200"
+      ],
+      "live_in_queue": true,
+      "eta": {
+        "remaining_h": 4.53,
+        "own_remaining_h": 4.53,
+        "queued_after_h": 0.0,
+        "finish_cst": "01-02 08:01",
+        "rate_tph": 1.09,
+        "tag": "实测 1.1项/h",
+        "text": "预计 01-02 08:01 完 · 剩 ~4h32m（实测 1.1项/h）",
         "source": "git_measured"
       }
     },
@@ -1770,10 +1770,10 @@
         "remaining_h": 22.3,
         "own_remaining_h": 22.3,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 01:45",
+        "finish_cst": "01-03 01:47",
         "rate_tph": 0.9,
         "tag": "实测 0.9项/h",
-        "text": "预计 01-03 01:45 完 · 剩 ~22h18m（实测 0.9项/h）",
+        "text": "预计 01-03 01:47 完 · 剩 ~22h18m（实测 0.9项/h）",
         "source": "git_measured"
       }
     },
@@ -2452,13 +2452,13 @@
       "live_job_ids": [],
       "live_in_queue": false,
       "eta": {
-        "remaining_h": 39.04,
+        "remaining_h": 43.96,
         "own_remaining_h": 20.59,
-        "queued_after_h": 18.45,
-        "finish_cst": "01-03 18:30",
+        "queued_after_h": 23.37,
+        "finish_cst": "01-03 23:26",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-03 18:30 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）",
+        "text": "顺延预计 01-03 23:26 完 · 排队 +23h22m / 纯耗时 ~20h35m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2999,10 +2999,10 @@
         "remaining_h": 16.47,
         "own_remaining_h": 16.47,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 19:56",
+        "finish_cst": "01-02 19:57",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "预计 01-02 19:56 完 · 剩 ~16h28m（2并发估算）",
+        "text": "预计 01-02 19:57 完 · 剩 ~16h28m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3425,7 +3425,7 @@
         "ceo2-dac-levela",
         "ceo2-dac"
       ],
-      "latest_updated": "2027-01-02T02:42:35+0800",
+      "latest_updated": "2027-01-02T03:29:05+0800",
       "counts": {
         "total": 221,
         "done": 78,
@@ -3455,7 +3455,7 @@
           "remaining_count": 71,
           "transferred_out": 23,
           "is_leased": true,
-          "eta_h": 39.04
+          "eta_h": 43.96
         },
         {
           "machine_id": "epyc-9654-96c-2",
@@ -3481,9 +3481,9 @@
         }
       ],
       "eta": {
-        "remaining_h": 39.04,
-        "finish_cst": "01-03 18:30",
-        "text": "预计 01-03 18:30 完 · 剩 ~39h02m（3台机并行）",
+        "remaining_h": 43.96,
+        "finish_cst": "01-03 23:26",
+        "text": "预计 01-03 23:26 完 · 剩 ~43h58m（3台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3498,7 +3498,7 @@
           "transferred_count": 0,
           "progress_pct": 67.6,
           "running": 2,
-          "eta_text": "预计 01-02 21:54 完 · 剩 ~18h27m（实测 1.9项/h）"
+          "eta_text": "预计 01-03 02:51 完 · 剩 ~23h22m（实测 1.5项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3511,7 +3511,7 @@
           "transferred_count": 23,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 18:30 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）"
+          "eta_text": "顺延预计 01-03 23:26 完 · 排队 +23h22m / 纯耗时 ~20h35m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3524,7 +3524,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "预计 01-02 19:56 完 · 剩 ~16h28m（2并发估算）"
+          "eta_text": "预计 01-02 19:57 完 · 剩 ~16h28m（2并发估算）"
         },
         {
           "slug": "ceo2-dac",
@@ -3537,7 +3537,7 @@
           "transferred_count": 0,
           "progress_pct": 12.5,
           "running": 0,
-          "eta_text": "预计 01-03 01:45 完 · 剩 ~22h18m（实测 0.9项/h）"
+          "eta_text": "预计 01-03 01:47 完 · 剩 ~22h18m（实测 0.9项/h）"
         }
       ]
     },
@@ -3582,8 +3582,8 @@
       ],
       "eta": {
         "remaining_h": 4.53,
-        "finish_cst": "01-02 07:59",
-        "text": "预计 01-02 07:59 完 · 剩 ~4h32m（1台机并行）",
+        "finish_cst": "01-02 08:01",
+        "text": "预计 01-02 08:01 完 · 剩 ~4h32m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3598,7 +3598,7 @@
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 2,
-          "eta_text": "预计 01-02 07:59 完 · 剩 ~4h32m（实测 1.1项/h）"
+          "eta_text": "预计 01-02 08:01 完 · 剩 ~4h32m（实测 1.1项/h）"
         }
       ]
     },
@@ -3974,8 +3974,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1431,
-      "remaining_text": "23h51m"
+      "remaining_min": 1430,
+      "remaining_text": "23h50m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3995,8 +3995,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1431,
-      "remaining_text": "23h51m"
+      "remaining_min": 1430,
+      "remaining_text": "23h50m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -4016,8 +4016,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1431,
-      "remaining_text": "23h51m"
+      "remaining_min": 1430,
+      "remaining_text": "23h50m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -4038,8 +4038,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1431,
-      "remaining_text": "23h51m"
+      "remaining_min": 1430,
+      "remaining_text": "23h50m"
     }
   ],
   "public_sanitized": true
