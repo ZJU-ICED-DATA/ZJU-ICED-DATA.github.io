@@ -254,6 +254,54 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .alert-close-btn {
+      appearance: none;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      opacity: 0.8;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      flex: none;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .alert-close-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+    .icon-btn.alert-restore-btn {
+      color: var(--amber);
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+    .icon-btn.alert-restore-btn.crit {
+      color: var(--red);
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+    .gpu-section-head {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 2px -2px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .gpu-section-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .meters.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* Compact 3-column Summary Strip */
@@ -1552,6 +1600,13 @@
         <div class="brand-meta" id="updatedAt">正在同步数据…</div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn icon-only alert-restore-btn" id="alertRestoreBtn" type="button" aria-label="显示告警" title="显示已隐藏的告警" style="display:none">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
         <button class="icon-btn icon-only" id="themeBtn" type="button" aria-label="切换浅色/深色主题" title="切换主题">
           <svg class="svg-icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -1577,6 +1632,7 @@
         <line x1="12" y1="17" x2="12.01" y2="17"></line>
       </svg>
       <div class="alert-items" id="alertItems"></div>
+      <button class="alert-close-btn" id="alertHideBtn" type="button" aria-label="隐藏警告栏">隐藏</button>
     </div>
 
     <section class="summary-strip" id="summaryStrip" aria-label="全局概览"></section>
@@ -1609,8 +1665,8 @@
           <div class="viz-card">
             <div class="viz-card-head">
               <div>
-                <div class="viz-card-title">各机实时负荷</div>
-                <div class="viz-card-sub">CPU 物理核负载（load/核）· 磁盘占用 · 槽位占用</div>
+                <div class="viz-card-title">CPU 算力节点实时负荷</div>
+                <div class="viz-card-sub">CPU 有效负载（熊机 48 核满载）· 磁盘占用 · 进行中/排队任务</div>
               </div>
               <div class="viz-grade-legend" aria-hidden="true">
                 <span class="viz-grade-dot ok"></span>&lt;70%
@@ -1830,12 +1886,28 @@
 
         dotEl.className = "live-dot" + (maxLevel === 2 ? " dead" : (maxLevel === 1 ? " warn" : ""));
 
+        const restoreBtn = document.getElementById("alertRestoreBtn");
+        const alertSig = alerts.join("|");
+        const hiddenSig = localStorage.getItem("dft_hub_hidden_alert_sig") || "";
+        state.currentAlertSig = alertSig;
+
         if (alerts.length) {
           itemsEl.innerHTML = alerts.map((a) => `<span>${esc(a)}</span>`).join("");
-          bannerEl.className = "alert-banner show" + (maxLevel === 2 ? " crit" : "");
+          const isHidden = hiddenSig === alertSig || hiddenSig === "__ALL__";
+          if (isHidden) {
+            bannerEl.className = "alert-banner";
+            if (restoreBtn) {
+              restoreBtn.style.display = "inline-flex";
+              restoreBtn.className = "icon-btn icon-only alert-restore-btn" + (maxLevel === 2 ? " crit" : "");
+            }
+          } else {
+            bannerEl.className = "alert-banner show" + (maxLevel === 2 ? " crit" : "");
+            if (restoreBtn) restoreBtn.style.display = "none";
+          }
         } else {
           bannerEl.className = "alert-banner";
           itemsEl.innerHTML = "";
+          if (restoreBtn) restoreBtn.style.display = "none";
         }
       }
 
@@ -1885,8 +1957,121 @@
         `;
       }
 
+      function isGpuMachine(m) {
+        const id = String((m && m.machine_id) || "").toLowerCase();
+        return id.includes("gpu") || id.includes("4090");
+      }
+
+      function renderMachineCardHtml(m, planByMachine) {
+        const q = m.queue;
+        const eta = m.eta || {};
+        const sys = m.system || {};
+        const disk = m.disk || {};
+        const isGpu = isGpuMachine(m);
+        const planCount = planByMachine.get(m.machine_id) || 0;
+        const isUnlinked = !m.timestamp_utc && !q.total_count && !m.project_summary.total_remaining;
+        const age = isUnlinked ? { text: "未接入", cls: "", level: 0 } : formatAge(m.timestamp_utc);
+        const hbShort = (m.timestamp_local || "").slice(11, 16) || "-";
+
+        const memSub = sys.mem_avail_gib != null ? `余 ${sys.mem_avail_gib}G` : "";
+        const diskSub = disk.avail ? `余 ${disk.avail}` : "";
+        const cpuInfo = !isGpu ? getCpuLoadInfo(m) : null;
+        const cpuDisplayPct = cpuInfo ? Math.round(cpuInfo.pct) : sys.cpu_busy;
+        const cpuSub = m.machine_id === "epyc-9654-96c-2"
+          ? `负载 ${sys.load_avg && sys.load_avg.length ? sys.load_avg[0] : "-"} / 48核限`
+          : (sys.load_avg && sys.load_avg.length ? `负载 ${sys.load_avg[0]}` : "");
+
+        const jobsHtml = q.jobs.length
+          ? `<div class="job-list">${q.jobs.map((j) => {
+              const isRun = j.state === "RUNNING";
+              const badgeCls = isRun ? "pill-green" : (j.state === "PENDING" ? "pill-amber" : "pill-muted");
+              const badgeTxt = isRun ? "RUN" : (j.state === "PENDING" ? "PD" : j.state);
+              const etaStr = j.eta_label
+                ? (j.overtime ? `预计 ${j.eta_label} (超均值)` : `预计 ${j.eta_label} 完`)
+                : "";
+              return `
+                <div class="job-item ${esc(j.state)}">
+                  <div class="job-row-1">
+                    <span class="job-name">${esc(j.name)}</span>
+                    <span class="pill ${badgeCls}">${esc(badgeTxt)}</span>
+                  </div>
+                  <div class="job-row-2">
+                    <span>
+                      <button type="button" class="job-id-btn" data-copy="${esc(j.job_id)}" title="复制 Job ID">
+                        ${ICON_COPY}#${esc(j.job_id)}
+                      </button>
+                      ${isRun ? ` · 已跑 ${esc(j.time)}` : " · 排队等待"}
+                    </span>
+                    ${etaStr ? `<span class="job-eta ${j.overtime ? "overtime" : ""}">${esc(etaStr)}</span>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}</div>`
+          : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
+
+        const queueEtaMainHtml = eta.queue_eta_label
+          ? esc(eta.queue_eta_label)
+          : (q.total_count || planCount
+              ? `<span class="c-green">${q.running_count}</span><span class="c-muted">/</span><span class="c-amber">${q.pending_count}</span><span class="c-muted">/</span><span class="c-blue">${planCount}</span>`
+              : "当前空闲");
+        const queueEtaSub = eta.queue_eta_label
+          ? (q.total_count ? `约 ${eta.queue_rem_label} · ${q.total_count} 作业` : "当前空闲")
+          : (q.total_count || planCount ? `队列 ${q.total_count} 作业 · 计划 ${planCount} 项` : "无排队与计划作业");
+        const allEtaMain = eta.all_eta_label || eta.finish_cst || (m.project_summary.total_remaining ? "估算中" : "已完成");
+        const allEtaRem = eta.all_rem_label || (eta.remaining_h != null ? formatRemHours(eta.remaining_h) : "-");
+        const allEtaSub = eta.all_eta_label || eta.finish_cst
+          ? `约 ${allEtaRem} · 剩 ${m.project_summary.total_remaining} 项`
+          : `剩 ${m.project_summary.total_remaining} 项`;
+
+        const metersHtml = isGpu
+          ? `<div class="meters two-col">
+               ${meterHtml("GPU 作业", Math.min(100, Math.round((q.running_count / Math.max(1, m.max_concurrent_jobs || 8)) * 100)), `运行 ${q.running_count} · 排队 ${q.pending_count}`, 85, 95)}
+               ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
+             </div>`
+          : `<div class="meters">
+               ${meterHtml("CPU", cpuDisplayPct, cpuSub, 85, 95)}
+               ${meterHtml("内存", sys.mem_used_pct, memSub, 80, 92)}
+               ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
+             </div>`;
+
+        return `
+          <article class="card">
+            <div class="m-head">
+              <div class="m-left">
+                <span class="m-tag">${esc(m.short_label)}</span>
+                <span class="m-hb ${age.cls}">${esc(hbShort)} (${esc(age.text)})</span>
+              </div>
+              <div class="m-badges">
+                <span class="pill pill-green">${q.running_count} 运行</span>
+                <span class="pill ${q.pending_count > 0 ? "pill-amber" : "pill-muted"}">${q.pending_count} 排队</span>
+                ${planCount > 0 ? `<span class="pill pill-blue">${planCount} 计划</span>` : ""}
+              </div>
+            </div>
+
+            <div class="eta-row">
+              <div class="eta-col">
+                <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "运行 / 排队 / 计划"}</div>
+                <div class="eta-main">${queueEtaMainHtml}</div>
+                <div class="eta-sub">${esc(queueEtaSub)}</div>
+              </div>
+              <div class="eta-col">
+                <div class="eta-title">本机全部完成</div>
+                <div class="eta-main">${esc(allEtaMain)}</div>
+                <div class="eta-sub">${esc(allEtaSub)}</div>
+              </div>
+            </div>
+
+            ${metersHtml}
+
+            ${jobsHtml}
+          </article>
+        `;
+      }
+
       function renderMachines(machines, allProjects) {
         const grid = document.getElementById("machinesGrid");
+        const cpuList = machines.filter((m) => !isGpuMachine(m));
+        const gpuList = machines.filter((m) => isGpuMachine(m));
         grid.className = "machines-grid" + (machines.length > 1 ? " two-col" : "");
 
         const planByMachine = new Map();
@@ -1895,99 +2080,14 @@
           planByMachine.set(mid, (planByMachine.get(mid) || 0) + ((p.counts && p.counts.todo) || 0));
         }
 
-        grid.innerHTML = machines.map((m) => {
-          const q = m.queue;
-          const eta = m.eta || {};
-          const sys = m.system || {};
-          const disk = m.disk || {};
-          const planCount = planByMachine.get(m.machine_id) || 0;
-          const isUnlinked = !m.timestamp_utc && !q.total_count && !m.project_summary.total_remaining;
-          const age = isUnlinked ? { text: "未接入", cls: "", level: 0 } : formatAge(m.timestamp_utc);
-          const hbShort = (m.timestamp_local || "").slice(11, 16) || "-";
-
-          const memSub = sys.mem_avail_gib != null ? `余 ${sys.mem_avail_gib}G` : "";
-          const diskSub = disk.avail ? `余 ${disk.avail}` : "";
-          const cpuSub = sys.load_avg && sys.load_avg.length ? `负载 ${sys.load_avg[0]}` : "";
-
-          const jobsHtml = q.jobs.length
-            ? `<div class="job-list">${q.jobs.map((j) => {
-                const isRun = j.state === "RUNNING";
-                const badgeCls = isRun ? "pill-green" : (j.state === "PENDING" ? "pill-amber" : "pill-muted");
-                const badgeTxt = isRun ? "RUN" : (j.state === "PENDING" ? "PD" : j.state);
-                const etaStr = j.eta_label
-                  ? (j.overtime ? `预计 ${j.eta_label} (超均值)` : `预计 ${j.eta_label} 完`)
-                  : "";
-                return `
-                  <div class="job-item ${esc(j.state)}">
-                    <div class="job-row-1">
-                      <span class="job-name">${esc(j.name)}</span>
-                      <span class="pill ${badgeCls}">${esc(badgeTxt)}</span>
-                    </div>
-                    <div class="job-row-2">
-                      <span>
-                        <button type="button" class="job-id-btn" data-copy="${esc(j.job_id)}" title="复制 Job ID">
-                          ${ICON_COPY}#${esc(j.job_id)}
-                        </button>
-                        ${isRun ? ` · 已跑 ${esc(j.time)}` : " · 等待槽位"}
-                      </span>
-                      ${etaStr ? `<span class="job-eta ${j.overtime ? "overtime" : ""}">${esc(etaStr)}</span>` : ""}
-                    </div>
-                  </div>
-                `;
-              }).join("")}</div>`
-            : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
-
-          const queueEtaMainHtml = eta.queue_eta_label
-            ? esc(eta.queue_eta_label)
-            : (q.total_count || planCount
-                ? `<span class="c-green">${q.running_count}</span><span class="c-muted">/</span><span class="c-amber">${q.pending_count}</span><span class="c-muted">/</span><span class="c-blue">${planCount}</span>`
-                : "当前空闲");
-          const queueEtaSub = eta.queue_eta_label
-            ? (q.total_count ? `约 ${eta.queue_rem_label} · ${q.total_count} 作业` : "当前空闲")
-            : (q.total_count || planCount ? `队列 ${q.total_count} 作业 · 计划 ${planCount} 项` : "无排队与计划作业");
-          const allEtaMain = eta.all_eta_label || eta.finish_cst || (m.project_summary.total_remaining ? "估算中" : "已完成");
-          const allEtaRem = eta.all_rem_label || (eta.remaining_h != null ? formatRemHours(eta.remaining_h) : "-");
-          const allEtaSub = eta.all_eta_label || eta.finish_cst
-            ? `约 ${allEtaRem} · 剩 ${m.project_summary.total_remaining} 项`
-            : `剩 ${m.project_summary.total_remaining} 项`;
-
-          return `
-            <article class="card">
-              <div class="m-head">
-                <div class="m-left">
-                  <span class="m-tag">${esc(m.short_label)}</span>
-                  <span class="m-hb ${age.cls}">${esc(hbShort)} (${esc(age.text)})</span>
-                </div>
-                <div class="m-badges">
-                  <span class="pill pill-green">${q.running_count}/${m.max_concurrent_jobs || 2} RUN</span>
-                  <span class="pill ${q.pending_count > 0 ? "pill-amber" : "pill-muted"}">${q.pending_count} PD</span>
-                  ${planCount > 0 ? `<span class="pill pill-blue">${planCount} 计划</span>` : ""}
-                </div>
-              </div>
-
-              <div class="eta-row">
-                <div class="eta-col">
-                  <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "运行 / 排队 / 计划"}</div>
-                  <div class="eta-main">${queueEtaMainHtml}</div>
-                  <div class="eta-sub">${esc(queueEtaSub)}</div>
-                </div>
-                <div class="eta-col">
-                  <div class="eta-title">本机全部完成</div>
-                  <div class="eta-main">${esc(allEtaMain)}</div>
-                  <div class="eta-sub">${esc(allEtaSub)}</div>
-                </div>
-              </div>
-
-              <div class="meters">
-                ${meterHtml("CPU", sys.cpu_busy, cpuSub, 85, 95)}
-                ${meterHtml("内存", sys.mem_used_pct, memSub, 80, 92)}
-                ${meterHtml("磁盘", disk.use_pct, diskSub, 85, 90)}
-              </div>
-
-              ${jobsHtml}
-            </article>
-          `;
-        }).join("");
+        let html = cpuList.map((m) => renderMachineCardHtml(m, planByMachine)).join("");
+        if (gpuList.length) {
+          if (cpuList.length) {
+            html += `<div class="gpu-section-head"><span>GPU 算力节点</span><span class="gpu-section-sub">仅承接 GPU 训练/评测任务 · 不调度 CPU VASP</span></div>`;
+          }
+          html += gpuList.map((m) => renderMachineCardHtml(m, planByMachine)).join("");
+        }
+        grid.innerHTML = html;
       }
 
       function renderProjects(projects) {
@@ -2089,11 +2189,23 @@
       }
 
       function getCpuLoadInfo(m) {
+        if (isGpuMachine(m)) return null;
         const sys = m.system || {};
-        const cores = Number(m.physical_cores || m.logical_cpus || 0);
+        const isXiong = m.machine_id === "epyc-9654-96c-2";
+        const cores = isXiong ? 48 : Number(m.physical_cores || m.logical_cpus || 0);
+        const running = (m.queue && m.queue.running_count) || 0;
         const load0 = Array.isArray(sys.load_avg) && sys.load_avg.length
           ? Number(sys.load_avg[0])
           : NaN;
+        if (isXiong && running >= 1) {
+          return {
+            pct: 100,
+            raw: 100,
+            source: "xiong_48c",
+            valueText: "100%",
+            detail: `48核单作业满载 (load ${Number.isFinite(load0) ? load0.toFixed(1) : "-"})`,
+          };
+        }
         if (Number.isFinite(load0) && cores > 0) {
           const raw = (load0 / cores) * 100;
           const pct = Math.max(0, Math.min(100, raw));
@@ -2101,18 +2213,19 @@
             pct,
             raw,
             source: "load",
-            valueText: `load ${Math.round(pct)}%`,
+            valueText: `${Math.round(pct)}%`,
             detail: `load ${load0.toFixed(2)} / ${cores} 核 = ${raw.toFixed(1)}%`,
           };
         }
         const busy = sys.cpu_busy != null ? Number(sys.cpu_busy) : NaN;
         if (Number.isFinite(busy)) {
-          const pct = Math.max(0, Math.min(100, busy));
+          const effBusy = isXiong ? Math.min(100, busy * 4) : busy;
+          const pct = Math.max(0, Math.min(100, effBusy));
           return {
             pct,
-            raw: busy,
+            raw: effBusy,
             source: "busy",
-            valueText: `busy ${Math.round(pct)}%`,
+            valueText: `${Math.round(pct)}%`,
             detail: `cpu_busy ${busy}%`,
           };
         }
@@ -2168,31 +2281,31 @@
       function renderVizLoadChart(machines) {
         const host = document.getElementById("vizLoadChart");
         if (!host) return;
-        if (!machines.length) {
-          host.innerHTML = `<div class="viz-empty">暂无机器数据</div>`;
+        const cpuMachines = machines.filter((m) => !isGpuMachine(m));
+        if (!cpuMachines.length) {
+          host.innerHTML = `<div class="viz-empty">暂无 CPU 机器数据</div>`;
           return;
         }
         const measured = Math.round(host.clientWidth || 0);
         const W = Math.max(280, Math.min(720, measured || 500));
-        const rowH = 46;
-        const H = machines.length * rowH + 2;
+        const rowH = 44;
+        const H = cpuMachines.length * rowH + 2;
         const compact = W < 380;
-        const labelW = compact ? 70 : 100;
+        const labelW = compact ? 74 : 104;
         const metricW = compact ? 28 : 34;
-        const valueW = compact ? 50 : 58;
+        const valueW = compact ? 42 : 48;
         const barX = labelW + metricW;
         const trackW = Math.max(56, W - barX - valueW - 2);
-        const rows = machines.map((m, i) => {
+        const rows = cpuMachines.map((m, i) => {
           const y = i * rowH;
           const active = state.machine === m.machine_id;
           const cpu = getCpuLoadInfo(m);
           const diskPct = getDiskPct(m);
-          const slot = getSlotInfo(m);
-          const cores = Number(m.physical_cores || m.logical_cpus || 0);
-          const sub = cores > 0 ? `${cores}核` : "核心未知";
+          const running = (m.queue && m.queue.running_count) || 0;
+          const pending = (m.queue && m.queue.pending_count) || 0;
+          const sub = `运行 ${running} · 排队 ${pending}`;
           const cpuSev = cpu ? severityClass(cpu.pct) : "none";
           const diskSev = severityClass(diskPct);
-          const slotSev = severityClass(slot.pct);
           const bars = [
             {
               label: "CPU",
@@ -2208,16 +2321,9 @@
               sev: diskSev,
               val: diskPct == null ? "-" : `${Math.round(diskPct)}%`,
             },
-            {
-              label: "槽位",
-              pct: slot.pct,
-              hasValue: true,
-              sev: slotSev,
-              val: slot.valueText,
-            },
           ];
           const barRows = bars.map((b, idx) => {
-            const by = y + 4 + idx * 12;
+            const by = y + 8 + idx * 14;
             const fillW = b.hasValue ? (b.pct / 100) * trackW : 0;
             const w = fillW > 0 ? Math.max(fillW, 4) : 0;
             return `
@@ -2227,19 +2333,19 @@
               <text x="${W - 2}" y="${by + 7}" class="viz-load-val ${b.sev}">${esc(b.val)}</text>
             `;
           }).join("");
-          const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · 槽位 ${slot.running}/${slot.max} (${slot.raw.toFixed(0)}%)`;
+          const title = `${m.short_label || m.machine_id} · CPU ${cpu ? cpu.detail : "无数据"} · 磁盘 ${diskPct == null ? "无数据" : diskPct + "%"} · 运行 ${running} / 排队 ${pending}`;
           return `
             <g class="viz-load-row${active ? " active" : ""}" data-select-machine="${esc(m.machine_id)}" role="button" tabindex="0" aria-label="${esc(title)}">
               <title>${esc(title)}</title>
               <rect x="0" y="${y + 1}" width="${W}" height="${rowH - 4}" rx="8" class="viz-row-hit"></rect>
-              <text x="4" y="${y + 20}" class="viz-load-name">${esc(m.short_label || m.machine_id)}</text>
+              <text x="4" y="${y + 18}" class="viz-load-name">${esc(m.short_label || m.machine_id)}</text>
               <text x="4" y="${y + 32}" class="viz-load-sub">${esc(sub)}</text>
               ${barRows}
             </g>
           `;
         }).join("");
         host.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="各机实时负荷柱状图">
+          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="CPU 算力节点实时负荷柱状图">
             ${rows}
           </svg>
         `;
@@ -2724,6 +2830,26 @@
           });
         }
       });
+
+      const alertHideBtn = document.getElementById("alertHideBtn");
+      if (alertHideBtn) {
+        alertHideBtn.addEventListener("click", () => {
+          try {
+            localStorage.setItem("dft_hub_hidden_alert_sig", state.currentAlertSig || "__ALL__");
+          } catch (err) {}
+          render();
+          showToast("已隐藏当前警告（点顶部图标可重新查看）");
+        });
+      }
+      const alertRestoreBtn = document.getElementById("alertRestoreBtn");
+      if (alertRestoreBtn) {
+        alertRestoreBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem("dft_hub_hidden_alert_sig");
+          } catch (err) {}
+          render();
+        });
+      }
 
       applyTheme(localStorage.getItem("dft_hub_theme") === "light" ? "light" : "dark");
       document.getElementById("themeBtn").addEventListener("click", () => {
