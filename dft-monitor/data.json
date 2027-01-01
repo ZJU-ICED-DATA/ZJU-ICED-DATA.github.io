@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T16:57:49Z",
-  "generated_cst": "2027-01-02 00:57:49 +08:00",
+  "generated_utc": "2027-01-01T17:00:35Z",
+  "generated_cst": "2027-01-02 01:00:35 +08:00",
   "summary": {
     "total_running_jobs": 6,
     "total_pending_jobs": 15,
@@ -94,8 +94,8 @@
       ],
       "eta": {
         "remaining_h": 60.4,
-        "finish_cst": "01-04 13:21",
-        "text": "全部清空预计 01-04 13:21 · 剩 ~2.5天（含实测速率）",
+        "finish_cst": "01-04 13:24",
+        "text": "全部清空预计 01-04 13:24 · 剩 ~2.5天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -165,8 +165,8 @@
       ],
       "eta": {
         "remaining_h": 14.71,
-        "finish_cst": "01-02 15:40",
-        "text": "全部清空预计 01-02 15:40 · 剩 ~14h43m（并发估算）",
+        "finish_cst": "01-02 15:43",
+        "text": "全部清空预计 01-02 15:43 · 剩 ~14h43m（并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -373,8 +373,8 @@
       ],
       "eta": {
         "remaining_h": 3.88,
-        "finish_cst": "01-02 04:50",
-        "text": "全部清空预计 01-02 04:50 · 剩 ~3h53m（含实测速率）",
+        "finish_cst": "01-02 04:53",
+        "text": "全部清空预计 01-02 04:53 · 剩 ~3h53m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -483,8 +483,8 @@
       "partition": "gpu",
       "max_concurrent_jobs": 8,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T16:55:12Z",
-      "timestamp_local": "2027-01-02 00:55:12",
+      "timestamp_utc": "2027-01-01T17:00:14Z",
+      "timestamp_local": "2027-01-02 01:00:13",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -496,7 +496,7 @@
             "job_id": "1467747",
             "name": "vasp_r3_seed43",
             "state": "RUNNING",
-            "time": "9:56:39",
+            "time": "10:01:41",
             "cpus": 1,
             "nodelist_reason": "Para-4090"
           },
@@ -504,7 +504,7 @@
             "job_id": "1467749",
             "name": "vasp_r3_seed44",
             "state": "RUNNING",
-            "time": "9:56:39",
+            "time": "10:01:41",
             "cpus": 1,
             "nodelist_reason": "Para-4090"
           }
@@ -545,9 +545,9 @@
       },
       "alerts": [],
       "eta": {
-        "remaining_h": 3.56,
-        "finish_cst": "01-02 04:31",
-        "text": "首包约 01-02 04:31 · 全部预计 01-02 04:31 完（剩 3h34m）",
+        "remaining_h": 3.59,
+        "finish_cst": "01-02 04:35",
+        "text": "首包约 01-02 04:35 · 全部预计 01-02 04:35 完（剩 3h35m）",
         "source": "live_tqdm"
       }
     }
@@ -558,7 +558,7 @@
       "name": "VASP-SLM-4090-R3",
       "machine_id": "rtx4090-gpu-8x",
       "machine_short": "Para-4090",
-      "updated": "2027-01-02T00:55:12+0800",
+      "updated": "2027-01-02T01:00:14+0800",
       "note": "",
       "counts": {
         "total": 5,
@@ -590,8 +590,8 @@
           "order": 4,
           "progress_pct": 100,
           "eta_remaining_h": 3.6,
-          "eta_finish_cst": "01-02 04:31",
-          "eta_text": "M2 100% (398/398) · 预计 01-02 04:31 完"
+          "eta_finish_cst": "01-02 04:36",
+          "eta_text": "M2 100% (398/398) · 预计 01-02 04:36 完"
         },
         {
           "id": "taskB_r3_seed44",
@@ -605,8 +605,8 @@
           "order": 5,
           "progress_pct": 100,
           "eta_remaining_h": 3.6,
-          "eta_finish_cst": "01-02 04:31",
-          "eta_text": "M2 100% (398/398) · 预计 01-02 04:31 完"
+          "eta_finish_cst": "01-02 04:36",
+          "eta_text": "M2 100% (398/398) · 预计 01-02 04:36 完"
         }
       ],
       "live_job_ids": [
@@ -615,13 +615,13 @@
       ],
       "live_in_queue": true,
       "eta": {
-        "remaining_h": 3.56,
-        "own_remaining_h": 3.56,
+        "remaining_h": 3.59,
+        "own_remaining_h": 3.59,
         "queued_after_h": 0.0,
-        "first_h": 3.56,
-        "finish_cst": "01-02 04:31",
-        "first_finish_cst": "01-02 04:31",
-        "text": "预计 01-02 04:31 完（剩 3h33m）",
+        "first_h": 3.59,
+        "finish_cst": "01-02 04:36",
+        "first_finish_cst": "01-02 04:36",
+        "text": "预计 01-02 04:36 完（剩 3h36m）",
         "source": "live_tqdm"
       }
     },
@@ -1260,10 +1260,10 @@
         "remaining_h": 26.28,
         "own_remaining_h": 26.28,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 03:14",
+        "finish_cst": "01-03 03:17",
         "rate_tph": 1.51,
         "tag": "实测 1.5项/h",
-        "text": "预计 01-03 03:14 完 · 剩 ~26h17m（实测 1.5项/h）",
+        "text": "预计 01-03 03:17 完 · 剩 ~26h17m（实测 1.5项/h）",
         "source": "git_measured"
       }
     },
@@ -1557,10 +1557,10 @@
         "remaining_h": 3.88,
         "own_remaining_h": 3.88,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 04:50",
+        "finish_cst": "01-02 04:53",
         "rate_tph": 1.46,
         "tag": "实测 1.5项/h",
-        "text": "预计 01-02 04:50 完 · 剩 ~3h53m（实测 1.5项/h）",
+        "text": "预计 01-02 04:53 完 · 剩 ~3h53m（实测 1.5项/h）",
         "source": "git_measured"
       }
     },
@@ -1956,10 +1956,10 @@
         "remaining_h": 13.53,
         "own_remaining_h": 13.53,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 14:29",
+        "finish_cst": "01-02 14:32",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "预计 01-02 14:29 完 · 剩 ~13h32m（2并发估算）",
+        "text": "预计 01-02 14:32 完 · 剩 ~13h32m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2865,10 +2865,10 @@
         "remaining_h": 60.4,
         "own_remaining_h": 34.12,
         "queued_after_h": 26.28,
-        "finish_cst": "01-04 13:21",
+        "finish_cst": "01-04 13:24",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-04 13:21 完 · 排队 +26h17m / 纯耗时 ~34h07m（2并发估算）",
+        "text": "顺延预计 01-04 13:24 完 · 排队 +26h17m / 纯耗时 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3009,10 +3009,10 @@
         "remaining_h": 14.71,
         "own_remaining_h": 1.18,
         "queued_after_h": 13.53,
-        "finish_cst": "01-02 15:40",
+        "finish_cst": "01-02 15:43",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-02 15:40 完 · 排队 +13h32m / 纯耗时 ~1h11m（2并发估算）",
+        "text": "顺延预计 01-02 15:43 完 · 排队 +13h32m / 纯耗时 ~1h11m（2并发估算）",
         "source": "lane_estimate"
       }
     },
