@@ -1,11 +1,11 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T18:58:52Z",
-  "generated_cst": "2027-01-02 02:58:52 +08:00",
+  "generated_utc": "2027-01-01T18:59:20Z",
+  "generated_cst": "2027-01-02 02:59:20 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 7,
-    "total_remaining_tasks": 126,
+    "total_remaining_tasks": 125,
     "total_failed_tasks": 9,
     "total_paused_tasks": 5,
     "total_transferred_tasks": 23,
@@ -24,8 +24,8 @@
       "partition": "test",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T18:28:35Z",
-      "timestamp_local": "2027-01-02 02:28:35",
+      "timestamp_utc": "2027-01-01T18:59:05Z",
+      "timestamp_local": "2027-01-02 02:59:05",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -34,18 +34,18 @@
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5313",
-            "name": "P2A_PdSn_D1_Q_V36_Q_W",
+            "job_id": "5314",
+            "name": "P2A_PdTi_D1_Q_V36_Q_H",
             "state": "RUNNING",
-            "time": "17:39",
+            "time": "36:07",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5314",
-            "name": "P2A_PdTi_D1_Q_V36_Q_H",
+            "job_id": "5316",
+            "name": "P2A_PdTi_D1_Q_V36_Q_CH",
             "state": "RUNNING",
-            "time": "5:38",
+            "time": "23:34",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -54,20 +54,20 @@
         "squeue_error": ""
       },
       "system": {
-        "uptime": "38 days,  4:29",
+        "uptime": "38 days,  5:00",
         "load_avg": [
-          96.0,
-          94.54,
-          94.4
+          96.32,
+          96.43,
+          95.8
         ],
-        "cpu_us": 49.7,
-        "cpu_sy": 0.6,
-        "cpu_id": 49.4,
-        "cpu_busy": 50.3,
+        "cpu_us": 49.9,
+        "cpu_sy": 0.7,
+        "cpu_id": 49.1,
+        "cpu_busy": 50.6,
         "mem_total_gib": 188.3,
-        "mem_used_gib": 19.6,
-        "mem_avail_gib": 162.0,
-        "mem_used_pct": 10.4,
+        "mem_used_gib": 19.9,
+        "mem_avail_gib": 161.6,
+        "mem_used_pct": 10.6,
         "running_tasks": 97,
         "top_processes": []
       },
@@ -75,7 +75,7 @@
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "351G",
+        "avail": "350G",
         "use_pct": 92,
         "mount": "/home"
       },
@@ -86,21 +86,21 @@
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 72,
+        "total_remaining": 71,
         "total_failed": 0,
         "total_paused": 0
       },
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘占用 92%（剩余 351G）"
+          "msg": "磁盘占用 92%（剩余 350G）"
         }
       ],
       "lease": null,
       "eta": {
-        "remaining_h": 39.78,
-        "finish_cst": "01-03 18:45",
-        "text": "全部清空预计 01-03 18:45 · 剩 ~39h47m（含实测速率）",
+        "remaining_h": 39.04,
+        "finish_cst": "01-03 18:01",
+        "text": "全部清空预计 01-03 18:01 · 剩 ~39h02m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -173,8 +173,8 @@
       "lease": null,
       "eta": {
         "remaining_h": 22.3,
-        "finish_cst": "01-03 01:16",
-        "text": "全部清空预计 01-03 01:16 · 剩 ~22h18m（含实测速率）",
+        "finish_cst": "01-03 01:17",
+        "text": "全部清空预计 01-03 01:17 · 剩 ~22h18m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -461,42 +461,27 @@
       "name": "CeO2-dac-Phase2A",
       "machine_id": "epyc-9654-96c",
       "machine_short": "9654-503",
-      "updated": "2027-01-02T02:22:57+0800",
+      "updated": "2027-01-02T02:35:29+0800",
       "note": "",
       "counts": {
         "total": 111,
-        "done": 74,
+        "done": 75,
         "running": 2,
         "queued": 0,
-        "todo": 35,
+        "todo": 34,
         "paused": 0,
         "failed": 0,
         "transferred": 0,
         "cancelled": 0
       },
       "effective_total": 111,
-      "remaining_count": 37,
-      "progress_pct": 66.7,
+      "remaining_count": 36,
+      "progress_pct": 67.6,
       "has_work": true,
       "is_empty": false,
       "handoff_updated": "",
       "handoff_excerpt": "",
       "remaining_tasks": [
-        {
-          "id": "PdSn_D1_Q_V36_Q_W",
-          "name": "PdSn_D1_Q_V36_Q_W",
-          "status": "running",
-          "bucket": "running",
-          "job": "5313",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 60,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
         {
           "id": "PdTi_D1_Q_V36_Q_H",
           "name": "PdTi_D1_Q_V36_Q_H",
@@ -515,9 +500,9 @@
         {
           "id": "PdTi_D1_Q_V36_Q_CH",
           "name": "PdTi_D1_Q_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
+          "status": "running",
+          "bucket": "running",
+          "job": "5316",
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
@@ -1043,18 +1028,18 @@
       "family_id": "ceo2-dac",
       "family_name": "CeO2-DAC",
       "live_job_ids": [
-        "5313",
-        "5314"
+        "5314",
+        "5316"
       ],
       "live_in_queue": true,
       "eta": {
-        "remaining_h": 19.19,
-        "own_remaining_h": 19.19,
+        "remaining_h": 18.45,
+        "own_remaining_h": 18.45,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 22:10",
-        "rate_tph": 1.91,
+        "finish_cst": "01-02 21:26",
+        "rate_tph": 1.9,
         "tag": "实测 1.9项/h",
-        "text": "预计 01-02 22:10 完 · 剩 ~19h11m（实测 1.9项/h）",
+        "text": "预计 01-02 21:26 完 · 剩 ~18h27m（实测 1.9项/h）",
         "source": "git_measured"
       }
     },
@@ -1704,10 +1689,10 @@
         "remaining_h": 22.3,
         "own_remaining_h": 22.3,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 01:16",
+        "finish_cst": "01-03 01:17",
         "rate_tph": 0.9,
         "tag": "实测 0.9项/h",
-        "text": "预计 01-03 01:16 完 · 剩 ~22h18m（实测 0.9项/h）",
+        "text": "预计 01-03 01:17 完 · 剩 ~22h18m（实测 0.9项/h）",
         "source": "git_measured"
       }
     },
@@ -2386,13 +2371,13 @@
       "live_job_ids": [],
       "live_in_queue": false,
       "eta": {
-        "remaining_h": 39.78,
+        "remaining_h": 39.04,
         "own_remaining_h": 20.59,
-        "queued_after_h": 19.19,
-        "finish_cst": "01-03 18:45",
+        "queued_after_h": 18.45,
+        "finish_cst": "01-03 18:01",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-03 18:45 完 · 排队 +19h11m / 纯耗时 ~20h35m（2并发估算）",
+        "text": "顺延预计 01-03 18:01 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3361,19 +3346,19 @@
       ],
       "counts": {
         "total": 221,
-        "done": 77,
+        "done": 78,
         "running": 2,
         "queued": 0,
-        "todo": 118,
+        "todo": 117,
         "failed": 0,
         "paused": 1,
         "transferred": 23,
         "cancelled": 0
       },
       "effective_total": 198,
-      "remaining_count": 120,
+      "remaining_count": 119,
       "dedup_transferred_count": 23,
-      "progress_pct": 38.9,
+      "progress_pct": 39.4,
       "has_work": true,
       "total_active_machines": 3,
       "total_running_jobs": 2,
@@ -3384,11 +3369,11 @@
           "short_label": "9654-503",
           "running_jobs": 2,
           "allocated_cpus": 192,
-          "done_count": 74,
-          "remaining_count": 72,
+          "done_count": 75,
+          "remaining_count": 71,
           "transferred_out": 23,
           "is_leased": false,
-          "eta_h": 39.78
+          "eta_h": 39.04
         },
         {
           "machine_id": "epyc-9654-96c-2",
@@ -3414,9 +3399,9 @@
         }
       ],
       "eta": {
-        "remaining_h": 39.78,
-        "finish_cst": "01-03 18:45",
-        "text": "预计 01-03 18:45 完 · 剩 ~39h47m（3台机并行）",
+        "remaining_h": 39.04,
+        "finish_cst": "01-03 18:01",
+        "text": "预计 01-03 18:01 完 · 剩 ~39h02m（3台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3425,13 +3410,13 @@
           "name": "CeO2-dac-Phase2A",
           "machine_id": "epyc-9654-96c",
           "machine_short": "9654-503",
-          "done": 74,
+          "done": 75,
           "effective_total": 111,
-          "remaining_count": 37,
+          "remaining_count": 36,
           "transferred_count": 0,
-          "progress_pct": 66.7,
+          "progress_pct": 67.6,
           "running": 2,
-          "eta_text": "预计 01-02 22:10 完 · 剩 ~19h11m（实测 1.9项/h）"
+          "eta_text": "预计 01-02 21:26 完 · 剩 ~18h27m（实测 1.9项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3444,7 +3429,7 @@
           "transferred_count": 23,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 18:45 完 · 排队 +19h11m / 纯耗时 ~20h35m（2并发估算）"
+          "eta_text": "顺延预计 01-03 18:01 完 · 排队 +18h27m / 纯耗时 ~20h35m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3470,7 +3455,7 @@
           "transferred_count": 0,
           "progress_pct": 12.5,
           "running": 0,
-          "eta_text": "预计 01-03 01:16 完 · 剩 ~22h18m（实测 0.9项/h）"
+          "eta_text": "预计 01-03 01:17 完 · 剩 ~22h18m（实测 0.9项/h）"
         }
       ]
     },
