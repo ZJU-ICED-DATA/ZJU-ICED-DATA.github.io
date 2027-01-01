@@ -1,11 +1,11 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T13:55:33Z",
-  "generated_cst": "2027-01-01 21:55:33 +08:00",
+  "generated_utc": "2027-01-01T13:57:50Z",
+  "generated_cst": "2027-01-01 21:57:50 +08:00",
   "summary": {
     "total_running_jobs": 7,
     "total_pending_jobs": 0,
-    "total_remaining_tasks": 114,
+    "total_remaining_tasks": 113,
     "total_failed_tasks": 8,
     "total_paused_tasks": 4,
     "active_projects_count": 5
@@ -22,8 +22,8 @@
       "partition": "test",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T13:27:05Z",
-      "timestamp_local": "2027-01-01 21:27:05",
+      "timestamp_utc": "2027-01-01T13:57:35Z",
+      "timestamp_local": "2027-01-01 21:57:35",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -32,38 +32,38 @@
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5290",
-            "name": "P2A_PdNi_A_P_V36_Q_W",
+            "job_id": "5295",
+            "name": "P2A_PdCu_C1_P_V36_Q_W",
             "state": "RUNNING",
-            "time": "40:13",
+            "time": "12:05",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5293",
-            "name": "P2A_PdCu_C1_P_V36_Q_CH",
+            "job_id": "5296",
+            "name": "P2A_PdNi_A_P_V36_Q_W",
             "state": "RUNNING",
-            "time": "12:09",
+            "time": "4:05",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
         ]
       },
       "system": {
-        "uptime": "37 days, 23:28",
+        "uptime": "37 days, 23:58",
         "load_avg": [
-          96.57,
-          96.32,
-          95.86
+          96.03,
+          95.05,
+          95.26
         ],
         "cpu_us": 49.4,
-        "cpu_sy": 0.7,
-        "cpu_id": 49.5,
-        "cpu_busy": 50.1,
+        "cpu_sy": 0.6,
+        "cpu_id": 49.8,
+        "cpu_busy": 50.0,
         "mem_total_gib": 188.3,
-        "mem_used_gib": 20.6,
-        "mem_avail_gib": 160.9,
-        "mem_used_pct": 10.9,
+        "mem_used_gib": 20.1,
+        "mem_avail_gib": 161.4,
+        "mem_used_pct": 10.7,
         "running_tasks": 97,
         "top_processes": []
       },
@@ -71,7 +71,7 @@
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "366G",
+        "avail": "364G",
         "use_pct": 92,
         "mount": "/home"
       },
@@ -82,20 +82,20 @@
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 103,
+        "total_remaining": 102,
         "total_failed": 0,
         "total_paused": 0
       },
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘占用 92%（剩余 366G）"
+          "msg": "磁盘占用 92%（剩余 364G）"
         }
       ],
       "eta": {
-        "remaining_h": 69.11,
-        "finish_cst": "01-04 19:02",
-        "text": "全部清空预计 01-04 19:02 · 剩 ~2.9天（含实测速率）",
+        "remaining_h": 66.07,
+        "finish_cst": "01-04 16:02",
+        "text": "全部清空预计 01-04 16:02 · 剩 ~2.8天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -235,8 +235,8 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:57",
-        "text": "全部清空预计 01-03 10:57 · 剩 ~37h02m（含实测速率）",
+        "finish_cst": "01-03 11:00",
+        "text": "全部清空预计 01-03 11:00 · 剩 ~37h02m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -330,8 +330,8 @@
       "alerts": [],
       "eta": {
         "remaining_h": 7.16,
-        "finish_cst": "01-02 05:05",
-        "text": "首包约 01-01 22:28 · 全部预计 01-02 05:05 完（剩 7h10m）",
+        "finish_cst": "01-02 05:07",
+        "text": "首包约 01-01 22:30 · 全部预计 01-02 05:07 完（剩 7h10m）",
         "source": "live_tqdm"
       }
     }
@@ -426,9 +426,9 @@
       "eta": {
         "remaining_h": 7.16,
         "first_h": 0.55,
-        "finish_cst": "01-02 05:05",
-        "first_finish_cst": "01-01 22:28",
-        "text": "首包约 01-01 22:28 · 全清约 01-02 05:05（剩 7h10m）",
+        "finish_cst": "01-02 05:07",
+        "first_finish_cst": "01-01 22:30",
+        "text": "首包约 01-01 22:30 · 全清约 01-02 05:07（剩 7h10m）",
         "source": "live_tqdm"
       },
       "live_job_ids": [
@@ -443,21 +443,21 @@
       "name": "CeO2-dac-Phase2A",
       "machine_id": "epyc-9654-96c",
       "machine_short": "9654-503",
-      "updated": "2027-01-01T21:14:55+0800",
+      "updated": "2027-01-01T21:53:29+0800",
       "note": "",
       "counts": {
         "total": 111,
-        "done": 66,
+        "done": 67,
         "running": 2,
         "queued": 0,
-        "todo": 43,
+        "todo": 42,
         "paused": 0,
         "failed": 0,
         "cancelled": 0
       },
       "effective_total": 111,
-      "remaining_count": 45,
-      "progress_pct": 59.5,
+      "remaining_count": 44,
+      "progress_pct": 60.4,
       "has_work": true,
       "is_empty": false,
       "handoff_updated": "",
@@ -468,7 +468,7 @@
           "name": "PdNi_A_P_V36_Q_W",
           "status": "running",
           "bucket": "running",
-          "job": "5290",
+          "job": "5296",
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
@@ -479,26 +479,11 @@
           "eta_text": ""
         },
         {
-          "id": "PdCu_C1_P_V36_Q_CH",
-          "name": "PdCu_C1_P_V36_Q_CH",
-          "status": "running",
-          "bucket": "running",
-          "job": "5293",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 53,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
           "id": "PdCu_C1_P_V36_Q_W",
           "name": "PdCu_C1_P_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
+          "status": "running",
+          "bucket": "running",
+          "job": "5295",
           "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": "Phase2A_CH_H_W",
@@ -1140,15 +1125,15 @@
         }
       ],
       "eta": {
-        "remaining_h": 34.99,
-        "finish_cst": "01-03 08:55",
-        "rate_tph": 1.29,
-        "text": "预计 01-03 08:55 完 · 剩 ~34h60m（实测 1.3项/h）",
+        "remaining_h": 31.95,
+        "finish_cst": "01-03 05:55",
+        "rate_tph": 1.38,
+        "text": "预计 01-03 05:55 完 · 剩 ~31h57m（实测 1.4项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
-        "5290",
-        "5293"
+        "5295",
+        "5296"
       ],
       "live_in_queue": true
     },
@@ -1420,9 +1405,9 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:57",
+        "finish_cst": "01-03 11:00",
         "rate_tph": 0.19,
-        "text": "预计 01-03 10:57 完 · 剩 ~37h02m（实测 0.2项/h）",
+        "text": "预计 01-03 11:00 完 · 剩 ~37h02m（实测 0.2项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -2328,9 +2313,9 @@
       ],
       "eta": {
         "remaining_h": 34.12,
-        "finish_cst": "01-03 08:02",
+        "finish_cst": "01-03 08:04",
         "rate_tph": 1.7,
-        "text": "预计 01-03 08:02 完 · 剩 ~34h07m（2并发估算）",
+        "text": "预计 01-03 08:04 完 · 剩 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       },
       "live_job_ids": [],
