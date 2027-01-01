@@ -2499,6 +2499,18 @@
         } else {
           parts.push(`<span class="viz-ref-item">当前负荷最低在线 CPU：<span class="viz-ref-val">暂无在线数据</span></span>`);
         }
+        let busiest = null;
+        for (const m of cpuMachines) {
+          if (!isMachineOnline(m)) continue;
+          const total = (m.project_summary && m.project_summary.total_remaining) || 0;
+          const h = (m.eta && m.eta.remaining_h != null) ? Number(m.eta.remaining_h) : null;
+          if (h != null && h >= 12 && total >= 10) {
+            if (!busiest || h > busiest.h) busiest = { m, h, total };
+          }
+        }
+        if (busiest && fastest && busiest.m.machine_id !== fastest.m.machine_id && fastest.h <= 6 && (busiest.h - fastest.h) >= 12) {
+          parts.push(`<span class="viz-ref-item">⚡ 建议挪活：从 <button type="button" class="viz-ref-link" data-select-machine="${esc(busiest.m.machine_id)}">${esc(busiest.m.short_label || busiest.m.machine_id)}</button> <span class="viz-ref-val">(~${busiest.h.toFixed(1)}h)</span> 分流未开始任务至 <button type="button" class="viz-ref-link blue" data-select-machine="${esc(fastest.m.machine_id)}">${esc(fastest.m.short_label || fastest.m.machine_id)}</button> <span class="viz-ref-val">(~${fastest.h.toFixed(1)}h)</span></span>`);
+        }
         host.innerHTML = `<span class="viz-ref-tag">调度参考</span>${parts.join("")}`;
       }
 
