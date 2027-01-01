@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>DFT 算力监控 · 96核 &amp; 112核</title>
+  <title>DFT 算力监控 · 96核 · 112核 · 4090×8</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -187,7 +187,7 @@
     /* Segmented Machine Switcher */
     .seg-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -703,9 +703,10 @@
     <section class="kpi-grid" id="kpiGrid"></section>
 
     <nav class="seg-bar" id="machineTabs" aria-label="切换机器">
-      <button class="seg-btn active" data-machine="all" type="button">全部双机</button>
+      <button class="seg-btn active" data-machine="all" type="button">全部三机</button>
       <button class="seg-btn" data-machine="epyc-9654-96c" type="button">96核 EPYC</button>
       <button class="seg-btn" data-machine="xeon-8480l-112c" type="button">112核 Xeon</button>
+      <button class="seg-btn" data-machine="rtx4090-gpu-8x" type="button">4090×8 GPU</button>
     </nav>
 
     <div class="sec-head">
@@ -732,7 +733,7 @@
 
     <section class="projects-list" id="projectsList"></section>
 
-    <footer id="footerInfo">dft-control-hub · 自动同步自 96核 / 112核 心跳与 PLANNED.json</footer>
+    <footer id="footerInfo">dft-control-hub · 自动同步自 96核 / 112核 / 4090×8 心跳与 PLANNED.json</footer>
   </main>
 
   <div class="toast" id="toast"></div>
