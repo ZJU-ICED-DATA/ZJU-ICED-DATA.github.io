@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T13:40:36Z",
-  "generated_cst": "2027-01-01 21:40:36 +08:00",
+  "generated_utc": "2027-01-01T13:43:01Z",
+  "generated_cst": "2027-01-01 21:43:01 +08:00",
   "summary": {
     "total_running_jobs": 6,
     "total_pending_jobs": 0,
@@ -94,8 +94,8 @@
       ],
       "eta": {
         "remaining_h": 69.11,
-        "finish_cst": "01-04 18:47",
-        "text": "全部清空预计 01-04 18:47 · 剩 ~2.9天（含实测速率）",
+        "finish_cst": "01-04 18:49",
+        "text": "全部清空预计 01-04 18:49 · 剩 ~2.9天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -235,56 +235,10 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:43",
-        "text": "全部清空预计 01-03 10:43 · 剩 ~37h02m（含实测速率）",
+        "finish_cst": "01-03 10:45",
+        "text": "全部清空预计 01-03 10:45 · 剩 ~37h02m（含实测速率）",
         "source": "git_measured"
       }
-    },
-    {
-      "machine_id": "xeon-6240r-48c",
-      "short_label": "48核",
-      "display_name": "双路 Xeon Gold 6240R（48 物理核 / 96 线程 / 187 GB / CentOS 7）",
-      "cpu_model": "2 × Intel Xeon Gold 6240R @ 2.40GHz",
-      "physical_cores": 48,
-      "logical_cpus": 96,
-      "memory_gb": 187,
-      "partition": "local",
-      "max_concurrent_jobs": 2,
-      "hostname": "",
-      "timestamp_utc": "",
-      "timestamp_local": "",
-      "queue": {
-        "running_count": 0,
-        "pending_count": 0,
-        "other_count": 0,
-        "total_count": 0,
-        "allocated_running_cpus": 0,
-        "jobs": []
-      },
-      "system": {
-        "uptime": "",
-        "load_avg": [],
-        "cpu_us": null,
-        "cpu_sy": null,
-        "cpu_id": null,
-        "cpu_busy": null,
-        "mem_total_gib": null,
-        "mem_used_gib": null,
-        "mem_avail_gib": null,
-        "mem_used_pct": null,
-        "running_tasks": null,
-        "top_processes": []
-      },
-      "disk": null,
-      "watcher": null,
-      "project_summary": {
-        "active_project_count": 0,
-        "total_remaining": 0,
-        "total_failed": 0,
-        "total_paused": 0
-      },
-      "alerts": [],
-      "eta": null
     },
     {
       "machine_id": "rtx4090-gpu-8x",
@@ -368,8 +322,8 @@
       "alerts": [],
       "eta": {
         "remaining_h": 7.28,
-        "finish_cst": "01-02 04:57",
-        "text": "首包约 01-01 22:13 · 全部预计 01-02 04:57 完（剩 7h17m）",
+        "finish_cst": "01-02 04:59",
+        "text": "首包约 01-01 22:16 · 全部预计 01-02 04:59 完（剩 7h17m）",
         "source": "live_tqdm"
       }
     }
@@ -464,9 +418,9 @@
       "eta": {
         "remaining_h": 7.28,
         "first_h": 0.55,
-        "finish_cst": "01-02 04:57",
-        "first_finish_cst": "01-01 22:13",
-        "text": "首包约 01-01 22:13 · 全清约 01-02 04:57（剩 7h17m）",
+        "finish_cst": "01-02 04:59",
+        "first_finish_cst": "01-01 22:16",
+        "text": "首包约 01-01 22:16 · 全清约 01-02 04:59（剩 7h17m）",
         "source": "live_tqdm"
       },
       "live_job_ids": [
@@ -1179,9 +1133,9 @@
       ],
       "eta": {
         "remaining_h": 34.99,
-        "finish_cst": "01-03 08:40",
+        "finish_cst": "01-03 08:42",
         "rate_tph": 1.29,
-        "text": "预计 01-03 08:40 完 · 剩 ~34h60m（实测 1.3项/h）",
+        "text": "预计 01-03 08:42 完 · 剩 ~34h60m（实测 1.3项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -1458,9 +1412,9 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 10:42",
+        "finish_cst": "01-03 10:45",
         "rate_tph": 0.19,
-        "text": "预计 01-03 10:42 完 · 剩 ~37h02m（实测 0.2项/h）",
+        "text": "预计 01-03 10:45 完 · 剩 ~37h02m（实测 0.2项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -2366,9 +2320,9 @@
       ],
       "eta": {
         "remaining_h": 34.12,
-        "finish_cst": "01-03 07:47",
+        "finish_cst": "01-03 07:50",
         "rate_tph": 1.7,
-        "text": "预计 01-03 07:47 完 · 剩 ~34h07m（2并发估算）",
+        "text": "预计 01-03 07:50 完 · 剩 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       },
       "live_job_ids": [],
