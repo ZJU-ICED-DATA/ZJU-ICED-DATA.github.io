@@ -981,17 +981,38 @@
         return list;
       }
 
+      function formatRemHours(h) {
+        if (h == null || Number.isNaN(Number(h))) return "-";
+        const num = Number(h);
+        if (num < 1) return `${Math.max(1, Math.round(num * 60))}m`;
+        if (num < 24) return `${num.toFixed(1)}h`;
+        return `${(num / 24).toFixed(1)}天`;
+      }
+
       function pickLatestEta(machines, keyIso, keyLabel, fallback) {
         let bestIso = "";
-        let bestLabel = fallback;
+        let bestLabel = "";
         for (const m of machines) {
           const iso = m.eta && m.eta[keyIso];
           if (iso && (!bestIso || iso > bestIso)) {
             bestIso = iso;
-            bestLabel = m.eta[keyLabel] || fallback;
+            bestLabel = m.eta[keyLabel] || "";
           }
         }
-        return bestLabel;
+        if (bestLabel) return bestLabel;
+        // Fallback to finish_cst + remaining_h schema
+        let maxH = -1;
+        let maxFinish = "";
+        for (const m of machines) {
+          if (m.eta && m.eta.finish_cst) {
+            const h = Number(m.eta.remaining_h || 0);
+            if (h > maxH) {
+              maxH = h;
+              maxFinish = m.eta.finish_cst;
+            }
+          }
+        }
+        return maxFinish || fallback;
       }
 
       function renderHeaderMetaAndAlerts(allMachines, allProjects) {
@@ -1135,6 +1156,16 @@
               }).join("")}</div>`
             : `<div class="empty-msg">当前 Slurm 队列为空</div>`;
 
+          const queueEtaMain = eta.queue_eta_label || (q.total_count ? `${q.running_count} 跑 / ${q.pending_count} 排` : "当前空闲");
+          const queueEtaSub = eta.queue_eta_label
+            ? (q.total_count ? `约 ${eta.queue_rem_label} · ${q.total_count} 作业` : "当前空闲")
+            : (q.total_count ? `共 ${q.total_count} 个队列作业` : "无排队作业");
+          const allEtaMain = eta.all_eta_label || eta.finish_cst || (m.project_summary.total_remaining ? "估算中" : "已完成");
+          const allEtaRem = eta.all_rem_label || (eta.remaining_h != null ? formatRemHours(eta.remaining_h) : "-");
+          const allEtaSub = eta.all_eta_label || eta.finish_cst
+            ? `约 ${allEtaRem} · 剩 ${m.project_summary.total_remaining} 项`
+            : `剩 ${m.project_summary.total_remaining} 项`;
+
           return `
             <article class="card">
               <div class="m-head">
@@ -1150,14 +1181,14 @@
 
               <div class="eta-row">
                 <div class="eta-col">
-                  <div class="eta-title">当前队列清完</div>
-                  <div class="eta-main">${esc(eta.queue_eta_label || "-")}</div>
-                  <div class="eta-sub">${q.total_count ? `约 ${esc(eta.queue_rem_label)} · ${q.total_count} 作业` : "当前空闲"}</div>
+                  <div class="eta-title">${eta.queue_eta_label ? "当前队列清完" : "当前队列状态"}</div>
+                  <div class="eta-main">${esc(queueEtaMain)}</div>
+                  <div class="eta-sub">${esc(queueEtaSub)}</div>
                 </div>
                 <div class="eta-col">
                   <div class="eta-title">本机全部完成</div>
-                  <div class="eta-main">${esc(eta.all_eta_label || "-")}</div>
-                  <div class="eta-sub">约 ${esc(eta.all_rem_label || "-")} · 剩 ${m.project_summary.total_remaining} 项</div>
+                  <div class="eta-main">${esc(allEtaMain)}</div>
+                  <div class="eta-sub">${esc(allEtaSub)}</div>
                 </div>
               </div>
 
@@ -1226,7 +1257,7 @@
                   <div class="seg-q" style="width:${wQ}%"></div>
                 </div>
                 <div class="proj-foot">
-                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-" ? ` · 约 ${esc(p.eta_rem_label)}` : ""}</span>
+                  <span>剩 ${p.remaining_count} 项${p.eta_rem_label && p.eta_rem_label !== "-" ? ` · 约 ${esc(p.eta_rem_label)}` : (p.eta && p.eta.finish_cst ? ` · 预计 ${esc(p.eta.finish_cst)}` : "")}</span>
                   <span class="proj-toggle-hint">${isOpen ? "收起" : `明细 (${tasks.length})`}${ICON_CHEVRON}</span>
                 </div>
               </button>
