@@ -944,6 +944,7 @@
                 <span>Slurm 队列明细</span>
                 <span>剩余任务 ${m.project_summary.total_remaining} 项</span>
               </div>
+              ${m.eta && m.eta.text ? `<div style="margin:2px 0 8px;font-size:12px;color:var(--blue);font-weight:600;">⏱ ${esc(m.eta.text)}</div>` : ""}
               ${jobsHtml}
               ${watcherHtml}
             </article>
@@ -998,6 +999,7 @@
                     </div>
                     <div class="task-desc">
                       ${t.job ? `<span class="job-id-chip" data-copy="${esc(t.job)}">Job #${esc(t.job)}</span> ` : ""}
+                      ${t.eta_text ? `<span style="color:var(--blue);font-weight:600;">⏱ ${esc(t.eta_text)}</span> ` : ""}
                       ${t.status && t.status !== b.text ? `<span>[${esc(t.status)}]</span> ` : ""}
                       ${esc(desc)}
                     </div>
@@ -1037,6 +1039,7 @@
                   ${c.todo ? `<span class="pill pill-blue">待办 ${c.todo}</span>` : ""}
                   ${c.failed ? `<span class="pill pill-red">失败 ${c.failed}</span>` : ""}
                   ${c.paused ? `<span class="pill pill-purple">暂停 ${c.paused}</span>` : ""}
+                  ${p.eta && p.eta.text ? `<span class="pill pill-blue">⏱ ${esc(p.eta.text)}</span>` : ""}
                   ${!p.has_work ? `<span class="pill pill-muted">已全部完成</span>` : ""}
                 </div>
                 <div class="proj-foot">
