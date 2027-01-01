@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-01T11:49:02Z",
-  "generated_cst": "2027-01-01 19:49:02 +08:00",
+  "generated_utc": "2027-01-01T11:50:39Z",
+  "generated_cst": "2027-01-01 19:50:39 +08:00",
   "summary": {
     "total_running_jobs": 7,
     "total_pending_jobs": 0,
@@ -94,8 +94,8 @@
       ],
       "eta": {
         "remaining_h": 76.95,
-        "finish_cst": "01-05 00:46",
-        "text": "全部清空预计 01-05 00:46 · 剩 ~3.2天（含实测速率）",
+        "finish_cst": "01-05 00:47",
+        "text": "全部清空预计 01-05 00:47 · 剩 ~3.2天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -220,8 +220,8 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 08:51",
-        "text": "全部清空预计 01-03 08:51 · 剩 ~37h02m（含实测速率）",
+        "finish_cst": "01-03 08:53",
+        "text": "全部清空预计 01-03 08:53 · 剩 ~37h02m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -282,8 +282,8 @@
       "partition": "gpu",
       "max_concurrent_jobs": 8,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T11:45:14Z",
-      "timestamp_local": "2027-01-01 19:45:13",
+      "timestamp_utc": "2027-01-01T11:50:14Z",
+      "timestamp_local": "2027-01-01 19:50:12",
       "queue": {
         "running_count": 4,
         "pending_count": 0,
@@ -295,7 +295,7 @@
             "job_id": "1467745",
             "name": "xflow_prod_4b",
             "state": "RUNNING",
-            "time": "4:46:41",
+            "time": "4:51:41",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -303,7 +303,7 @@
             "job_id": "1467747",
             "name": "vasp_r3_seed43",
             "state": "RUNNING",
-            "time": "4:46:41",
+            "time": "4:51:41",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -311,7 +311,7 @@
             "job_id": "1467749",
             "name": "vasp_r3_seed44",
             "state": "RUNNING",
-            "time": "4:46:41",
+            "time": "4:51:41",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           },
@@ -319,7 +319,7 @@
             "job_id": "1467911",
             "name": "vasp_r3_dpo",
             "state": "RUNNING",
-            "time": "3:34:36",
+            "time": "3:39:36",
             "cpus": 1,
             "nodelist_reason": "4090×8"
           }
@@ -360,9 +360,9 @@
       },
       "alerts": [],
       "eta": {
-        "remaining_h": 5.48,
-        "finish_cst": "01-02 01:17",
-        "text": "首包约 01-01 20:13 · 全部预计 01-02 01:17 完（剩 5h29m）",
+        "remaining_h": 5.38,
+        "finish_cst": "01-02 01:13",
+        "text": "首包约 01-01 20:28 · 全部预计 01-02 01:13 完（剩 5h23m）",
         "source": "live_tqdm"
       }
     }
@@ -373,7 +373,7 @@
       "name": "VASP-SLM-4090-R3",
       "machine_id": "rtx4090-gpu-8x",
       "machine_short": "4090×8",
-      "updated": "2027-01-01T19:45:14+0800",
+      "updated": "2027-01-01T19:50:14+0800",
       "note": "",
       "counts": {
         "total": 5,
@@ -403,10 +403,10 @@
           "dir": "",
           "desc": "Paper1_R3_Seed42",
           "order": 2,
-          "progress_pct": 95,
-          "eta_remaining_h": 0.7,
-          "eta_finish_cst": "01-01 20:27",
-          "eta_text": "DPO 95% (334/350) · 预计 01-01 20:27 完"
+          "progress_pct": 98,
+          "eta_remaining_h": 0.63,
+          "eta_finish_cst": "01-01 20:28",
+          "eta_text": "DPO 98% (342/350) · 预计 01-01 20:28 完"
         },
         {
           "id": "taskA_xflow_prod_4b",
@@ -418,10 +418,10 @@
           "dir": "",
           "desc": "XFlow_Prod_4B",
           "order": 3,
-          "progress_pct": 81,
-          "eta_remaining_h": 0.41,
-          "eta_finish_cst": "01-01 20:09",
-          "eta_text": "DPO-Ref 81% (1140/1400) · 预计 01-01 20:09 完"
+          "progress_pct": 1,
+          "eta_remaining_h": 3.73,
+          "eta_finish_cst": "01-01 23:34",
+          "eta_text": "DPO-Ref 1% (2/350) · 预计 01-01 23:34 完"
         },
         {
           "id": "taskB_r3_seed43",
@@ -433,10 +433,10 @@
           "dir": "",
           "desc": "Paper1_R3_MultiSeed",
           "order": 4,
-          "progress_pct": 35,
-          "eta_remaining_h": 5.45,
-          "eta_finish_cst": "01-02 01:12",
-          "eta_text": "M1 35% (62/176) · 预计 01-02 01:12 完"
+          "progress_pct": 43,
+          "eta_remaining_h": 5.34,
+          "eta_finish_cst": "01-02 01:10",
+          "eta_text": "M1 43% (75/176) · 预计 01-02 01:10 完"
         },
         {
           "id": "taskB_r3_seed44",
@@ -448,18 +448,18 @@
           "dir": "",
           "desc": "Paper1_R3_MultiSeed",
           "order": 5,
-          "progress_pct": 34,
-          "eta_remaining_h": 5.48,
-          "eta_finish_cst": "01-02 01:14",
-          "eta_text": "M1 34% (59/176) · 预计 01-02 01:14 完"
+          "progress_pct": 41,
+          "eta_remaining_h": 5.38,
+          "eta_finish_cst": "01-02 01:13",
+          "eta_text": "M1 41% (72/176) · 预计 01-02 01:13 完"
         }
       ],
       "eta": {
-        "remaining_h": 5.48,
-        "first_h": 0.41,
-        "finish_cst": "01-02 01:17",
-        "first_finish_cst": "01-01 20:13",
-        "text": "首包约 01-01 20:13 · 全清约 01-02 01:17（剩 5h29m）",
+        "remaining_h": 5.38,
+        "first_h": 0.63,
+        "finish_cst": "01-02 01:13",
+        "first_finish_cst": "01-01 20:28",
+        "text": "首包约 01-01 20:28 · 全清约 01-02 01:13（剩 5h23m）",
         "source": "live_tqdm"
       },
       "live_job_ids": [
@@ -1233,9 +1233,9 @@
       ],
       "eta": {
         "remaining_h": 42.83,
-        "finish_cst": "01-03 14:38",
+        "finish_cst": "01-03 14:40",
         "rate_tph": 1.14,
-        "text": "预计 01-03 14:38 完 · 剩 ~42h50m（实测 1.1项/h）",
+        "text": "预计 01-03 14:40 完 · 剩 ~42h50m（实测 1.1项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -1512,9 +1512,9 @@
       ],
       "eta": {
         "remaining_h": 37.04,
-        "finish_cst": "01-03 08:51",
+        "finish_cst": "01-03 08:52",
         "rate_tph": 0.19,
-        "text": "预计 01-03 08:51 完 · 剩 ~37h02m（实测 0.2项/h）",
+        "text": "预计 01-03 08:52 完 · 剩 ~37h02m（实测 0.2项/h）",
         "source": "git_measured"
       },
       "live_job_ids": [
@@ -2420,9 +2420,9 @@
       ],
       "eta": {
         "remaining_h": 34.12,
-        "finish_cst": "01-03 05:56",
+        "finish_cst": "01-03 05:57",
         "rate_tph": 1.7,
-        "text": "预计 01-03 05:56 完 · 剩 ~34h07m（2并发估算）",
+        "text": "预计 01-03 05:57 完 · 剩 ~34h07m（2并发估算）",
         "source": "lane_estimate"
       },
       "live_job_ids": [],
