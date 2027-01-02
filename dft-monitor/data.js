@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:16:31Z",
-  "generated_cst": "2027-01-02 13:16:31 +08:00",
+  "generated_utc": "2027-01-02T05:16:56Z",
+  "generated_cst": "2027-01-02 13:16:56 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 8,
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 843,
+        "remaining_min": 842,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 843,
+        "remaining_min": 842,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -363,8 +363,8 @@ window.__DFT_HUB_DATA__ = {
       "planned_updated_latest": "",
       "heartbeat_planned_skew_min": null,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T05:07:35Z",
-      "timestamp_local": "2027-01-02 13:07:35",
+      "timestamp_utc": "2027-01-02T05:17:34Z",
+      "timestamp_local": "2027-01-02 13:17:34",
       "queue": {
         "running_count": 1,
         "pending_count": 3,
@@ -376,7 +376,7 @@ window.__DFT_HUB_DATA__ = {
             "job_id": "2044",
             "name": "CeO2_W_Zn_M2_R",
             "state": "RUNNING",
-            "time": "2:30:37",
+            "time": "2:40:37",
             "cpus": 128,
             "nodelist_reason": "8375C-64c"
           },
@@ -409,7 +409,7 @@ window.__DFT_HUB_DATA__ = {
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 50.2,
+        "cpu_busy": 50.3,
         "load_1m": null,
         "mem_used_gib": 12.1,
         "mem_total_gib": 251.4,
@@ -454,7 +454,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 843,
+        "remaining_min": 842,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -2547,7 +2547,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 843,
+      "remaining_min": 842,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2562,7 +2562,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 843,
+      "remaining_min": 842,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2578,7 +2578,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 843,
+      "remaining_min": 842,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
