@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-02T02:45:57Z",
-  "generated_cst": "2027-01-02 10:45:57 +08:00",
+  "generated_utc": "2027-01-02T02:51:50Z",
+  "generated_cst": "2027-01-02 10:51:50 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 15,
@@ -24,8 +24,8 @@
       "partition": "test",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T02:44:48Z",
-      "timestamp_local": "2027-01-02 10:44:48",
+      "timestamp_utc": "2027-01-02T02:51:34Z",
+      "timestamp_local": "2027-01-02 10:51:34",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -37,7 +37,7 @@
             "job_id": "5350",
             "name": "P2A_PdIn_C2_P_V36_Q_W",
             "state": "RUNNING",
-            "time": "12:54",
+            "time": "19:40",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
@@ -45,7 +45,7 @@
             "job_id": "5351",
             "name": "P2A_PdCo_A_Q_V36_Q_H",
             "state": "RUNNING",
-            "time": "0:24",
+            "time": "7:10",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -54,20 +54,20 @@
         "squeue_error": ""
       },
       "system": {
-        "uptime": "38 days, 12:46",
+        "uptime": "38 days, 12:52",
         "load_avg": [
-          85.65,
-          92.5,
-          94.33
+          96.65,
+          95.47,
+          95.09
         ],
         "cpu_us": 49.3,
         "cpu_sy": 0.8,
-        "cpu_id": 49.7,
+        "cpu_id": 49.6,
         "cpu_busy": 50.1,
         "mem_total_gib": 188.3,
-        "mem_used_gib": 19.2,
-        "mem_avail_gib": 162.3,
-        "mem_used_pct": 10.2,
+        "mem_used_gib": 19.6,
+        "mem_avail_gib": 161.9,
+        "mem_used_pct": 10.4,
         "running_tasks": 97,
         "top_processes": []
       },
@@ -82,7 +82,7 @@
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 36
+        "processed_total": 37
       },
       "project_summary": {
         "active_project_count": 2,
@@ -114,13 +114,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 993,
-        "remaining_text": "16h33m"
+        "remaining_min": 987,
+        "remaining_text": "16h27m"
       },
       "eta": {
-        "remaining_h": 37.42,
-        "finish_cst": "01-04 00:11",
-        "text": "全部清空预计 01-04 00:11 · 剩 ~37h25m（含实测速率）",
+        "remaining_h": 37.31,
+        "finish_cst": "01-04 00:10",
+        "text": "全部清空预计 01-04 00:10 · 剩 ~37h19m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -203,8 +203,8 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 993,
-        "remaining_text": "16h33m"
+        "remaining_min": 987,
+        "remaining_text": "16h27m"
       },
       "eta": null
     },
@@ -406,13 +406,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 993,
-        "remaining_text": "16h33m"
+        "remaining_min": 987,
+        "remaining_text": "16h27m"
       },
       "eta": {
         "remaining_h": 6.63,
-        "finish_cst": "01-02 17:23",
-        "text": "全部清空预计 01-02 17:23 · 剩 ~6h38m（含实测速率）",
+        "finish_cst": "01-02 17:29",
+        "text": "全部清空预计 01-02 17:29 · 剩 ~6h38m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -528,13 +528,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 993,
-        "remaining_text": "16h33m"
+        "remaining_min": 987,
+        "remaining_text": "16h27m"
       },
       "eta": {
         "remaining_h": 44.96,
-        "finish_cst": "01-04 07:43",
-        "text": "全部清空预计 01-04 07:43 · 剩 ~44h58m（含实测速率）",
+        "finish_cst": "01-04 07:49",
+        "text": "全部清空预计 01-04 07:49 · 剩 ~44h58m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -967,13 +967,13 @@
       ],
       "live_in_queue": true,
       "eta": {
-        "remaining_h": 10.36,
-        "own_remaining_h": 10.36,
+        "remaining_h": 10.25,
+        "own_remaining_h": 10.25,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:07",
+        "finish_cst": "01-02 21:06",
         "rate_tph": 2.1,
         "tag": "实测 2.1项/h",
-        "text": "预计 01-02 21:07 完 · 剩 ~10h22m（实测 2.1项/h）",
+        "text": "预计 01-02 21:06 完 · 剩 ~10h15m（实测 2.1项/h）",
         "source": "git_measured"
       }
     },
@@ -1284,10 +1284,10 @@
         "remaining_h": 6.63,
         "own_remaining_h": 6.63,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 17:23",
+        "finish_cst": "01-02 17:29",
         "rate_tph": 0.94,
         "tag": "实测 0.9项/h",
-        "text": "预计 01-02 17:23 完 · 剩 ~6h38m（实测 0.9项/h）",
+        "text": "预计 01-02 17:29 完 · 剩 ~6h38m（实测 0.9项/h）",
         "source": "git_measured"
       }
     },
@@ -2260,13 +2260,13 @@
       "live_job_ids": [],
       "live_in_queue": false,
       "eta": {
-        "remaining_h": 37.42,
+        "remaining_h": 37.31,
         "own_remaining_h": 27.06,
-        "queued_after_h": 10.36,
-        "finish_cst": "01-04 00:11",
+        "queued_after_h": 10.25,
+        "finish_cst": "01-04 00:10",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-04 00:11 完 · 排队 +10h22m / 纯耗时 ~27h04m（2并发估算）",
+        "text": "顺延预计 01-04 00:10 完 · 排队 +10h15m / 纯耗时 ~27h04m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2717,10 +2717,10 @@
         "remaining_h": 41.43,
         "own_remaining_h": 41.43,
         "queued_after_h": 0.0,
-        "finish_cst": "01-04 04:11",
+        "finish_cst": "01-04 04:17",
         "rate_tph": 0.53,
         "tag": "实测 0.5项/h",
-        "text": "预计 01-04 04:11 完 · 剩 ~41h26m（实测 0.5项/h）",
+        "text": "预计 01-04 04:17 完 · 剩 ~41h26m（实测 0.5项/h）",
         "source": "git_measured"
       }
     },
@@ -2806,10 +2806,10 @@
         "remaining_h": 44.96,
         "own_remaining_h": 3.53,
         "queued_after_h": 41.43,
-        "finish_cst": "01-04 07:43",
+        "finish_cst": "01-04 07:49",
         "rate_tph": 0.85,
         "tag": "1并发估算",
-        "text": "顺延预计 01-04 07:43 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）",
+        "text": "顺延预计 01-04 07:49 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3262,7 +3262,7 @@
           "remaining_count": 68,
           "transferred_out": 0,
           "is_leased": true,
-          "eta_h": 37.42
+          "eta_h": 37.31
         },
         {
           "machine_id": "epyc-9654-96c-2",
@@ -3289,8 +3289,8 @@
       ],
       "eta": {
         "remaining_h": 41.43,
-        "finish_cst": "01-04 04:11",
-        "text": "预计 01-04 04:11 完 · 剩 ~41h26m（3台机并行）",
+        "finish_cst": "01-04 04:17",
+        "text": "预计 01-04 04:17 完 · 剩 ~41h26m（3台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3305,7 +3305,7 @@
           "transferred_count": 0,
           "progress_pct": 80.2,
           "running": 2,
-          "eta_text": "预计 01-02 21:07 完 · 剩 ~10h22m（实测 2.1项/h）"
+          "eta_text": "预计 01-02 21:06 完 · 剩 ~10h15m（实测 2.1项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3318,7 +3318,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-04 00:11 完 · 排队 +10h22m / 纯耗时 ~27h04m（2并发估算）"
+          "eta_text": "顺延预计 01-04 00:10 完 · 排队 +10h15m / 纯耗时 ~27h04m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3331,7 +3331,7 @@
           "transferred_count": 0,
           "progress_pct": 24.1,
           "running": 0,
-          "eta_text": "预计 01-04 04:11 完 · 剩 ~41h26m（实测 0.5项/h）"
+          "eta_text": "预计 01-04 04:17 完 · 剩 ~41h26m（实测 0.5项/h）"
         },
         {
           "slug": "ceo2-dac",
@@ -3389,8 +3389,8 @@
       ],
       "eta": {
         "remaining_h": 6.63,
-        "finish_cst": "01-02 17:23",
-        "text": "预计 01-02 17:23 完 · 剩 ~6h38m（1台机并行）",
+        "finish_cst": "01-02 17:29",
+        "text": "预计 01-02 17:29 完 · 剩 ~6h38m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3405,7 +3405,7 @@
           "transferred_count": 0,
           "progress_pct": 70.2,
           "running": 3,
-          "eta_text": "预计 01-02 17:23 完 · 剩 ~6h38m（实测 0.9项/h）"
+          "eta_text": "预计 01-02 17:29 完 · 剩 ~6h38m（实测 0.9项/h）"
         }
       ]
     },
@@ -3450,8 +3450,8 @@
       ],
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 14:17",
-        "text": "预计 01-02 14:17 完 · 剩 ~3h32m（1台机并行）",
+        "finish_cst": "01-02 14:23",
+        "text": "预计 01-02 14:23 完 · 剩 ~3h32m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3466,7 +3466,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 1,
-          "eta_text": "顺延预计 01-04 07:43 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）"
+          "eta_text": "顺延预计 01-04 07:49 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）"
         }
       ]
     },
@@ -3842,8 +3842,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 993,
-      "remaining_text": "16h33m"
+      "remaining_min": 987,
+      "remaining_text": "16h27m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3863,8 +3863,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 993,
-      "remaining_text": "16h33m"
+      "remaining_min": 987,
+      "remaining_text": "16h27m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3884,8 +3884,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 993,
-      "remaining_text": "16h33m"
+      "remaining_min": 987,
+      "remaining_text": "16h27m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3906,8 +3906,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 993,
-      "remaining_text": "16h33m"
+      "remaining_min": 987,
+      "remaining_text": "16h27m"
     }
   ],
   "public_sanitized": true
