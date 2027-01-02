@@ -2,14 +2,14 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T07:40:37Z",
-  "generated_cst": "2027-01-02 15:40:37 +08:00",
+  "generated_utc": "2027-01-02T07:41:08Z",
+  "generated_cst": "2027-01-02 15:41:08 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 26,
-    "total_remaining_tasks": 38,
+    "total_remaining_tasks": 75,
     "total_failed_tasks": 11,
-    "total_paused_tasks": 101
+    "total_paused_tasks": 64
   },
   "machines": [
     {
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 699,
+        "remaining_min": 698,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -350,8 +350,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 16.1,
-        "finish_cst": "01-03 07:46",
-        "text": "全部清空预计 01-03 07:46 · 剩 ~16h06m（含实测速率）",
+        "finish_cst": "01-03 07:47",
+        "text": "全部清空预计 01-03 07:47 · 剩 ~16h06m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -371,7 +371,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2119,
+        "remaining_min": 2118,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -577,15 +577,15 @@ window.__DFT_HUB_DATA__ = {
       },
       "project_summary": {
         "active_project_count": 3,
-        "total_remaining": 1,
+        "total_remaining": 38,
         "total_failed": 1,
-        "total_paused": 37
+        "total_paused": 0
       },
       "eta": {
-        "remaining_h": 1.18,
-        "finish_cst": "01-02 16:51",
-        "text": "全部清空预计 01-02 16:51 · 剩 ~1h11m（1并发估算）",
-        "source": "lane_estimate"
+        "remaining_h": 69.76,
+        "finish_cst": "01-05 13:26",
+        "text": "全部清空预计 01-05 13:26 · 剩 ~2.9天（含实测速率）",
+        "source": "git_measured"
       },
       "alerts": [],
       "lease": {
@@ -598,7 +598,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2119,
+        "remaining_min": 2118,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -726,9 +726,9 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 0.54,
-        "finish_cst": "01-02 16:13",
-        "text": "首包约 01-02 16:08 · 全部预计 01-02 16:13 完（剩 32m）",
+        "remaining_h": 0.53,
+        "finish_cst": "01-02 16:12",
+        "text": "首包约 01-02 16:08 · 全部预计 01-02 16:12 完（剩 32m）",
         "source": "live_tqdm"
       },
       "alerts": [
@@ -1604,22 +1604,22 @@ window.__DFT_HUB_DATA__ = {
         "total": 14,
         "done": 0,
         "running": 0,
-        "queued": 0,
+        "queued": 14,
         "todo": 0,
-        "paused": 14,
+        "paused": 0,
         "failed": 0,
         "transferred": 0,
         "cancelled": 0
       },
       "total": 0,
       "done": 0,
-      "remaining_count": 0,
+      "remaining_count": 14,
       "progress_pct": 0.0,
       "remaining_tasks": [
         {
           "id": "PdNb_D1_Q_V36_Q_CH",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1628,7 +1628,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdNb_D1_Q_V36_Q_W",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1637,7 +1637,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdPt_C2_P_V20_Q_H",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1646,7 +1646,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdPt_C2_P_V20_Q_CH",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1655,7 +1655,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdPt_C2_P_V20_Q_W",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1664,7 +1664,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdRh_G_Q_V36_Q_H",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1673,7 +1673,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdRh_G_Q_V36_Q_CH",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1682,7 +1682,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdRh_G_Q_V36_Q_W",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1691,7 +1691,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdMn_long_Q_H",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1700,7 +1700,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdMn_long_Q_CH",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1709,7 +1709,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "PdMn_long_Q_W",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1718,7 +1718,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "Pd1_A_Q_H",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1727,7 +1727,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "Pd1_A_Q_CH",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -1736,7 +1736,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "Pd1_A_Q_W",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -2069,6 +2069,233 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
+      "slug": "ceo2-dac-levela",
+      "name": "ceo2-dac-levela",
+      "machine_id": "xeon-8375c-64c",
+      "short_label": "",
+      "updated": "",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 29,
+        "done": 7,
+        "running": 0,
+        "queued": 21,
+        "todo": 0,
+        "paused": 0,
+        "failed": 1,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 21,
+      "progress_pct": 24.1,
+      "remaining_tasks": [
+        {
+          "id": "PtAu_03",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_04",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_05",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_06",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_07",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_08",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_09",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_10",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_13",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PtAu_14",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_03",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_04",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_05",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_06",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_07",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_08",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_09",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_10",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_13",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_14",
+          "status": "pending_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_12_mag3_relax",
+          "status": "queued_dependency",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "CuZn_12",
+          "status": "red_blocked",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
       "slug": "ceo2-dac-w-offload",
       "name": "ceo2-dac-w-offload",
       "machine_id": "xeon-8375c-64c",
@@ -2080,16 +2307,16 @@ window.__DFT_HUB_DATA__ = {
         "total": 3,
         "done": 0,
         "running": 1,
-        "queued": 0,
+        "queued": 2,
         "todo": 0,
-        "paused": 2,
+        "paused": 0,
         "failed": 0,
         "transferred": 0,
         "cancelled": 0
       },
       "total": 0,
       "done": 0,
-      "remaining_count": 1,
+      "remaining_count": 3,
       "progress_pct": 0.0,
       "remaining_tasks": [
         {
@@ -2104,7 +2331,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "W_Zn_D1_R",
           "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -2113,234 +2340,7 @@ window.__DFT_HUB_DATA__ = {
         {
           "id": "W_Zn_D2_R",
           "status": "queued_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "ceo2-dac-levela",
-      "name": "ceo2-dac-levela",
-      "machine_id": "xeon-8375c-64c",
-      "short_label": "",
-      "updated": "",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 29,
-        "done": 7,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "paused": 21,
-        "failed": 1,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 0,
-      "progress_pct": 24.1,
-      "remaining_tasks": [
-        {
-          "id": "CuZn_12",
-          "status": "red_blocked",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_03",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_04",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_05",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_06",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_07",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_08",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_09",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_10",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_13",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PtAu_14",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_03",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_04",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_05",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_06",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_07",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_08",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_09",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_10",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_13",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_14",
-          "status": "pending_dependency",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_12_mag3_relax",
-          "status": "queued_dependency",
-          "bucket": "paused",
+          "bucket": "queued",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -2705,8 +2705,8 @@ window.__DFT_HUB_DATA__ = {
       "progress_pct": 47.6,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 8.79,
-        "finish_cst": "01-03 00:28",
+        "remaining_h": 66.23,
+        "finish_cst": "01-05 09:54",
         "label": ""
       },
       "sub_projects": [
@@ -2738,19 +2738,10 @@ window.__DFT_HUB_DATA__ = {
           "progress_pct": 85.6
         },
         {
-          "slug": "ceo2-dac",
-          "machine_id": "epyc-9654-96c-2",
-          "short_label": "",
-          "remaining_count": 0,
-          "done": 8,
-          "total": 0,
-          "progress_pct": 100.0
-        },
-        {
           "slug": "ceo2-dac-levela",
           "machine_id": "xeon-8375c-64c",
           "short_label": "",
-          "remaining_count": 0,
+          "remaining_count": 21,
           "done": 7,
           "total": 0,
           "progress_pct": 24.1
@@ -2759,10 +2750,19 @@ window.__DFT_HUB_DATA__ = {
           "slug": "ceo2-dac-phase2a",
           "machine_id": "xeon-8375c-64c",
           "short_label": "",
-          "remaining_count": 0,
+          "remaining_count": 14,
           "done": 0,
           "total": 0,
           "progress_pct": 0.0
+        },
+        {
+          "slug": "ceo2-dac",
+          "machine_id": "epyc-9654-96c-2",
+          "short_label": "",
+          "remaining_count": 0,
+          "done": 8,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
@@ -2814,8 +2814,8 @@ window.__DFT_HUB_DATA__ = {
       "progress_pct": 0.0,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 1.18,
-        "finish_cst": "01-02 16:51",
+        "remaining_h": 3.53,
+        "finish_cst": "01-02 19:12",
         "label": ""
       },
       "sub_projects": [
@@ -2823,7 +2823,7 @@ window.__DFT_HUB_DATA__ = {
           "slug": "ceo2-dac-w-offload",
           "machine_id": "xeon-8375c-64c",
           "short_label": "",
-          "remaining_count": 1,
+          "remaining_count": 3,
           "done": 0,
           "total": 0,
           "progress_pct": 0.0
@@ -2847,7 +2847,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 2.0,
-        "finish_cst": "01-02 17:40",
+        "finish_cst": "01-02 17:41",
         "label": ""
       },
       "sub_projects": [
@@ -3073,7 +3073,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 699,
+      "remaining_min": 698,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -3088,7 +3088,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2119,
+      "remaining_min": 2118,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
@@ -3104,7 +3104,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2119,
+      "remaining_min": 2118,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
