@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T14:12:59Z",
-  "generated_cst": "2027-01-02 22:12:59 +08:00",
+  "generated_utc": "2027-01-02T14:13:24Z",
+  "generated_cst": "2027-01-02 22:13:24 +08:00",
   "summary": {
     "total_running_jobs": 3,
     "total_pending_jobs": 4,
@@ -122,10 +122,10 @@ window.__DFT_HUB_DATA__ = {
       "quarantined": true,
       "disk_state": "OK",
       "planned_updated_latest": "2027-01-02T11:17:04+0800",
-      "heartbeat_planned_skew_min": 645.5,
+      "heartbeat_planned_skew_min": 656.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T14:02:35Z",
-      "timestamp_local": "2027-01-02 22:02:35",
+      "timestamp_utc": "2027-01-02T14:13:05Z",
+      "timestamp_local": "2027-01-02 22:13:05",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -139,9 +139,9 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 0.2,
         "load_avg": [
-          0.09,
-          0.16,
-          0.11
+          0.06,
+          0.12,
+          0.09
         ],
         "mem_used_gib": 4.7,
         "mem_total_gib": 188.4,
@@ -582,8 +582,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 2.01,
-        "finish_cst": "01-03 00:13",
-        "text": "首包约 01-03 00:13 · 全部预计 01-03 00:13 完（剩 2h01m）",
+        "finish_cst": "01-03 00:14",
+        "text": "首包约 01-03 00:14 · 全部预计 01-03 00:14 完（剩 2h01m）",
         "source": "live_tqdm"
       },
       "alerts": []
@@ -623,7 +623,7 @@ window.__DFT_HUB_DATA__ = {
         "queued_after_h": 0.0,
         "finish_cst": "01-03 00:13",
         "first_finish_cst": "01-03 00:13",
-        "text": "预计 01-03 00:13 完（剩 2h01m）",
+        "text": "预计 01-03 00:13 完（剩 2h）",
         "source": "live_tqdm"
       },
       "remaining_tasks": [
@@ -2835,8 +2835,8 @@ window.__DFT_HUB_DATA__ = {
       ],
       "eta": {
         "remaining_h": 2.01,
-        "finish_cst": "01-03 00:13",
-        "text": "预计 01-03 00:13 完 · 剩 ~2h01m（1台机并行）",
+        "finish_cst": "01-03 00:14",
+        "text": "预计 01-03 00:14 完 · 剩 ~2h01m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -2853,7 +2853,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 85.7,
           "running": 1,
-          "eta_text": "预计 01-03 00:13 完（剩 2h01m）"
+          "eta_text": "预计 01-03 00:13 完（剩 2h）"
         }
       ]
     },
