@@ -2,12 +2,12 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:45:22Z",
-  "generated_cst": "2027-01-02 14:45:22 +08:00",
+  "generated_utc": "2027-01-02T06:46:00Z",
+  "generated_cst": "2027-01-02 14:46:00 +08:00",
   "summary": {
     "total_running_jobs": 5,
-    "total_pending_jobs": 7,
-    "total_remaining_tasks": 56,
+    "total_pending_jobs": 5,
+    "total_remaining_tasks": 58,
     "total_failed_tasks": 11,
     "total_paused_tasks": 57
   },
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 754,
+        "remaining_min": 753,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -294,8 +294,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-03 00:08",
-        "text": "全部清空预计 01-03 00:08 · 剩 ~9h23m（含实测速率）",
+        "finish_cst": "01-03 00:09",
+        "text": "全部清空预计 01-03 00:09 · 剩 ~9h23m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -315,7 +315,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2174,
+        "remaining_min": 2173,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -430,7 +430,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2174,
+        "remaining_min": 2173,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -451,35 +451,18 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "RED",
-      "planned_updated_latest": "2027-01-02T14:30:30+0800",
+      "planned_updated_latest": "2027-01-02T14:45:20+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T06:30:29Z",
-      "timestamp_local": "2027-01-02 14:30:29",
+      "timestamp_utc": "2027-01-02T06:45:20Z",
+      "timestamp_local": "2027-01-02 14:45:20",
       "queue": {
         "running_count": 0,
-        "pending_count": 2,
+        "pending_count": 0,
         "other_count": 0,
-        "total_count": 2,
+        "total_count": 0,
         "allocated_running_cpus": 0,
-        "jobs": [
-          {
-            "job_id": "1469532",
-            "name": "xflow_ds7b_rft",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 1,
-            "nodelist_reason": "(None)"
-          },
-          {
-            "job_id": "1469533",
-            "name": "xflow_ds14b_rft",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 1,
-            "nodelist_reason": "(None)"
-          }
-        ],
+        "jobs": [],
         "squeue_ok": true,
         "squeue_error": ""
       },
@@ -502,21 +485,30 @@ window.__DFT_HUB_DATA__ = {
         "mount": "data"
       },
       "watcher": {
-        "version": "ln01-gpu-watcher-v2.2-eta",
+        "version": "ln01-gpu-watcher-v2.4-eta",
         "dispatch_mode": "crontab_5min",
         "processed_total": null
       },
       "project_summary": {
-        "active_project_count": 0,
-        "total_remaining": 0,
+        "active_project_count": 1,
+        "total_remaining": 2,
         "total_failed": 0,
         "total_paused": 0
       },
-      "eta": null,
+      "eta": {
+        "remaining_h": 0.54,
+        "finish_cst": "01-02 15:18",
+        "text": "首包约 01-02 15:13 · 全部预计 01-02 15:18 完（剩 32m）",
+        "source": "live_tqdm"
+      },
       "alerts": [
         {
           "level": "critical",
           "msg": "磁盘红灯 1%（剩余 1.0G）"
+        },
+        {
+          "level": "warn",
+          "msg": "当前无 RUNNING 作业，但仍有 2 项剩余任务"
         }
       ]
     }
@@ -914,6 +906,53 @@ window.__DFT_HUB_DATA__ = {
           "bucket": "paused",
           "job_id": "",
           "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
+      "slug": "vasp-slm",
+      "name": "vasp-slm",
+      "machine_id": "rtx4090-gpu-8x",
+      "short_label": "",
+      "updated": "2027-01-02T14:45:20+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 7,
+        "done": 5,
+        "running": 0,
+        "queued": 2,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 2,
+      "progress_pct": 71.4,
+      "remaining_tasks": [
+        {
+          "id": "xflow_ds7b_rft",
+          "status": "QUEUED",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "XFlow_DS_SLM",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "xflow_ds14b_rft",
+          "status": "QUEUED",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "XFlow_DS_SLM",
           "dir": "",
           "desc": ""
         }
@@ -1813,34 +1852,6 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
-      "slug": "vasp-slm",
-      "name": "vasp-slm",
-      "machine_id": "rtx4090-gpu-8x",
-      "short_label": "",
-      "updated": "2027-01-02T14:30:30+0800",
-      "is_empty": false,
-      "has_work": false,
-      "counts": {
-        "total": 5,
-        "done": 5,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 0,
-      "progress_pct": 100.0,
-      "remaining_tasks": [],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
       "slug": "ceo2-dac",
       "name": "ceo2-dac",
       "machine_id": "epyc-9654-96c-2",
@@ -2254,7 +2265,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-03 00:08",
+        "finish_cst": "01-03 00:09",
         "label": ""
       },
       "sub_projects": [
@@ -2298,6 +2309,38 @@ window.__DFT_HUB_DATA__ = {
           "done": 0,
           "total": 0,
           "progress_pct": 0.0
+        }
+      ]
+    },
+    {
+      "family_id": "vasp-slm",
+      "display_name": "VASP-SLM",
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
+      "progress_pct": 71.4,
+      "dedup_transferred_count": 0,
+      "eta": {
+        "remaining_h": 2.0,
+        "finish_cst": "01-02 16:46",
+        "label": ""
+      },
+      "sub_projects": [
+        {
+          "slug": "vasp-slm",
+          "machine_id": "rtx4090-gpu-8x",
+          "short_label": "",
+          "remaining_count": 2,
+          "done": 5,
+          "total": 0,
+          "progress_pct": 71.4
         }
       ]
     },
@@ -2414,34 +2457,6 @@ window.__DFT_HUB_DATA__ = {
       ]
     },
     {
-      "family_id": "vasp-slm",
-      "display_name": "VASP-SLM",
-      "machines": [],
-      "machine_labels": [],
-      "machine_count": 0,
-      "running_jobs": 0,
-      "allocated_cpus": 0,
-      "total": 0,
-      "done": 0,
-      "remaining": 0,
-      "failed": 0,
-      "paused": 0,
-      "progress_pct": 100.0,
-      "dedup_transferred_count": 0,
-      "eta": null,
-      "sub_projects": [
-        {
-          "slug": "vasp-slm",
-          "machine_id": "rtx4090-gpu-8x",
-          "short_label": "",
-          "remaining_count": 0,
-          "done": 5,
-          "total": 0,
-          "progress_pct": 100.0
-        }
-      ]
-    },
-    {
       "family_id": "ceo2-dac-phase1c",
       "display_name": "ceo2-dac-phase1c",
       "machines": [],
@@ -2540,7 +2555,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 754,
+      "remaining_min": 753,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2555,7 +2570,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2174,
+      "remaining_min": 2173,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
@@ -2571,7 +2586,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2174,
+      "remaining_min": 2173,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
