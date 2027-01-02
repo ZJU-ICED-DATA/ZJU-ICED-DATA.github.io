@@ -1,12 +1,12 @@
 {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T07:32:27Z",
-  "generated_cst": "2027-01-02 15:32:27 +08:00",
+  "generated_utc": "2027-01-02T07:33:28Z",
+  "generated_cst": "2027-01-02 15:33:28 +08:00",
   "summary": {
-    "total_running_jobs": 3,
-    "total_pending_jobs": 17,
-    "total_remaining_tasks": 27,
+    "total_running_jobs": 5,
+    "total_pending_jobs": 26,
+    "total_remaining_tasks": 38,
     "total_failed_tasks": 11,
     "total_paused_tasks": 101
   },
@@ -89,8 +89,8 @@
       },
       "eta": {
         "remaining_h": 8.79,
-        "finish_cst": "01-03 00:19",
-        "text": "全部清空预计 01-03 00:19 · 剩 ~8h47m（含实测速率）",
+        "finish_cst": "01-03 00:20",
+        "text": "全部清空预计 01-03 00:20 · 剩 ~8h47m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -109,7 +109,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 707,
+        "remaining_min": 706,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -214,25 +214,114 @@
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "YELLOW",
-      "planned_updated_latest": "2027-01-02T13:49:38+0800",
-      "heartbeat_planned_skew_min": 95.0,
+      "planned_updated_latest": "2027-01-02T15:33:06+0800",
+      "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T07:24:37Z",
-      "timestamp_local": "2027-01-02 15:24:37",
+      "timestamp_utc": "2027-01-02T07:33:06Z",
+      "timestamp_local": "2027-01-02 15:33:06",
       "queue": {
-        "running_count": 0,
-        "pending_count": 0,
+        "running_count": 2,
+        "pending_count": 9,
         "other_count": 0,
-        "total_count": 0,
-        "allocated_running_cpus": 0,
-        "jobs": [],
+        "total_count": 11,
+        "allocated_running_cpus": 224,
+        "jobs": [
+          {
+            "job_id": "1236",
+            "name": "VAL_V_PdNi_A_R",
+            "state": "RUNNING",
+            "time": "2:51",
+            "cpus": 112,
+            "nodelist_reason": "8480-RN"
+          },
+          {
+            "job_id": "1242",
+            "name": "VAL_V_PdCu_A_R",
+            "state": "RUNNING",
+            "time": "2:38",
+            "cpus": 112,
+            "nodelist_reason": "8480-RN"
+          },
+          {
+            "job_id": "1237",
+            "name": "VAL_V_PdNi_B_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1238",
+            "name": "VAL_V_PdNi_C_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1239",
+            "name": "VAL_F_PdGa_O36",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1240",
+            "name": "VAL_F_PdGa_O35",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1241",
+            "name": "VAL_V_PdGa_C_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1243",
+            "name": "VAL_V_PdCu_B_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1244",
+            "name": "VAL_V_PdCu_C_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1245",
+            "name": "VAL_V_PdGa_A_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1246",
+            "name": "VAL_V_PdGa_B_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          }
+        ],
         "squeue_ok": true,
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 0.2,
+        "cpu_busy": 50.8,
         "load_1m": null,
-        "mem_used_gib": 18.7,
+        "mem_used_gib": 29.4,
         "mem_total_gib": 377.5,
         "mem_pct": null,
         "top_processes": []
@@ -250,32 +339,24 @@
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 38
+        "processed_total": 39
       },
       "project_summary": {
-        "active_project_count": 2,
-        "total_remaining": 9,
+        "active_project_count": 3,
+        "total_remaining": 20,
         "total_failed": 10,
         "total_paused": 5
       },
       "eta": {
-        "remaining_h": 9.68,
-        "finish_cst": "01-03 01:13",
-        "text": "全部清空预计 01-03 01:13 · 剩 ~9h41m（含实测速率）",
+        "remaining_h": 16.1,
+        "finish_cst": "01-03 07:39",
+        "text": "全部清空预计 01-03 07:39 · 剩 ~16h06m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
         {
           "level": "warn",
           "msg": "磁盘黄灯 89%（剩余 98G）"
-        },
-        {
-          "level": "warn",
-          "msg": "当前无 RUNNING 作业，但仍有 9 项剩余任务"
-        },
-        {
-          "level": "warn",
-          "msg": "心跳与项目台账时间偏差 95m，请核对台账同步"
         }
       ],
       "lease": {
@@ -289,7 +370,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2127,
+        "remaining_min": 2126,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -501,8 +582,8 @@
       },
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 16:43",
-        "text": "全部清空预计 01-02 16:43 · 剩 ~1h11m（1并发估算）",
+        "finish_cst": "01-02 16:44",
+        "text": "全部清空预计 01-02 16:44 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [],
@@ -516,7 +597,7 @@
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2127,
+        "remaining_min": 2126,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -644,9 +725,9 @@
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 0.51,
+        "remaining_h": 0.5,
         "finish_cst": "01-02 16:03",
-        "text": "首包约 01-02 15:58 · 全部预计 01-02 16:03 完（剩 31m）",
+        "text": "首包约 01-02 15:58 · 全部预计 01-02 16:03 完（剩 30m）",
         "source": "live_tqdm"
       },
       "alerts": [
@@ -658,6 +739,134 @@
     }
   ],
   "projects": [
+    {
+      "slug": "ceo2-dac-validation",
+      "name": "ceo2-dac-validation",
+      "machine_id": "xeon-8480l-112c",
+      "short_label": "",
+      "updated": "2027-01-02T15:33:06+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 11,
+        "done": 0,
+        "running": 2,
+        "queued": 9,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 11,
+      "progress_pct": 0.0,
+      "remaining_tasks": [
+        {
+          "id": "V_PdNi_A_R",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_A_R",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdNi_B_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdNi_C_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "F_PdGa_O36",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "F_PdGa_O35",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_C_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_B_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_C_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_A_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_B_R",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
     {
       "slug": "ceo2-dac-validation",
       "name": "ceo2-dac-validation",
@@ -2492,11 +2701,11 @@
       "remaining": 0,
       "failed": 0,
       "paused": 0,
-      "progress_pct": 50.0,
+      "progress_pct": 47.6,
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 8.79,
-        "finish_cst": "01-03 00:19",
+        "finish_cst": "01-03 00:20",
         "label": ""
       },
       "sub_projects": [
@@ -2505,6 +2714,15 @@
           "machine_id": "epyc-9654-96c",
           "short_label": "",
           "remaining_count": 14,
+          "done": 0,
+          "total": 0,
+          "progress_pct": 0.0
+        },
+        {
+          "slug": "ceo2-dac-validation",
+          "machine_id": "xeon-8480l-112c",
+          "short_label": "",
+          "remaining_count": 11,
           "done": 0,
           "total": 0,
           "progress_pct": 0.0
@@ -2564,7 +2782,7 @@
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.68,
-        "finish_cst": "01-03 01:13",
+        "finish_cst": "01-03 01:14",
         "label": ""
       },
       "sub_projects": [
@@ -2596,7 +2814,7 @@
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 16:43",
+        "finish_cst": "01-02 16:44",
         "label": ""
       },
       "sub_projects": [
@@ -2628,7 +2846,7 @@
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 2.0,
-        "finish_cst": "01-02 17:32",
+        "finish_cst": "01-02 17:33",
         "label": ""
       },
       "sub_projects": [
@@ -2854,7 +3072,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 707,
+      "remaining_min": 706,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2869,7 +3087,7 @@
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2127,
+      "remaining_min": 2126,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
@@ -2885,7 +3103,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2127,
+      "remaining_min": 2126,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
