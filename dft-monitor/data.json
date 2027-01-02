@@ -1,17 +1,14 @@
 {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:01:07Z",
-  "generated_cst": "2027-01-02 13:01:07 +08:00",
+  "generated_utc": "2027-01-02T05:03:50Z",
+  "generated_cst": "2027-01-02 13:03:50 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 8,
     "total_remaining_tasks": 75,
     "total_failed_tasks": 11,
-    "total_paused_tasks": 40,
-    "total_transferred_tasks": 16,
-    "active_projects_count": 6,
-    "active_project_families_count": 4
+    "total_paused_tasks": 40
   },
   "machines": [
     {
@@ -92,8 +89,8 @@
       },
       "eta": {
         "remaining_h": 39.44,
-        "finish_cst": "01-04 04:27",
-        "text": "全部清空预计 01-04 04:27 · 剩 ~39h26m（含实测速率）",
+        "finish_cst": "01-04 04:30",
+        "text": "全部清空预计 01-04 04:30 · 剩 ~39h26m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -112,7 +109,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 858,
+        "remaining_min": 855,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -320,8 +317,8 @@
       },
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:31",
-        "text": "全部清空预计 01-02 21:31 · 剩 ~8h30m（含实测速率）",
+        "finish_cst": "01-02 21:33",
+        "text": "全部清空预计 01-02 21:33 · 剩 ~8h30m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -341,7 +338,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 858,
+        "remaining_min": 855,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -441,8 +438,8 @@
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 18:25",
-        "text": "全部清空预计 01-02 18:25 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 18:28",
+        "text": "全部清空预计 01-02 18:28 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -456,7 +453,7 @@
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 858,
+        "remaining_min": 855,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -2208,588 +2205,335 @@
     {
       "family_id": "ceo2-dac",
       "display_name": "CeO2-DAC",
-      "slugs": [
-        "ceo2-dac-phase2a",
-        "ceo2-dac-validation",
-        "ceo2-dac-levela",
-        "ceo2-dac"
-      ],
-      "latest_updated": "2027-01-02T12:39:34+0800",
-      "counts": {
-        "total": 222,
-        "done": 106,
-        "running": 2,
-        "queued": 1,
-        "todo": 61,
-        "failed": 1,
-        "paused": 35,
-        "transferred": 16,
-        "cancelled": 0
-      },
-      "effective_total": 206,
-      "remaining_count": 64,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 51.5,
-      "has_work": true,
-      "total_active_machines": 2,
-      "total_running_jobs": 2,
-      "total_allocated_cpus": 192,
-      "active_machines": [
-        {
-          "machine_id": "epyc-9654-96c",
-          "short_label": "9654-503",
-          "running_jobs": 2,
-          "allocated_cpus": 192,
-          "done_count": 91,
-          "remaining_count": 63,
-          "transferred_out": 0,
-          "is_leased": true,
-          "eta_h": 39.44
-        },
-        {
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "8375C-64c",
-          "running_jobs": 0,
-          "allocated_cpus": 0,
-          "done_count": 7,
-          "remaining_count": 1,
-          "transferred_out": 0,
-          "is_leased": true,
-          "eta_h": 1.88
-        }
-      ],
+      "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 39.44,
-        "finish_cst": "01-04 04:27",
-        "text": "预计 01-04 04:27 完 · 剩 ~39h26m（2台机并行）",
-        "source": "aggregated_machines"
+        "finish_cst": "01-04 04:30",
+        "label": ""
       },
       "sub_projects": [
         {
           "slug": "ceo2-dac-phase2a",
-          "name": "CeO2-dac-Phase2A",
           "machine_id": "epyc-9654-96c",
-          "machine_short": "9654-503",
-          "done": 91,
-          "effective_total": 111,
+          "short_label": "",
           "remaining_count": 19,
-          "transferred_count": 0,
-          "progress_pct": 82.0,
-          "running": 2,
-          "eta_text": "预计 01-03 02:34 完 · 剩 ~13h34m（实测 1.4项/h）"
+          "done": 91,
+          "total": 0,
+          "progress_pct": 82.0
         },
         {
           "slug": "ceo2-dac-validation",
-          "name": "CeO2-dac-Validation",
           "machine_id": "epyc-9654-96c",
-          "machine_short": "9654-503",
-          "done": 0,
-          "effective_total": 58,
+          "short_label": "",
           "remaining_count": 44,
-          "transferred_count": 0,
-          "progress_pct": 0.0,
-          "running": 0,
-          "eta_text": "顺延预计 01-04 04:27 完 · 排队 +13h34m / 纯耗时 ~25h53m（2并发估算）"
+          "done": 0,
+          "total": 0,
+          "progress_pct": 0.0
         },
         {
           "slug": "ceo2-dac-levela",
-          "name": "ceo2-dac-levelA",
           "machine_id": "xeon-8375c-64c",
-          "machine_short": "8375C-64c",
-          "done": 7,
-          "effective_total": 29,
+          "short_label": "",
           "remaining_count": 1,
-          "transferred_count": 0,
-          "progress_pct": 24.1,
-          "running": 0,
-          "eta_text": "顺延预计 01-02 18:25 完 · 排队 +3h32m / 纯耗时 ~1h53m（实测 0.5项/h）"
+          "done": 7,
+          "total": 0,
+          "progress_pct": 24.1
         },
         {
           "slug": "ceo2-dac",
-          "name": "ceo2-dac",
           "machine_id": "epyc-9654-96c-2",
-          "machine_short": "9654-Xiong",
-          "done": 8,
-          "effective_total": 8,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 16,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
+          "done": 8,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
     {
       "family_id": "pd-ito",
       "display_name": "Pd-ITO",
-      "slugs": [
-        "pd-ito"
-      ],
-      "latest_updated": "2027-01-02T12:52:38+0800",
-      "counts": {
-        "total": 64,
-        "done": 40,
-        "running": 4,
-        "queued": 1,
-        "todo": 3,
-        "failed": 10,
-        "paused": 2,
-        "transferred": 0,
-        "cancelled": 4
-      },
-      "effective_total": 60,
-      "remaining_count": 8,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 66.7,
-      "has_work": true,
-      "total_active_machines": 1,
-      "total_running_jobs": 2,
-      "total_allocated_cpus": 224,
-      "active_machines": [
-        {
-          "machine_id": "xeon-8480l-112c",
-          "short_label": "8480-RN",
-          "running_jobs": 2,
-          "allocated_cpus": 224,
-          "done_count": 40,
-          "remaining_count": 8,
-          "transferred_out": 0,
-          "is_leased": false,
-          "eta_h": 8.5
-        }
-      ],
+      "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:31",
-        "text": "预计 01-02 21:31 完 · 剩 ~8h30m（1台机并行）",
-        "source": "aggregated_machines"
+        "finish_cst": "01-02 21:33",
+        "label": ""
       },
       "sub_projects": [
         {
           "slug": "pd-ito",
-          "name": "Pd-ITO",
           "machine_id": "xeon-8480l-112c",
-          "machine_short": "8480-RN",
-          "done": 40,
-          "effective_total": 60,
+          "short_label": "",
           "remaining_count": 8,
-          "transferred_count": 0,
-          "progress_pct": 66.7,
-          "running": 4,
-          "eta_text": "预计 01-02 21:31 完 · 剩 ~8h30m（实测 0.9项/h）"
+          "done": 40,
+          "total": 0,
+          "progress_pct": 66.7
         }
       ]
     },
     {
       "family_id": "ceo2-dac-w-offload",
       "display_name": "ceo2-dac-w-offload",
-      "slugs": [
-        "ceo2-dac-w-offload"
-      ],
-      "latest_updated": "",
-      "counts": {
-        "total": 3,
-        "done": 0,
-        "running": 1,
-        "queued": 2,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 3,
-      "remaining_count": 3,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 0.0,
-      "has_work": true,
-      "total_active_machines": 1,
-      "total_running_jobs": 1,
-      "total_allocated_cpus": 128,
-      "active_machines": [
-        {
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "8375C-64c",
-          "running_jobs": 1,
-          "allocated_cpus": 128,
-          "done_count": 0,
-          "remaining_count": 3,
-          "transferred_out": 0,
-          "is_leased": false,
-          "eta_h": 3.53
-        }
-      ],
+      "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 16:32",
-        "text": "预计 01-02 16:32 完 · 剩 ~3h32m（1台机并行）",
-        "source": "aggregated_machines"
+        "finish_cst": "01-02 16:35",
+        "label": ""
       },
       "sub_projects": [
         {
           "slug": "ceo2-dac-w-offload",
-          "name": "ceo2-dac-w-offload",
           "machine_id": "xeon-8375c-64c",
-          "machine_short": "8375C-64c",
-          "done": 0,
-          "effective_total": 3,
+          "short_label": "",
           "remaining_count": 3,
-          "transferred_count": 0,
-          "progress_pct": 0.0,
-          "running": 1,
-          "eta_text": "预计 01-02 16:32 完 · 剩 ~3h32m（1并发估算）"
+          "done": 0,
+          "total": 0,
+          "progress_pct": 0.0
         }
       ]
     },
     {
       "family_id": "tonanlin",
       "display_name": "ToNanlin",
-      "slugs": [
-        "tonanlin"
-      ],
-      "latest_updated": "2026-12-30T21:10:00+0800",
-      "counts": {
-        "total": 16,
-        "done": 13,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 3,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 16,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 81.2,
-      "has_work": true,
-      "total_active_machines": 1,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [
-        {
-          "machine_id": "xeon-8480l-112c",
-          "short_label": "8480-RN",
-          "running_jobs": 0,
-          "allocated_cpus": 0,
-          "done_count": 13,
-          "remaining_count": 0,
-          "transferred_out": 0,
-          "is_leased": false,
-          "eta_h": 0.0
-        }
-      ],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": [
         {
           "slug": "tonanlin",
-          "name": "ToNanlin",
           "machine_id": "xeon-8480l-112c",
-          "machine_short": "8480-RN",
-          "done": 13,
-          "effective_total": 16,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 81.2,
-          "running": 0,
-          "eta_text": ""
+          "done": 13,
+          "total": 0,
+          "progress_pct": 81.2
         }
       ]
     },
     {
       "family_id": "paper1_q1_batch1",
       "display_name": "paper1_q1_batch1",
-      "slugs": [
-        "paper1_q1_batch1"
-      ],
-      "latest_updated": "2027-01-01T15:17:20+0800",
-      "counts": {
-        "total": 17,
-        "done": 17,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 17,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 100.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": [
         {
           "slug": "paper1_q1_batch1",
-          "name": "Paper1_Q1_batch1",
           "machine_id": "epyc-9654-96c",
-          "machine_short": "9654-503",
-          "done": 17,
-          "effective_total": 17,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
+          "done": 17,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
     {
       "family_id": "ss-ceo2",
       "display_name": "SS-CeO2",
-      "slugs": [
-        "ss-ceo2"
-      ],
-      "latest_updated": "2026-12-30T21:10:00+0800",
-      "counts": {
-        "total": 10,
-        "done": 10,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 10,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 100.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": [
         {
           "slug": "ss-ceo2",
-          "name": "SS-CeO2",
           "machine_id": "xeon-8480l-112c",
-          "machine_short": "8480-RN",
-          "done": 10,
-          "effective_total": 10,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
+          "done": 10,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
     {
       "family_id": "bench-9654-parallel-20261231",
       "display_name": "bench-9654-parallel-20261231",
-      "slugs": [
-        "bench-9654-parallel-20261231"
-      ],
-      "latest_updated": "2026-12-31T15:12:48+0800",
-      "counts": {
-        "total": 6,
-        "done": 6,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 6,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 100.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": [
         {
           "slug": "bench-9654-parallel-20261231",
-          "name": "bench-9654-parallel-20261231",
           "machine_id": "epyc-9654-96c",
-          "machine_short": "9654-503",
-          "done": 6,
-          "effective_total": 6,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
+          "done": 6,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
     {
       "family_id": "vasp-slm",
       "display_name": "VASP-SLM",
-      "slugs": [
-        "vasp-slm"
-      ],
-      "latest_updated": "2027-01-02T03:10:15+0800",
-      "counts": {
-        "total": 5,
-        "done": 5,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 5,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 100.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": [
         {
           "slug": "vasp-slm",
-          "name": "VASP-SLM-4090-R3",
           "machine_id": "rtx4090-gpu-8x",
-          "machine_short": "Para-4090",
-          "done": 5,
-          "effective_total": 5,
+          "short_label": "",
           "remaining_count": 0,
-          "transferred_count": 0,
-          "progress_pct": 100.0,
-          "running": 0,
-          "eta_text": ""
+          "done": 5,
+          "total": 0,
+          "progress_pct": 100.0
         }
       ]
     },
     {
       "family_id": "ceo2-dac-phase1c",
       "display_name": "ceo2-dac-phase1c",
-      "slugs": [
-        "ceo2-dac-phase1c"
-      ],
-      "latest_updated": "2026-12-30T19:30:00+0800",
-      "counts": {
-        "total": 0,
-        "done": 0,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 0,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 0.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": []
     },
     {
       "family_id": "cof-s-pt-uo2",
       "display_name": "cof-s-pt-uo2",
-      "slugs": [
-        "cof-s-pt-uo2"
-      ],
-      "latest_updated": "2026-12-30T19:30:00+0800",
-      "counts": {
-        "total": 0,
-        "done": 0,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 0,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 0.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": []
     },
     {
       "family_id": "wzy-abcd",
       "display_name": "wzy-abcd",
-      "slugs": [
-        "wzy-abcd"
-      ],
-      "latest_updated": "2026-12-30T19:30:00+0800",
-      "counts": {
-        "total": 0,
-        "done": 0,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 0,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 0.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": []
     },
     {
       "family_id": "wzy-pd",
       "display_name": "wzy-pd",
-      "slugs": [
-        "wzy-pd"
-      ],
-      "latest_updated": "2026-12-30T19:30:00+0800",
-      "counts": {
-        "total": 0,
-        "done": 0,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 0,
-      "remaining_count": 0,
-      "dedup_transferred_count": 0,
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
       "progress_pct": 0.0,
-      "has_work": false,
-      "total_active_machines": 0,
-      "total_running_jobs": 0,
-      "total_allocated_cpus": 0,
-      "active_machines": [],
+      "dedup_transferred_count": 0,
       "eta": null,
       "sub_projects": []
     }
@@ -2820,7 +2564,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 858,
+      "remaining_min": 855,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2835,7 +2579,7 @@
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 858,
+      "remaining_min": 855,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2851,7 +2595,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 858,
+      "remaining_min": 855,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
