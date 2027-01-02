@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-02T02:17:13Z",
-  "generated_cst": "2027-01-02 10:17:13 +08:00",
+  "generated_utc": "2027-01-02T02:17:28Z",
+  "generated_cst": "2027-01-02 10:17:28 +08:00",
   "summary": {
     "total_running_jobs": 3,
     "total_pending_jobs": 0,
@@ -119,8 +119,8 @@
       },
       "eta": {
         "remaining_h": 49.31,
-        "finish_cst": "01-04 11:35",
-        "text": "全部清空预计 01-04 11:35 · 剩 ~2.1天（含实测速率）",
+        "finish_cst": "01-04 11:36",
+        "text": "全部清空预计 01-04 11:36 · 剩 ~2.1天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -2064,10 +2064,10 @@
         "remaining_h": 49.31,
         "own_remaining_h": 32.94,
         "queued_after_h": 16.37,
-        "finish_cst": "01-04 11:35",
+        "finish_cst": "01-04 11:36",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-04 11:35 完 · 排队 +16h22m / 纯耗时 ~32h56m（2并发估算）",
+        "text": "顺延预计 01-04 11:36 完 · 排队 +16h22m / 纯耗时 ~32h56m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3054,8 +3054,8 @@
       ],
       "eta": {
         "remaining_h": 49.31,
-        "finish_cst": "01-04 11:35",
-        "text": "预计 01-04 11:35 完 · 剩 ~2.1天（2台机并行）",
+        "finish_cst": "01-04 11:36",
+        "text": "预计 01-04 11:36 完 · 剩 ~2.1天（2台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3096,7 +3096,7 @@
           "transferred_count": 2,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-04 11:35 完 · 排队 +16h22m / 纯耗时 ~32h56m（2并发估算）"
+          "eta_text": "顺延预计 01-04 11:36 完 · 排队 +16h22m / 纯耗时 ~32h56m（2并发估算）"
         },
         {
           "slug": "ceo2-dac",
