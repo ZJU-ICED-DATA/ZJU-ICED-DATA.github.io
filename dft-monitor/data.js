@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:50:01Z",
-  "generated_cst": "2027-01-02 13:50:01 +08:00",
+  "generated_utc": "2027-01-02T05:50:34Z",
+  "generated_cst": "2027-01-02 13:50:34 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 5,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-03 23:59",
-        "text": "全部清空预计 01-03 23:59 · 剩 ~34h10m（含实测速率）",
+        "finish_cst": "01-04 00:00",
+        "text": "全部清空预计 01-04 00:00 · 剩 ~34h10m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -356,7 +356,7 @@ window.__DFT_HUB_DATA__ = {
       "partition": "test",
       "max_concurrent_jobs": 1,
       "production_vasp_capacity": 1,
-      "equivalence_pool": "pool_intel2019_lreal_auto",
+      "equivalence_pool": "pool_ceo2_lreal_false_ref",
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "OK",
@@ -406,8 +406,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 19:14",
-        "text": "全部清空预计 01-02 19:14 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 19:15",
+        "text": "全部清空预计 01-02 19:15 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -2183,7 +2183,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-03 23:59",
+        "finish_cst": "01-04 00:00",
         "label": ""
       },
       "sub_projects": [
@@ -2274,7 +2274,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 17:21",
+        "finish_cst": "01-02 17:22",
         "label": ""
       },
       "sub_projects": [
