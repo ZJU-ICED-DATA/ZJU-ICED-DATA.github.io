@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:54:12Z",
-  "generated_cst": "2027-01-02 14:54:12 +08:00",
+  "generated_utc": "2027-01-02T06:54:34Z",
+  "generated_cst": "2027-01-02 14:54:34 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 18,
@@ -658,7 +658,7 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 0.49,
+        "remaining_h": 0.48,
         "finish_cst": "01-02 15:23",
         "text": "首包约 01-02 15:18 · 全部预计 01-02 15:23 完（剩 29m）",
         "source": "live_tqdm"
