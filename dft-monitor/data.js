@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:09:51Z",
-  "generated_cst": "2027-01-02 14:09:51 +08:00",
+  "generated_utc": "2027-01-02T06:10:40Z",
+  "generated_cst": "2027-01-02 14:10:40 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 5,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:15",
-        "text": "全部清空预计 01-04 00:15 · 剩 ~34h05m（含实测速率）",
+        "finish_cst": "01-04 00:16",
+        "text": "全部清空预计 01-04 00:16 · 剩 ~34h05m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:45",
-        "text": "全部清空预计 01-02 23:45 · 剩 ~9h36m（含实测速率）",
+        "finish_cst": "01-02 23:46",
+        "text": "全部清空预计 01-02 23:46 · 剩 ~9h36m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -437,11 +437,11 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "RED",
-      "planned_updated_latest": "2027-01-02T14:05:26+0800",
+      "planned_updated_latest": "2027-01-02T14:10:17+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T06:05:26Z",
-      "timestamp_local": "2027-01-02 14:05:26",
+      "timestamp_utc": "2027-01-02T06:10:17Z",
+      "timestamp_local": "2027-01-02 14:10:16",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -1786,7 +1786,7 @@ window.__DFT_HUB_DATA__ = {
       "name": "vasp-slm",
       "machine_id": "rtx4090-gpu-8x",
       "short_label": "",
-      "updated": "2027-01-02T14:05:26+0800",
+      "updated": "2027-01-02T14:10:17+0800",
       "is_empty": false,
       "has_work": false,
       "counts": {
@@ -2164,7 +2164,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:15",
+        "finish_cst": "01-04 00:16",
         "label": ""
       },
       "sub_projects": [
@@ -2223,7 +2223,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:45",
+        "finish_cst": "01-02 23:46",
         "label": ""
       },
       "sub_projects": [
