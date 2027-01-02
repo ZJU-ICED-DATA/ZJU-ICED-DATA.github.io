@@ -2,12 +2,12 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:18:46Z",
-  "generated_cst": "2027-01-02 13:18:46 +08:00",
+  "generated_utc": "2027-01-02T05:19:23Z",
+  "generated_cst": "2027-01-02 13:19:23 +08:00",
   "summary": {
     "total_running_jobs": 5,
-    "total_pending_jobs": 8,
-    "total_remaining_tasks": 73,
+    "total_pending_jobs": 13,
+    "total_remaining_tasks": 74,
     "total_failed_tasks": 11,
     "total_paused_tasks": 40
   },
@@ -215,41 +215,33 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "YELLOW",
-      "planned_updated_latest": "2027-01-02T12:52:38+0800",
+      "planned_updated_latest": "2027-01-02T13:19:00+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T04:52:38Z",
-      "timestamp_local": "2027-01-02 12:52:38",
+      "timestamp_utc": "2027-01-02T05:19:00Z",
+      "timestamp_local": "2027-01-02 13:19:00",
       "queue": {
         "running_count": 2,
-        "pending_count": 5,
+        "pending_count": 10,
         "other_count": 0,
-        "total_count": 7,
+        "total_count": 12,
         "allocated_running_cpus": 224,
         "jobs": [
           {
-            "job_id": "1218",
-            "name": "S2v2-solpp-CO3-EF-0.3_retry",
-            "state": "RUNNING",
-            "time": "5:54",
-            "cpus": 112,
-            "nodelist_reason": "8480-RN"
-          },
-          {
-            "job_id": "1223",
-            "name": "S2v2-solpp-CH2O-EF+0.3",
-            "state": "RUNNING",
-            "time": "6:25",
-            "cpus": 112,
-            "nodelist_reason": "8480-RN"
-          },
-          {
             "job_id": "1219",
             "name": "S2v2-solpp-CO3-EF+0.3_retry",
-            "state": "PENDING",
-            "time": "0:00",
+            "state": "RUNNING",
+            "time": "11:46",
             "cpus": 112,
-            "nodelist_reason": "(Dependency)"
+            "nodelist_reason": "8480-RN"
+          },
+          {
+            "job_id": "1229",
+            "name": "S2v2-solpp-CO2-EF-0.3",
+            "state": "RUNNING",
+            "time": "1:14",
+            "cpus": 112,
+            "nodelist_reason": "8480-RN"
           },
           {
             "job_id": "1224",
@@ -282,15 +274,63 @@ window.__DFT_HUB_DATA__ = {
             "time": "0:00",
             "cpus": 112,
             "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1230",
+            "name": "S2v2-solpp-CO2-EF-0.6",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1231",
+            "name": "S2v2-solpp-CO2-EF+0.3",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1232",
+            "name": "S2v2-solpp-2OH-PZC",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1233",
+            "name": "S2v2-solpp-2OH-EF-0.3",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1234",
+            "name": "S2v2-solpp-2OH-EF-0.6",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "1235",
+            "name": "S2v2-solpp-2OH-EF+0.3",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 112,
+            "nodelist_reason": "(Dependency)"
           }
         ],
         "squeue_ok": true,
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 50.6,
+        "cpu_busy": 51.0,
         "load_1m": null,
-        "mem_used_gib": 38.5,
+        "mem_used_gib": 41.2,
         "mem_total_gib": 377.5,
         "mem_pct": null,
         "top_processes": []
@@ -298,9 +338,9 @@ window.__DFT_HUB_DATA__ = {
       "disk": {
         "filesystem": "",
         "size": "916G",
-        "used": "769G",
-        "avail": "100G",
-        "free_gb": 100.0,
+        "used": "772G",
+        "avail": "98G",
+        "free_gb": 98.0,
         "use_pct": 89,
         "disk_state": "YELLOW",
         "mount": "root"
@@ -308,24 +348,24 @@ window.__DFT_HUB_DATA__ = {
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 36
+        "processed_total": 37
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 8,
+        "total_remaining": 9,
         "total_failed": 10,
         "total_paused": 5
       },
       "eta": {
-        "remaining_h": 8.5,
-        "finish_cst": "01-02 21:48",
-        "text": "全部清空预计 01-02 21:48 · 剩 ~8h30m（含实测速率）",
+        "remaining_h": 9.57,
+        "finish_cst": "01-02 22:53",
+        "text": "全部清空预计 01-02 22:53 · 剩 ~9h34m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
         {
           "level": "warn",
-          "msg": "磁盘黄灯 89%（剩余 100G）"
+          "msg": "磁盘黄灯 89%（剩余 98G）"
         }
       ],
       "lease": {
@@ -530,6 +570,224 @@ window.__DFT_HUB_DATA__ = {
   ],
   "projects": [
     {
+      "slug": "pd-ito",
+      "name": "pd-ito",
+      "machine_id": "xeon-8480l-112c",
+      "short_label": "",
+      "updated": "2027-01-02T13:19:00+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 65,
+        "done": 40,
+        "running": 4,
+        "queued": 2,
+        "todo": 3,
+        "paused": 2,
+        "failed": 10,
+        "transferred": 0,
+        "cancelled": 4
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 9,
+      "progress_pct": 65.6,
+      "remaining_tasks": [
+        {
+          "id": "P3-bottleneck-solpp",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P3-bottleneck-solpp-b2",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "queue_co3_retries_after_1217_20270102",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P3-bottleneck-solpp-b4",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P2-solpp-PathA-FS-retry-EFp06",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P3-bottleneck-solpp-b3",
+          "status": "queued",
+          "bucket": "queued",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST1-freq",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2v2-retry-CO3",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2v2-retry-H2O",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST1-TS-scf-diag",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2v2-retry-CO3-r2",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST1-TS-scf-diag-SSgeo",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P2-solpp-PathB",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P2-solpp-PathA-FS",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P2-solpp-retries",
+          "status": "failed",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "TS_Dimer_PathA",
+          "status": "deferred",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2-NEB",
+          "status": "waiting",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2-O2",
+          "status": "waiting",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P2-TS-check",
+          "status": "waiting",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "ST2v2-controller",
+          "status": "stopped",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "P3-solpp-laneA-fill",
+          "status": "blocked",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
       "slug": "ceo2-dac-phase2a",
       "name": "ceo2-dac-phase2a",
       "machine_id": "epyc-9654-96c",
@@ -712,215 +970,6 @@ window.__DFT_HUB_DATA__ = {
           "bucket": "paused",
           "job_id": "",
           "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "pd-ito",
-      "name": "pd-ito",
-      "machine_id": "xeon-8480l-112c",
-      "short_label": "",
-      "updated": "2027-01-02T12:52:38+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 64,
-        "done": 40,
-        "running": 4,
-        "queued": 1,
-        "todo": 3,
-        "paused": 2,
-        "failed": 10,
-        "transferred": 0,
-        "cancelled": 4
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 8,
-      "progress_pct": 66.7,
-      "remaining_tasks": [
-        {
-          "id": "P3-bottleneck-solpp",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P3-bottleneck-solpp-b2",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "queue_co3_retries_after_1217_20270102",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P3-bottleneck-solpp-b3",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P2-solpp-PathA-FS-retry-EFp06",
-          "status": "queued",
-          "bucket": "queued",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST1-freq",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2v2-retry-CO3",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2v2-retry-H2O",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST1-TS-scf-diag",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2v2-retry-CO3-r2",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST1-TS-scf-diag-SSgeo",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P2-solpp-PathB",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P2-solpp-PathA-FS",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P2-solpp-retries",
-          "status": "failed",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "TS_Dimer_PathA",
-          "status": "deferred",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2-NEB",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2-O2",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P2-TS-check",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "ST2v2-controller",
-          "status": "stopped",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P3-solpp-laneA-fill",
-          "status": "blocked",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "",
           "dir": "",
           "desc": ""
         }
@@ -2257,11 +2306,11 @@ window.__DFT_HUB_DATA__ = {
       "remaining": 0,
       "failed": 0,
       "paused": 0,
-      "progress_pct": 66.7,
+      "progress_pct": 65.6,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 8.5,
-        "finish_cst": "01-02 21:48",
+        "remaining_h": 9.57,
+        "finish_cst": "01-02 22:53",
         "label": ""
       },
       "sub_projects": [
@@ -2269,10 +2318,10 @@ window.__DFT_HUB_DATA__ = {
           "slug": "pd-ito",
           "machine_id": "xeon-8480l-112c",
           "short_label": "",
-          "remaining_count": 8,
+          "remaining_count": 9,
           "done": 40,
           "total": 0,
-          "progress_pct": 66.7
+          "progress_pct": 65.6
         }
       ]
     },
@@ -2293,7 +2342,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 16:50",
+        "finish_cst": "01-02 16:51",
         "label": ""
       },
       "sub_projects": [
