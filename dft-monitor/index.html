@@ -1755,6 +1755,12 @@
       line-height: 1.45;
       overflow-wrap: anywhere;
     }
+    .pv-archived-note {
+      font-size: var(--fs-xs);
+      color: var(--subtle);
+      font-family: var(--mono);
+      padding: 0 2px;
+    }
     .pv-details {
       border-top: 1px solid var(--border);
       padding-top: 10px;
@@ -2725,6 +2731,9 @@
         const done = Number(c.done || 0);
         const effectiveTotal = pv.effective_total != null ? Number(pv.effective_total) : Number(c.total || 0);
         const remaining = Number(pv.remaining_count || 0);
+        const paused = Number(c.paused || 0);
+        const failed = Number(c.failed || 0);
+        const totalTransferred = Number(c.transferred || 0);
         const pctRaw = pv.progress_pct != null
           ? Number(pv.progress_pct)
           : (effectiveTotal > 0 ? (done / effectiveTotal) * 100 : 0);
@@ -2734,10 +2743,38 @@
         const etaText = pv.eta && pv.eta.text ? pv.eta.text : "已完成 / 待排期";
         const displayName = pv.display_name || (Array.isArray(pv.slugs) && pv.slugs[0]) || pv.family_id || "未命名项目";
 
+        let transferBadgeHtml = "";
+        if (dedup > 0 && totalTransferred > dedup) {
+          transferBadgeHtml = `<span class="pill pill-amber pv-dedup-tag">跨机核销 ${esc(dedup)} / 转出 ${esc(totalTransferred)}</span>`;
+        } else if (dedup > 0) {
+          transferBadgeHtml = `<span class="pill pill-amber pv-dedup-tag">跨机核销 ${esc(dedup)} 项</span>`;
+        } else if (totalTransferred > 0) {
+          transferBadgeHtml = `<span class="pill pill-blue pv-dedup-tag">已转出 ${esc(totalTransferred)} 项</span>`;
+        }
+
+        const remParts = [`剩余 ${esc(remaining)}`];
+        if (paused > 0) remParts.push(`暂停 ${esc(paused)}`);
+        if (failed > 0) remParts.push(`<span class="c-red">失败 ${esc(failed)}</span>`);
+        const remSummaryHtml = (paused === 0 && failed === 0)
+          ? `剩余 ${esc(remaining)} 项`
+          : remParts.join(" · ");
+
+        const activeDoneSum = activeMachines.reduce((s, am) => s + Number(am.done_count || 0), 0);
+        const archivedDone = Math.max(0, done - activeDoneSum);
+        const archivedNoteHtml = archivedDone > 0
+          ? `<div class="pv-archived-note">另含已清空节点已完成 ${esc(archivedDone)} 项（详见下方子批次明细）</div>`
+          : "";
+
         const machinesHtml = activeMachines.length
           ? `<div class="pv-machines">${activeMachines.map((am) => {
               const leased = !!am.is_leased;
               const transferredOut = Number(am.transferred_out || 0);
+              const amPaused = Number(am.paused_count || 0);
+              const amFailed = Number(am.failed_count || 0);
+              const extraParts = [];
+              if (amPaused > 0) extraParts.push(`暂停 ${esc(amPaused)}`);
+              if (amFailed > 0) extraParts.push(`<span class="c-red">失败 ${esc(amFailed)}</span>`);
+              const extraHtml = extraParts.length ? ` · ${extraParts.join(" · ")}` : "";
               const etaH = am.eta_h != null && Number.isFinite(Number(am.eta_h)) && Number(am.eta_h) > 0
                 ? ` · ETA ~${esc(formatRemHours(am.eta_h))}`
                 : "";
@@ -2749,7 +2786,7 @@
                     ${transferredOut > 0 ? `<span class="pill pill-blue">转出 ${esc(transferredOut)}</span>` : ""}
                   </div>
                   <div class="pv-mc-meta">
-                    运行 ${esc(am.running_jobs != null ? am.running_jobs : 0)} 作业 · ${esc(am.allocated_cpus != null ? am.allocated_cpus : 0)} 核 · 已完成 ${esc(am.done_count != null ? am.done_count : 0)} / 剩 ${esc(am.remaining_count != null ? am.remaining_count : 0)}${etaH}
+                    运行 ${esc(am.running_jobs != null ? am.running_jobs : 0)} 作业 · ${esc(am.allocated_cpus != null ? am.allocated_cpus : 0)} 核 · 已完成 ${esc(am.done_count != null ? am.done_count : 0)} / 剩 ${esc(am.remaining_count != null ? am.remaining_count : 0)}${extraHtml}${etaH}
                   </div>
                 </div>`;
             }).join("")}</div>`
@@ -2762,13 +2799,16 @@
             ? sp.progress_pct
             : (spEff > 0 ? Math.round((spDone / spEff) * 1000) / 10 : 0);
           const spTrans = Number(sp.transferred_count || 0);
+          const spPaused = Number(sp.paused || 0);
+          const spFailed = Number(sp.failed || 0);
+          const spRemText = `${esc(sp.remaining_count != null ? sp.remaining_count : 0)}${spPaused > 0 ? ` · 停 ${esc(spPaused)}` : ""}${spFailed > 0 ? ` · 败 ${esc(spFailed)}` : ""}`;
           return `
             <tr>
               <td>${esc(sp.machine_short || sp.machine_id || "-")}</td>
               <td class="pv-td-name">${esc(sp.name || sp.slug || "-")}</td>
               <td>${esc(spDone)}/${esc(spEff)} (${esc(spPct)}%)</td>
               <td>${esc(sp.running != null ? sp.running : 0)}</td>
-              <td>${esc(sp.remaining_count != null ? sp.remaining_count : 0)}</td>
+              <td>${spRemText}</td>
               <td>${spTrans > 0 ? `转出 ${esc(spTrans)}` : "-"}</td>
               <td>${esc(sp.eta_text || "-")}</td>
             </tr>`;
@@ -2798,14 +2838,14 @@
               <div class="pv-title-wrap">
                 <span class="pv-name">${esc(displayName)}</span>
                 <span class="pill ${status.cls}">${esc(status.text)}</span>
-                ${dedup > 0 ? `<span class="pill pill-amber pv-dedup-tag">跨机核销 ${esc(dedup)} 项</span>` : ""}
+                ${transferBadgeHtml}
               </div>
             </div>
 
             <div class="pv-progress-row">
               <div class="pv-progress-head">
                 <span class="pv-progress-text">${esc(done)} / ${esc(effectiveTotal)} (${esc(pctText)}%)</span>
-                <span class="pv-progress-rem">剩余 ${esc(remaining)} 项</span>
+                <span class="pv-progress-rem">${remSummaryHtml}</span>
               </div>
               <div class="pv-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${esc(pct)}" aria-label="${esc(displayName)} 进度">
                 <div class="pv-progress-fill" style="width:${pct}%"></div>
@@ -2832,6 +2872,7 @@
             </div>
 
             ${machinesHtml}
+            ${archivedNoteHtml}
 
             <details class="pv-details">
               <summary>子批次明细 (${esc(subProjects.length)})</summary>
