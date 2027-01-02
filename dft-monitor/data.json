@@ -1,16 +1,16 @@
 {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T15:09:59Z",
-  "generated_cst": "2027-01-02 23:09:59 +08:00",
+  "generated_utc": "2027-01-02T15:10:53Z",
+  "generated_cst": "2027-01-02 23:10:53 +08:00",
   "summary": {
     "total_running_jobs": 3,
-    "total_pending_jobs": 7,
-    "total_remaining_tasks": 10,
+    "total_pending_jobs": 6,
+    "total_remaining_tasks": 9,
     "total_failed_tasks": 23,
     "total_paused_tasks": 56,
     "total_transferred_tasks": 63,
-    "active_projects_count": 10,
+    "active_projects_count": 9,
     "active_project_families_count": 4
   },
   "machines": [
@@ -207,34 +207,26 @@
       "equivalence_pool": "pool_oneapi_standard",
       "allowed_workloads": [],
       "quarantined": false,
-      "disk_state": "YELLOW",
-      "planned_updated_latest": "2027-01-02T21:41:35+0800",
-      "heartbeat_planned_skew_min": 70.4,
+      "disk_state": "OK",
+      "planned_updated_latest": "2027-01-02T23:10:30+0800",
+      "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T14:52:00Z",
-      "timestamp_local": "2027-01-02 22:52:00",
+      "timestamp_utc": "2027-01-02T15:10:30Z",
+      "timestamp_local": "2027-01-02 23:10:30",
       "queue": {
         "running_count": 1,
-        "pending_count": 4,
+        "pending_count": 3,
         "other_count": 0,
-        "total_count": 5,
+        "total_count": 4,
         "allocated_running_cpus": 112,
         "jobs": [
           {
-            "job_id": "1241",
-            "name": "VAL_V_PdGa_C_R",
-            "state": "RUNNING",
-            "time": "1:28:08",
-            "cpus": 112,
-            "nodelist_reason": "8480-RN"
-          },
-          {
             "job_id": "1251",
             "name": "P2A_PdPt_C2_P_V20_Q_H",
-            "state": "PENDING",
-            "time": "0:00",
+            "state": "RUNNING",
+            "time": "9:56",
             "cpus": 112,
-            "nodelist_reason": "(Dependency)"
+            "nodelist_reason": "8480-RN"
           },
           {
             "job_id": "1252",
@@ -267,53 +259,44 @@
       "system": {
         "cpu_busy": 25.3,
         "load_avg": [
-          56.37,
-          56.33,
-          56.28
+          56.21,
+          56.16,
+          56.12
         ],
-        "mem_used_gib": 24.0,
+        "mem_used_gib": 23.7,
         "mem_total_gib": 377.5,
-        "mem_avail_gib": 348.8,
-        "mem_used_pct": 6.4,
+        "mem_avail_gib": 349.2,
+        "mem_used_pct": 6.3,
         "top_processes": []
       },
       "disk": {
         "filesystem": "",
         "size": "916G",
-        "used": "779G",
-        "avail": "91G",
-        "free_gb": 91.0,
-        "use_pct": 90,
-        "disk_state": "YELLOW",
+        "used": "602G",
+        "avail": "268G",
+        "free_gb": 268.0,
+        "use_pct": 70,
+        "disk_state": "OK",
         "mount": "root"
       },
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 44
+        "processed_total": 45
       },
       "project_summary": {
-        "active_project_count": 4,
-        "total_remaining": 5,
+        "active_project_count": 3,
+        "total_remaining": 4,
         "total_failed": 15,
         "total_paused": 8
       },
       "eta": {
-        "remaining_h": 3.22,
-        "finish_cst": "01-03 02:23",
-        "text": "全部清空预计 01-03 02:23 · 剩 ~3h13m（含实测速率）",
+        "remaining_h": 3.56,
+        "finish_cst": "01-03 02:44",
+        "text": "全部清空预计 01-03 02:44 · 剩 ~3h34m（含实测速率）",
         "source": "git_measured"
       },
-      "alerts": [
-        {
-          "level": "warn",
-          "msg": "磁盘黄灯 90%（剩余 91G）"
-        },
-        {
-          "level": "warn",
-          "msg": "心跳与项目台账时间偏差 70m，请核对台账同步"
-        }
-      ],
+      "alerts": [],
       "lease": {
         "machine_id": "xeon-8480l-112c",
         "target_project": "ceo2-dac",
@@ -431,8 +414,8 @@
       },
       "eta": {
         "remaining_h": 16.06,
-        "finish_cst": "01-03 15:13",
-        "text": "全部清空预计 01-03 15:13 · 剩 ~16h04m（含实测速率）",
+        "finish_cst": "01-03 15:14",
+        "text": "全部清空预计 01-03 15:14 · 剩 ~16h04m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -608,7 +591,7 @@
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 1.64,
+        "remaining_h": 1.63,
         "finish_cst": "01-03 00:48",
         "text": "首包约 01-03 00:48 · 全部预计 01-03 00:48 完（剩 1h38m）",
         "source": "live_tqdm"
@@ -617,6 +600,104 @@
     }
   ],
   "projects": [
+    {
+      "slug": "ceo2-dac-phase2a",
+      "name": "ceo2-dac-phase2a",
+      "machine_id": "xeon-8480l-112c",
+      "machine_short": "8480-RN",
+      "short_label": "8480-RN",
+      "updated": "2027-01-02T23:10:30+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 8,
+        "done": 2,
+        "running": 1,
+        "queued": 3,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 2
+      },
+      "effective_total": 6,
+      "total": 8,
+      "done": 2,
+      "remaining_count": 4,
+      "progress_pct": 33.3,
+      "live_in_queue": true,
+      "eta_rem_label": "",
+      "eta": {
+        "remaining_h": 3.56,
+        "own_remaining_h": 3.56,
+        "queued_after_h": 0.0,
+        "finish_cst": "01-03 02:44",
+        "first_finish_cst": "",
+        "text": "预计 01-03 02:44 完 · 剩 ~3h34m（实测 1.1项/h）",
+        "source": "git_measured"
+      },
+      "remaining_tasks": [
+        {
+          "id": "PdPt_C2_P_V20_Q_H",
+          "name": "PdPt_C2_P_V20_Q_H",
+          "status": "running",
+          "bucket": "running",
+          "job": "1251",
+          "job_id": "1251",
+          "batch": "",
+          "eta_text": "",
+          "eta_remaining_h": null,
+          "progress_pct": null,
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_CH",
+          "name": "PdPt_C2_P_V20_Q_CH",
+          "status": "queued_dependency",
+          "bucket": "queued",
+          "job": "1252",
+          "job_id": "1252",
+          "batch": "",
+          "eta_text": "",
+          "eta_remaining_h": null,
+          "progress_pct": null,
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_W",
+          "name": "PdPt_C2_P_V20_Q_W",
+          "status": "queued_dependency",
+          "bucket": "queued",
+          "job": "1253",
+          "job_id": "1253",
+          "batch": "",
+          "eta_text": "",
+          "eta_remaining_h": null,
+          "progress_pct": null,
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_H",
+          "name": "PdRh_G_Q_V36_Q_H",
+          "status": "queued_dependency",
+          "bucket": "queued",
+          "job": "1254",
+          "job_id": "1254",
+          "batch": "",
+          "eta_text": "",
+          "eta_remaining_h": null,
+          "progress_pct": null,
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
     {
       "slug": "ceo2-dac-levela",
       "name": "ceo2-dac-levela",
@@ -648,9 +729,9 @@
         "remaining_h": 14.34,
         "own_remaining_h": 14.34,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 13:30",
+        "finish_cst": "01-03 13:31",
         "first_finish_cst": "",
-        "text": "预计 01-03 13:30 完 · 剩 ~14h20m（实测 0.2项/h）",
+        "text": "预计 01-03 13:31 完 · 剩 ~14h20m（实测 0.2项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -998,9 +1079,9 @@
         "remaining_h": 16.06,
         "own_remaining_h": 1.72,
         "queued_after_h": 14.34,
-        "finish_cst": "01-03 15:13",
+        "finish_cst": "01-03 15:14",
         "first_finish_cst": "",
-        "text": "顺延预计 01-03 15:13 完 · 排队 +14h20m / 纯耗时 ~1h43m（实测 0.6项/h）",
+        "text": "顺延预计 01-03 15:14 完 · 排队 +14h20m / 纯耗时 ~1h43m（实测 0.6项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -1051,8 +1132,8 @@
       "live_in_queue": true,
       "eta_rem_label": "",
       "eta": {
-        "remaining_h": 1.64,
-        "own_remaining_h": 1.64,
+        "remaining_h": 1.63,
+        "own_remaining_h": 1.63,
         "queued_after_h": 0.0,
         "finish_cst": "01-03 00:48",
         "first_finish_cst": "01-03 00:48",
@@ -1071,160 +1152,6 @@
           "eta_text": "Eval 165/475 (90%) · 预计 01-03 00:48 完",
           "eta_remaining_h": 1.72,
           "progress_pct": 90,
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "ceo2-dac-validation",
-      "name": "ceo2-dac-validation",
-      "machine_id": "xeon-8480l-112c",
-      "machine_short": "8480-RN",
-      "short_label": "8480-RN",
-      "updated": "2027-01-02T21:41:35+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 11,
-        "done": 10,
-        "running": 1,
-        "queued": 0,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 11,
-      "total": 11,
-      "done": 10,
-      "remaining_count": 1,
-      "progress_pct": 90.9,
-      "live_in_queue": true,
-      "eta_rem_label": "",
-      "eta": {
-        "remaining_h": 0.24,
-        "own_remaining_h": 0.24,
-        "queued_after_h": 0.0,
-        "finish_cst": "01-02 23:24",
-        "first_finish_cst": "",
-        "text": "预计 01-02 23:24 完 · 剩 ~14m（实测 1.1项/h）",
-        "source": "git_measured"
-      },
-      "remaining_tasks": [
-        {
-          "id": "V_PdGa_C_R",
-          "name": "V_PdGa_C_R",
-          "status": "running",
-          "bucket": "running",
-          "job": "1241",
-          "job_id": "1241",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "ceo2-dac-phase2a",
-      "name": "ceo2-dac-phase2a",
-      "machine_id": "xeon-8480l-112c",
-      "machine_short": "8480-RN",
-      "short_label": "8480-RN",
-      "updated": "2027-01-02T21:11:36+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 8,
-        "done": 2,
-        "running": 0,
-        "queued": 4,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 2
-      },
-      "effective_total": 6,
-      "total": 8,
-      "done": 2,
-      "remaining_count": 4,
-      "progress_pct": 33.3,
-      "live_in_queue": true,
-      "eta_rem_label": "",
-      "eta": {
-        "remaining_h": 3.22,
-        "own_remaining_h": 2.98,
-        "queued_after_h": 0.24,
-        "finish_cst": "01-03 02:23",
-        "first_finish_cst": "",
-        "text": "顺延预计 01-03 02:23 完 · 排队 +14m / 纯耗时 ~2h59m（实测 1.3项/h）",
-        "source": "git_measured"
-      },
-      "remaining_tasks": [
-        {
-          "id": "PdPt_C2_P_V20_Q_H",
-          "name": "PdPt_C2_P_V20_Q_H",
-          "status": "queued_dependency",
-          "bucket": "queued",
-          "job": "1251",
-          "job_id": "1251",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_CH",
-          "name": "PdPt_C2_P_V20_Q_CH",
-          "status": "queued_dependency",
-          "bucket": "queued",
-          "job": "1252",
-          "job_id": "1252",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_W",
-          "name": "PdPt_C2_P_V20_Q_W",
-          "status": "queued_dependency",
-          "bucket": "queued",
-          "job": "1253",
-          "job_id": "1253",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_H",
-          "name": "PdRh_G_Q_V36_Q_H",
-          "status": "queued_dependency",
-          "bucket": "queued",
-          "job": "1254",
-          "job_id": "1254",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
           "dir": "",
           "desc": ""
         }
@@ -2244,6 +2171,39 @@
       "handoff_excerpt": ""
     },
     {
+      "slug": "ceo2-dac-validation",
+      "name": "ceo2-dac-validation",
+      "machine_id": "xeon-8480l-112c",
+      "machine_short": "8480-RN",
+      "short_label": "8480-RN",
+      "updated": "2027-01-02T23:10:30+0800",
+      "is_empty": false,
+      "has_work": false,
+      "counts": {
+        "total": 11,
+        "done": 11,
+        "running": 0,
+        "queued": 0,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "effective_total": 11,
+      "total": 11,
+      "done": 11,
+      "remaining_count": 0,
+      "progress_pct": 100.0,
+      "live_in_queue": false,
+      "eta_rem_label": "",
+      "eta": null,
+      "remaining_tasks": [],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
       "slug": "ceo2-dac",
       "name": "ceo2-dac",
       "machine_id": "epyc-9654-96c-2",
@@ -2678,27 +2638,27 @@
       "family_id": "ceo2-dac",
       "display_name": "CeO2-DAC",
       "slugs": [
-        "ceo2-dac-levela",
-        "ceo2-dac-validation",
         "ceo2-dac-phase2a",
+        "ceo2-dac-levela",
         "ceo2-dac-w-offload",
-        "ceo2-dac"
+        "ceo2-dac",
+        "ceo2-dac-validation"
       ],
       "counts": {
-        "total": 268,
-        "done": 138,
+        "total": 257,
+        "done": 128,
         "running": 2,
-        "queued": 7,
+        "queued": 6,
         "todo": 0,
         "failed": 8,
         "paused": 48,
         "transferred": 63,
         "cancelled": 2
       },
-      "effective_total": 203,
-      "remaining_count": 9,
+      "effective_total": 192,
+      "remaining_count": 8,
       "has_work": true,
-      "progress_pct": 68.0,
+      "progress_pct": 66.7,
       "dedup_transferred_count": 33,
       "total_active_machines": 4,
       "total_running_jobs": 2,
@@ -2722,13 +2682,13 @@
           "short_label": "8480-RN",
           "running_jobs": 1,
           "allocated_cpus": 112,
-          "done_count": 12,
-          "remaining_count": 5,
+          "done_count": 2,
+          "remaining_count": 4,
           "paused_count": 0,
           "failed_count": 0,
           "transferred_out": 0,
           "is_leased": true,
-          "eta_h": 3.22
+          "eta_h": 3.56
         },
         {
           "machine_id": "xeon-8375c-64c",
@@ -2759,11 +2719,26 @@
       ],
       "eta": {
         "remaining_h": 16.06,
-        "finish_cst": "01-03 15:13",
-        "text": "预计 01-03 15:13 完 · 剩 ~16h04m（4台机并行）",
+        "finish_cst": "01-03 15:14",
+        "text": "预计 01-03 15:14 完 · 剩 ~16h04m（4台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
+        {
+          "slug": "ceo2-dac-phase2a",
+          "name": "ceo2-dac-phase2a",
+          "machine_id": "xeon-8480l-112c",
+          "machine_short": "8480-RN",
+          "done": 2,
+          "effective_total": 6,
+          "remaining_count": 4,
+          "paused": 0,
+          "failed": 0,
+          "transferred_count": 0,
+          "progress_pct": 33.3,
+          "running": 1,
+          "eta_text": "预计 01-03 02:44 完 · 剩 ~3h34m（实测 1.1项/h）"
+        },
         {
           "slug": "ceo2-dac-levela",
           "name": "ceo2-dac-levela",
@@ -2777,37 +2752,7 @@
           "transferred_count": 0,
           "progress_pct": 26.7,
           "running": 1,
-          "eta_text": "预计 01-03 13:30 完 · 剩 ~14h20m（实测 0.2项/h）"
-        },
-        {
-          "slug": "ceo2-dac-validation",
-          "name": "ceo2-dac-validation",
-          "machine_id": "xeon-8480l-112c",
-          "machine_short": "8480-RN",
-          "done": 10,
-          "effective_total": 11,
-          "remaining_count": 1,
-          "paused": 0,
-          "failed": 0,
-          "transferred_count": 0,
-          "progress_pct": 90.9,
-          "running": 1,
-          "eta_text": "预计 01-02 23:24 完 · 剩 ~14m（实测 1.1项/h）"
-        },
-        {
-          "slug": "ceo2-dac-phase2a",
-          "name": "ceo2-dac-phase2a",
-          "machine_id": "xeon-8480l-112c",
-          "machine_short": "8480-RN",
-          "done": 2,
-          "effective_total": 6,
-          "remaining_count": 4,
-          "paused": 0,
-          "failed": 0,
-          "transferred_count": 0,
-          "progress_pct": 33.3,
-          "running": 0,
-          "eta_text": "顺延预计 01-03 02:23 完 · 排队 +14m / 纯耗时 ~2h59m（实测 1.3项/h）"
+          "eta_text": "预计 01-03 13:31 完 · 剩 ~14h20m（实测 0.2项/h）"
         },
         {
           "slug": "ceo2-dac-w-offload",
@@ -2822,7 +2767,7 @@
           "transferred_count": 0,
           "progress_pct": 75.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 15:13 完 · 排队 +14h20m / 纯耗时 ~1h43m（实测 0.6项/h）"
+          "eta_text": "顺延预计 01-03 15:14 完 · 排队 +14h20m / 纯耗时 ~1h43m（实测 0.6项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -2938,11 +2883,11 @@
           "failed_count": 0,
           "transferred_out": 0,
           "is_leased": false,
-          "eta_h": 1.64
+          "eta_h": 1.63
         }
       ],
       "eta": {
-        "remaining_h": 1.64,
+        "remaining_h": 1.63,
         "finish_cst": "01-03 00:48",
         "text": "预计 01-03 00:48 完 · 剩 ~1h38m（1台机并行）",
         "source": "aggregated_machines"
