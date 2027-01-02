@@ -2,12 +2,12 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:05:50Z",
-  "generated_cst": "2027-01-02 14:05:50 +08:00",
+  "generated_utc": "2027-01-02T06:09:51Z",
+  "generated_cst": "2027-01-02 14:09:51 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 5,
-    "total_remaining_tasks": 70,
+    "total_remaining_tasks": 69,
     "total_failed_tasks": 15,
     "total_paused_tasks": 40
   },
@@ -27,11 +27,11 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "RED",
-      "planned_updated_latest": "2027-01-02T13:09:34+0800",
-      "heartbeat_planned_skew_min": 30.0,
+      "planned_updated_latest": "2027-01-02T14:09:35+0800",
+      "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T05:39:35Z",
-      "timestamp_local": "2027-01-02 13:39:35",
+      "timestamp_utc": "2027-01-02T06:09:35Z",
+      "timestamp_local": "2027-01-02 14:09:35",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -40,18 +40,18 @@ window.__DFT_HUB_DATA__ = {
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5360",
+            "job_id": "5363",
             "name": "P2A_PdFe_V36_Q_CH",
             "state": "RUNNING",
-            "time": "38:55",
+            "time": "9:19",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5362",
-            "name": "P2A_PdFe_V36_Q_W",
+            "job_id": "5365",
+            "name": "P2A_PdNb_D1_Q_V36_Q_H",
             "state": "RUNNING",
-            "time": "31:54",
+            "time": "2:47",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -62,7 +62,7 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 50.1,
         "load_1m": null,
-        "mem_used_gib": 20.1,
+        "mem_used_gib": 19.9,
         "mem_total_gib": 188.3,
         "mem_pct": null,
         "top_processes": []
@@ -71,8 +71,8 @@ window.__DFT_HUB_DATA__ = {
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "320G",
-        "free_gb": 320.0,
+        "avail": "319G",
+        "free_gb": 319.0,
         "use_pct": 93,
         "disk_state": "RED",
         "mount": "home"
@@ -84,20 +84,20 @@ window.__DFT_HUB_DATA__ = {
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 61,
+        "total_remaining": 60,
         "total_failed": 0,
         "total_paused": 15
       },
       "eta": {
-        "remaining_h": 34.16,
+        "remaining_h": 34.09,
         "finish_cst": "01-04 00:15",
-        "text": "全部清空预计 01-04 00:15 · 剩 ~34h10m（含实测速率）",
+        "text": "全部清空预计 01-04 00:15 · 剩 ~34h05m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘红灯 93%（剩余 320G）"
+          "msg": "磁盘红灯 93%（剩余 319G）"
         }
       ],
       "lease": {
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 793,
+        "remaining_min": 789,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:41",
-        "text": "全部清空预计 01-02 23:41 · 剩 ~9h36m（含实测速率）",
+        "finish_cst": "01-02 23:45",
+        "text": "全部清空预计 01-02 23:45 · 剩 ~9h36m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 793,
+        "remaining_min": 789,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -416,7 +416,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 793,
+        "remaining_min": 789,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -491,6 +491,188 @@ window.__DFT_HUB_DATA__ = {
     }
   ],
   "projects": [
+    {
+      "slug": "ceo2-dac-phase2a",
+      "name": "ceo2-dac-phase2a",
+      "machine_id": "epyc-9654-96c",
+      "short_label": "",
+      "updated": "2027-01-02T14:09:35+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 111,
+        "done": 94,
+        "running": 2,
+        "queued": 0,
+        "todo": 14,
+        "paused": 1,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 16,
+      "progress_pct": 84.7,
+      "remaining_tasks": [
+        {
+          "id": "PdFe_V36_Q_CH",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_H",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdMn_long_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdMn_long_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdMn_long_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "Pd1_A_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "Pd1_A_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "Pd1_A_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "PdIn_C2_P_V36_Q_W",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
     {
       "slug": "pd-ito",
       "name": "pd-ito",
@@ -701,197 +883,6 @@ window.__DFT_HUB_DATA__ = {
           "bucket": "paused",
           "job_id": "",
           "batch": "",
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "ceo2-dac-phase2a",
-      "name": "ceo2-dac-phase2a",
-      "machine_id": "epyc-9654-96c",
-      "short_label": "",
-      "updated": "2027-01-02T13:09:34+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 111,
-        "done": 93,
-        "running": 2,
-        "queued": 0,
-        "todo": 15,
-        "paused": 1,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 17,
-      "progress_pct": 83.8,
-      "remaining_tasks": [
-        {
-          "id": "PdFe_V36_Q_CH",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdFe_V36_Q_W",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdMn_long_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdMn_long_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdMn_long_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "Pd1_A_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "Pd1_A_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "Pd1_A_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "PdIn_C2_P_V36_Q_W",
-          "status": "HOLD",
-          "bucket": "paused",
-          "job_id": "",
-          "batch": "Phase2A_CH_H_W",
           "dir": "",
           "desc": ""
         }
@@ -2169,10 +2160,10 @@ window.__DFT_HUB_DATA__ = {
       "remaining": 0,
       "failed": 0,
       "paused": 0,
-      "progress_pct": 52.4,
+      "progress_pct": 52.9,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 34.16,
+        "remaining_h": 34.09,
         "finish_cst": "01-04 00:15",
         "label": ""
       },
@@ -2181,10 +2172,10 @@ window.__DFT_HUB_DATA__ = {
           "slug": "ceo2-dac-phase2a",
           "machine_id": "epyc-9654-96c",
           "short_label": "",
-          "remaining_count": 17,
-          "done": 93,
+          "remaining_count": 16,
+          "done": 94,
           "total": 0,
-          "progress_pct": 83.8
+          "progress_pct": 84.7
         },
         {
           "slug": "ceo2-dac-validation",
@@ -2232,7 +2223,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:41",
+        "finish_cst": "01-02 23:45",
         "label": ""
       },
       "sub_projects": [
@@ -2514,7 +2505,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 793,
+      "remaining_min": 789,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2529,7 +2520,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 793,
+      "remaining_min": 789,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2545,7 +2536,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 793,
+      "remaining_min": 789,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
