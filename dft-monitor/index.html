@@ -287,6 +287,26 @@
       transition: opacity 0.15s ease, background 0.15s ease;
     }
     .alert-close-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+    .alert-item-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .disk-snooze-btn {
+      appearance: none;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      opacity: 0.78;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .disk-snooze-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.10); }
     .icon-btn.alert-restore-btn {
       color: var(--amber);
       border-color: var(--amber-border);
@@ -2230,6 +2250,34 @@
           maxLevel = Math.max(maxLevel, age.level);
         }
 
+        const DISK_SNOOZE_KEY = "dft_hub_disk_snooze_v1";
+        const DISK_SNOOZE_DROP_GB = 10;
+        let diskSnoozeMap = {};
+        try {
+          diskSnoozeMap = JSON.parse(localStorage.getItem(DISK_SNOOZE_KEY) || "{}") || {};
+        } catch (err) {
+          diskSnoozeMap = {};
+        }
+        let snoozedDiskCount = 0;
+
+        function pushDiskAlert(m, msgText, lvl) {
+          const freeGb = m.disk && m.disk.free_gb != null && Number.isFinite(Number(m.disk.free_gb))
+            ? Number(m.disk.free_gb)
+            : null;
+          const rec = diskSnoozeMap[m.machine_id];
+          let finalText = `${m.short_label} ${msgText}`;
+          if (rec && Number.isFinite(Number(rec.avail_gb)) && freeGb != null) {
+            const dropGb = Number(rec.avail_gb) - freeGb;
+            if (dropGb < DISK_SNOOZE_DROP_GB) {
+              snoozedDiskCount += 1;
+              return;
+            }
+            finalText += ` · 较上次隐藏又少 ${dropGb.toFixed(1)}G`;
+          }
+          alerts.push({ text: finalText, isDisk: true, machineId: m.machine_id, freeGb });
+          maxLevel = Math.max(maxLevel, lvl);
+        }
+
         for (const m of allMachines) {
           const isUnlinked = !m.timestamp_utc &&
             (!m.queue || !m.queue.total_count) &&
@@ -2237,27 +2285,30 @@
           if (!isUnlinked) {
             const mAge = formatAge(m.timestamp_utc);
             if (mAge.level >= 2) {
-              alerts.push(`${m.short_label} 心跳失联 (${mAge.text})`);
+              alerts.push({ text: `${m.short_label} 心跳失联 (${mAge.text})`, isDisk: false });
               maxLevel = Math.max(maxLevel, 2);
             } else if (mAge.level === 1) {
-              alerts.push(`${m.short_label} 心跳延迟 (${mAge.text})`);
+              alerts.push({ text: `${m.short_label} 心跳延迟 (${mAge.text})`, isDisk: false });
               maxLevel = Math.max(maxLevel, 1);
             }
           }
           if (Array.isArray(m.alerts) && m.alerts.length) {
             for (const a of m.alerts) {
               const lvl = a.level === "critical" ? 2 : 1;
-              alerts.push(`${m.short_label} ${a.msg}`);
-              maxLevel = Math.max(maxLevel, lvl);
+              const isDiskMsg = /磁盘|硬盘/.test(String(a.msg || ""));
+              if (isDiskMsg) {
+                pushDiskAlert(m, a.msg, lvl);
+              } else {
+                alerts.push({ text: `${m.short_label} ${a.msg}`, isDisk: false });
+                maxLevel = Math.max(maxLevel, lvl);
+              }
             }
           } else {
             const diskPct = m.disk && m.disk.use_pct;
             if (diskPct != null && diskPct >= 90) {
-              alerts.push(`${m.short_label} 磁盘 ${diskPct}%`);
-              maxLevel = Math.max(maxLevel, 2);
+              pushDiskAlert(m, `磁盘 ${diskPct}%`, 2);
             } else if (diskPct != null && diskPct >= 85) {
-              alerts.push(`${m.short_label} 磁盘 ${diskPct}%`);
-              maxLevel = Math.max(maxLevel, 1);
+              pushDiskAlert(m, `磁盘 ${diskPct}%`, 1);
             }
           }
         }
@@ -2265,19 +2316,26 @@
         const failedCount = (state.data && state.data.summary && state.data.summary.total_failed_tasks) ||
           allProjects.reduce((acc, p) => acc + ((p.counts && p.counts.failed) || 0), 0);
         if (failedCount > 0) {
-          alerts.push(`${failedCount} 项任务失败`);
+          alerts.push({ text: `${failedCount} 项任务失败`, isDisk: false });
           maxLevel = Math.max(maxLevel, 1);
         }
 
         dotEl.className = "live-dot" + (maxLevel === 2 ? " dead" : (maxLevel === 1 ? " warn" : ""));
 
         const restoreBtn = document.getElementById("alertRestoreBtn");
-        const alertSig = alerts.join("|");
+        const alertSig = alerts.map((a) => (typeof a === "string" ? a : a.text)).join("|");
         const hiddenSig = localStorage.getItem("dft_hub_hidden_alert_sig") || "";
         state.currentAlertSig = alertSig;
 
         if (alerts.length) {
-          itemsEl.innerHTML = alerts.map((a) => `<span>${esc(a)}</span>`).join("");
+          itemsEl.innerHTML = alerts.map((a) => {
+            if (typeof a === "string" || !a.isDisk) {
+              const txt = typeof a === "string" ? a : a.text;
+              return `<span>${esc(txt)}</span>`;
+            }
+            const freeAttr = a.freeGb != null ? ` data-free-gb="${esc(String(a.freeGb))}"` : "";
+            return `<span class="alert-item-chip"><span>${esc(a.text)}</span><button type="button" class="disk-snooze-btn" data-snooze-disk="${esc(a.machineId)}"${freeAttr} title="暂时隐藏此硬盘提醒，可用空间再减少 10G 时自动重新提醒">暂时隐藏</button></span>`;
+          }).join("");
           const isHidden = hiddenSig === alertSig || hiddenSig === "__ALL__";
           if (isHidden) {
             bannerEl.className = "alert-banner";
@@ -2287,12 +2345,18 @@
             }
           } else {
             bannerEl.className = "alert-banner show" + (maxLevel === 2 ? " crit" : "");
-            if (restoreBtn) restoreBtn.style.display = "none";
+            if (restoreBtn) {
+              restoreBtn.style.display = snoozedDiskCount > 0 ? "inline-flex" : "none";
+              restoreBtn.className = "icon-btn icon-only alert-restore-btn";
+            }
           }
         } else {
           bannerEl.className = "alert-banner";
           itemsEl.innerHTML = "";
-          if (restoreBtn) restoreBtn.style.display = "none";
+          if (restoreBtn) {
+            restoreBtn.style.display = snoozedDiskCount > 0 ? "inline-flex" : "none";
+            restoreBtn.className = "icon-btn icon-only alert-restore-btn";
+          }
         }
       }
 
@@ -3687,11 +3751,29 @@
           showToast("已隐藏当前警告（点顶部图标可重新查看）");
         });
       }
+      const alertItemsEl = document.getElementById("alertItems");
+      if (alertItemsEl) {
+        alertItemsEl.addEventListener("click", (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest("[data-snooze-disk]") : null;
+          if (!btn) return;
+          const mid = btn.getAttribute("data-snooze-disk");
+          const rawGb = btn.getAttribute("data-free-gb");
+          const availGb = rawGb != null && rawGb !== "" ? Number(rawGb) : null;
+          try {
+            const cur = JSON.parse(localStorage.getItem("dft_hub_disk_snooze_v1") || "{}") || {};
+            cur[mid] = { avail_gb: availGb, snoozed_at: new Date().toISOString() };
+            localStorage.setItem("dft_hub_disk_snooze_v1", JSON.stringify(cur));
+          } catch (err) {}
+          render();
+          showToast("已暂时隐藏该硬盘警告（可用空间再减少 10G 时自动重新提醒）");
+        });
+      }
       const alertRestoreBtn = document.getElementById("alertRestoreBtn");
       if (alertRestoreBtn) {
         alertRestoreBtn.addEventListener("click", () => {
           try {
             localStorage.removeItem("dft_hub_hidden_alert_sig");
+            localStorage.removeItem("dft_hub_disk_snooze_v1");
           } catch (err) {}
           render();
         });

@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:46:00Z",
-  "generated_cst": "2027-01-02 14:46:00 +08:00",
+  "generated_utc": "2027-01-02T06:46:43Z",
+  "generated_cst": "2027-01-02 14:46:43 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 5,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 26.83,
-        "finish_cst": "01-03 17:35",
-        "text": "全部清空预计 01-03 17:35 · 剩 ~26h50m（含实测速率）",
+        "finish_cst": "01-03 17:36",
+        "text": "全部清空预计 01-03 17:36 · 剩 ~26h50m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -294,8 +294,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-03 00:09",
-        "text": "全部清空预计 01-03 00:09 · 剩 ~9h23m（含实测速率）",
+        "finish_cst": "01-03 00:10",
+        "text": "全部清空预计 01-03 00:10 · 剩 ~9h23m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -415,8 +415,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 15:56",
-        "text": "全部清空预计 01-02 15:56 · 剩 ~1h11m（1并发估算）",
+        "finish_cst": "01-02 15:57",
+        "text": "全部清空预计 01-02 15:57 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [],
@@ -450,7 +450,7 @@ window.__DFT_HUB_DATA__ = {
       "equivalence_pool": "pool_gpu_ml",
       "allowed_workloads": [],
       "quarantined": false,
-      "disk_state": "RED",
+      "disk_state": "OK",
       "planned_updated_latest": "2027-01-02T14:45:20+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
@@ -481,7 +481,7 @@ window.__DFT_HUB_DATA__ = {
         "avail": "1.0G",
         "free_gb": 1.0,
         "use_pct": 1,
-        "disk_state": "RED",
+        "disk_state": "OK",
         "mount": "data"
       },
       "watcher": {
@@ -496,16 +496,12 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 0.54,
+        "remaining_h": 0.53,
         "finish_cst": "01-02 15:18",
         "text": "首包约 01-02 15:13 · 全部预计 01-02 15:18 完（剩 32m）",
         "source": "live_tqdm"
       },
       "alerts": [
-        {
-          "level": "critical",
-          "msg": "磁盘红灯 1%（剩余 1.0G）"
-        },
         {
           "level": "warn",
           "msg": "当前无 RUNNING 作业，但仍有 2 项剩余任务"
@@ -2206,7 +2202,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 26.83,
-        "finish_cst": "01-03 17:35",
+        "finish_cst": "01-03 17:36",
         "label": ""
       },
       "sub_projects": [
@@ -2265,7 +2261,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-03 00:09",
+        "finish_cst": "01-03 00:10",
         "label": ""
       },
       "sub_projects": [
@@ -2297,7 +2293,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 15:56",
+        "finish_cst": "01-02 15:57",
         "label": ""
       },
       "sub_projects": [
