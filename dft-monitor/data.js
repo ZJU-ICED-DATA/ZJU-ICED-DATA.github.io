@@ -2,12 +2,12 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T10:15:38Z",
-  "generated_cst": "2027-01-02 18:15:38 +08:00",
+  "generated_utc": "2027-01-02T10:18:58Z",
+  "generated_cst": "2027-01-02 18:18:58 +08:00",
   "summary": {
     "total_running_jobs": 8,
-    "total_pending_jobs": 10,
-    "total_remaining_tasks": 23,
+    "total_pending_jobs": 9,
+    "total_remaining_tasks": 22,
     "total_failed_tasks": 20,
     "total_paused_tasks": 89,
     "total_transferred_tasks": 34,
@@ -98,8 +98,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.47,
-        "finish_cst": "01-02 23:43",
-        "text": "全部清空预计 01-02 23:43 · 剩 ~5h28m（含实测速率）",
+        "finish_cst": "01-02 23:47",
+        "text": "全部清空预计 01-02 23:47 · 剩 ~5h28m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -119,8 +119,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2759,
-        "remaining_text": "45h59m",
+        "remaining_min": 2755,
+        "remaining_text": "45h55m",
         "activated_at": "2027-01-02T16:14:58+08:00",
         "expires_at": "2027-01-04T16:14:58+08:00",
         "claims": []
@@ -363,8 +363,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.19,
-        "finish_cst": "01-02 23:27",
-        "text": "全部清空预计 01-02 23:27 · 剩 ~5h11m（含实测速率）",
+        "finish_cst": "01-02 23:30",
+        "text": "全部清空预计 01-02 23:30 · 剩 ~5h11m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -384,8 +384,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2759,
-        "remaining_text": "45h59m",
+        "remaining_min": 2756,
+        "remaining_text": "45h56m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -406,33 +406,25 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "OK",
-      "planned_updated_latest": "2027-01-02T16:48:35+0800",
-      "heartbeat_planned_skew_min": 81.0,
+      "planned_updated_latest": "2027-01-02T18:19:35+0800",
+      "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T10:09:35Z",
-      "timestamp_local": "2027-01-02 18:09:35",
+      "timestamp_utc": "2027-01-02T10:19:35Z",
+      "timestamp_local": "2027-01-02 18:19:35",
       "queue": {
         "running_count": 1,
-        "pending_count": 2,
+        "pending_count": 1,
         "other_count": 0,
-        "total_count": 3,
+        "total_count": 2,
         "allocated_running_cpus": 128,
         "jobs": [
           {
-            "job_id": "2055",
-            "name": "CeO2_W_Zn_D1_R",
-            "state": "RUNNING",
-            "time": "1:29:13",
-            "cpus": 128,
-            "nodelist_reason": "8375C-64c"
-          },
-          {
             "job_id": "2056",
             "name": "CeO2_W_Zn_D2_R",
-            "state": "PENDING",
-            "time": "0:00",
+            "state": "RUNNING",
+            "time": "4:25",
             "cpus": 128,
-            "nodelist_reason": "(Dependency)"
+            "nodelist_reason": "8375C-64c"
           },
           {
             "job_id": "2057",
@@ -449,14 +441,14 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 50.2,
         "load_avg": [
-          64.1,
-          64.01,
-          63.97
+          63.87,
+          63.92,
+          63.95
         ],
-        "mem_used_gib": 137.0,
+        "mem_used_gib": 20.7,
         "mem_total_gib": 251.4,
-        "mem_avail_gib": 113.3,
-        "mem_used_pct": 54.5,
+        "mem_avail_gib": 229.6,
+        "mem_used_pct": 8.2,
         "top_processes": []
       },
       "disk": {
@@ -476,22 +468,17 @@ window.__DFT_HUB_DATA__ = {
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 3,
+        "total_remaining": 2,
         "total_failed": 1,
         "total_paused": 20
       },
       "eta": {
-        "remaining_h": 3.84,
-        "finish_cst": "01-02 22:06",
-        "text": "全部清空预计 01-02 22:06 · 剩 ~3h50m（含实测速率）",
+        "remaining_h": 3.45,
+        "finish_cst": "01-02 21:45",
+        "text": "全部清空预计 01-02 21:45 · 剩 ~3h27m（含实测速率）",
         "source": "git_measured"
       },
-      "alerts": [
-        {
-          "level": "warn",
-          "msg": "心跳与项目台账时间偏差 81m，请核对台账同步"
-        }
-      ],
+      "alerts": [],
       "lease": {
         "machine_id": "xeon-8375c-64c",
         "target_project": "ceo2-dac",
@@ -503,8 +490,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2759,
-        "remaining_text": "45h59m",
+        "remaining_min": 2756,
+        "remaining_text": "45h56m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -585,8 +572,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 19:26",
-        "text": "全部清空预计 01-02 19:26 · 剩 ~1h11m（1并发估算）",
+        "finish_cst": "01-02 19:29",
+        "text": "全部清空预计 01-02 19:29 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [],
@@ -601,8 +588,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2759,
-        "remaining_text": "45h59m",
+        "remaining_min": 2756,
+        "remaining_text": "45h56m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -686,15 +673,71 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 2.59,
+        "remaining_h": 2.54,
         "finish_cst": "01-02 20:51",
-        "text": "首包约 01-02 18:37 · 全部预计 01-02 20:51 完（剩 2h35m）",
+        "text": "首包约 01-02 18:37 · 全部预计 01-02 20:51 完（剩 2h32m）",
         "source": "live_tqdm"
       },
       "alerts": []
     }
   ],
   "projects": [
+    {
+      "slug": "ceo2-dac-w-offload",
+      "name": "ceo2-dac-w-offload",
+      "machine_id": "xeon-8375c-64c",
+      "machine_short": "8375C-64c",
+      "short_label": "8375C-64c",
+      "updated": "2027-01-02T18:19:35+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 3,
+        "done": 2,
+        "running": 1,
+        "queued": 0,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "effective_total": 3,
+      "total": 3,
+      "done": 2,
+      "remaining_count": 1,
+      "progress_pct": 66.7,
+      "live_in_queue": true,
+      "eta_rem_label": "",
+      "eta": {
+        "remaining_h": 1.08,
+        "own_remaining_h": 1.08,
+        "queued_after_h": 0.0,
+        "finish_cst": "01-02 19:23",
+        "first_finish_cst": "",
+        "text": "预计 01-02 19:23 完 · 剩 ~1h05m（实测 0.9项/h）",
+        "source": "git_measured"
+      },
+      "remaining_tasks": [
+        {
+          "id": "W_Zn_D2_R",
+          "name": "W_Zn_D2_R",
+          "status": "running",
+          "bucket": "running",
+          "job": "2056",
+          "job_id": "2056",
+          "batch": "",
+          "eta_text": "",
+          "eta_remaining_h": null,
+          "progress_pct": null,
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
     {
       "slug": "vasp-slm",
       "name": "vasp-slm",
@@ -723,12 +766,12 @@ window.__DFT_HUB_DATA__ = {
       "live_in_queue": true,
       "eta_rem_label": "",
       "eta": {
-        "remaining_h": 2.59,
-        "own_remaining_h": 2.59,
+        "remaining_h": 2.54,
+        "own_remaining_h": 2.54,
         "queued_after_h": 0.0,
         "finish_cst": "01-02 20:51",
         "first_finish_cst": "01-02 18:37",
-        "text": "首包约 01-02 18:37 · 全清约 01-02 20:51（剩 2h36m）",
+        "text": "首包约 01-02 18:37 · 全清约 01-02 20:51（剩 2h32m）",
         "source": "live_tqdm"
       },
       "remaining_tasks": [
@@ -796,9 +839,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 1.66,
         "own_remaining_h": 1.66,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 19:55",
+        "finish_cst": "01-02 19:58",
         "first_finish_cst": "",
-        "text": "预计 01-02 19:55 完 · 剩 ~1h40m（实测 2.0项/h）",
+        "text": "预计 01-02 19:58 完 · 剩 ~1h40m（实测 2.0项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -894,9 +937,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 4.75,
         "own_remaining_h": 4.75,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 23:00",
+        "finish_cst": "01-02 23:03",
         "first_finish_cst": "",
-        "text": "预计 01-02 23:00 完 · 剩 ~4h45m（实测 1.2项/h）",
+        "text": "预计 01-02 23:03 完 · 剩 ~4h45m（实测 1.2项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -1720,9 +1763,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 5.47,
         "own_remaining_h": 0.72,
         "queued_after_h": 4.75,
-        "finish_cst": "01-02 23:43",
+        "finish_cst": "01-02 23:47",
         "first_finish_cst": "",
-        "text": "顺延预计 01-02 23:43 完 · 排队 +4h45m / 纯耗时 ~43m（实测 1.2项/h）",
+        "text": "顺延预计 01-02 23:47 完 · 排队 +4h45m / 纯耗时 ~43m（实测 1.2项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -1928,76 +1971,6 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
-      "slug": "ceo2-dac-w-offload",
-      "name": "ceo2-dac-w-offload",
-      "machine_id": "xeon-8375c-64c",
-      "machine_short": "8375C-64c",
-      "short_label": "8375C-64c",
-      "updated": "2027-01-02T16:48:35+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 3,
-        "done": 1,
-        "running": 1,
-        "queued": 1,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 3,
-      "total": 3,
-      "done": 1,
-      "remaining_count": 2,
-      "progress_pct": 33.3,
-      "live_in_queue": true,
-      "eta_rem_label": "",
-      "eta": {
-        "remaining_h": 1.47,
-        "own_remaining_h": 1.47,
-        "queued_after_h": 0.0,
-        "finish_cst": "01-02 19:43",
-        "first_finish_cst": "",
-        "text": "预计 01-02 19:43 完 · 剩 ~1h28m（1并发估算）",
-        "source": "lane_estimate"
-      },
-      "remaining_tasks": [
-        {
-          "id": "W_Zn_D1_R",
-          "name": "W_Zn_D1_R",
-          "status": "running",
-          "bucket": "running",
-          "job": "2055",
-          "job_id": "2055",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "W_Zn_D2_R",
-          "name": "W_Zn_D2_R",
-          "status": "queued_dependency",
-          "bucket": "queued",
-          "job": "2056",
-          "job_id": "2056",
-          "batch": "",
-          "eta_text": "",
-          "eta_remaining_h": null,
-          "progress_pct": null,
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
       "slug": "ceo2-dac-phase2a",
       "name": "ceo2-dac-phase2a",
       "machine_id": "xeon-8480l-112c",
@@ -2028,9 +2001,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 5.19,
         "own_remaining_h": 3.53,
         "queued_after_h": 1.66,
-        "finish_cst": "01-02 23:27",
+        "finish_cst": "01-02 23:30",
         "first_finish_cst": "",
-        "text": "顺延预计 01-02 23:27 完 · 排队 +1h40m / 纯耗时 ~3h32m（2并发估算）",
+        "text": "顺延预计 01-02 23:30 完 · 排队 +1h40m / 纯耗时 ~3h32m（2并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -2179,12 +2152,12 @@ window.__DFT_HUB_DATA__ = {
       "live_in_queue": true,
       "eta_rem_label": "",
       "eta": {
-        "remaining_h": 3.84,
+        "remaining_h": 3.45,
         "own_remaining_h": 2.37,
-        "queued_after_h": 1.47,
-        "finish_cst": "01-02 22:06",
+        "queued_after_h": 1.08,
+        "finish_cst": "01-02 21:45",
         "first_finish_cst": "",
-        "text": "顺延预计 01-02 22:06 完 · 排队 +1h28m / 纯耗时 ~2h22m（实测 0.4项/h）",
+        "text": "顺延预计 01-02 21:45 完 · 排队 +1h05m / 纯耗时 ~2h22m（实测 0.4项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -2922,9 +2895,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 1.18,
         "own_remaining_h": 1.18,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 19:26",
+        "finish_cst": "01-02 19:29",
         "first_finish_cst": "",
-        "text": "预计 01-02 19:26 完 · 剩 ~1h11m（1并发估算）",
+        "text": "预计 01-02 19:29 完 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -3383,16 +3356,16 @@ window.__DFT_HUB_DATA__ = {
       "display_name": "CeO2-DAC",
       "slugs": [
         "ceo2-dac-validation",
-        "ceo2-dac-w-offload",
         "ceo2-dac-phase2a",
+        "ceo2-dac-w-offload",
         "ceo2-dac-levela",
         "ceo2-dac"
       ],
       "counts": {
         "total": 264,
-        "done": 123,
+        "done": 124,
         "running": 6,
-        "queued": 10,
+        "queued": 9,
         "todo": 5,
         "failed": 5,
         "paused": 81,
@@ -3400,9 +3373,9 @@ window.__DFT_HUB_DATA__ = {
         "cancelled": 0
       },
       "effective_total": 230,
-      "remaining_count": 21,
+      "remaining_count": 20,
       "has_work": true,
-      "progress_pct": 53.5,
+      "progress_pct": 53.9,
       "dedup_transferred_count": 4,
       "total_active_machines": 4,
       "total_running_jobs": 6,
@@ -3435,11 +3408,11 @@ window.__DFT_HUB_DATA__ = {
           "short_label": "8375C-64c",
           "running_jobs": 1,
           "allocated_cpus": 128,
-          "done_count": 8,
-          "remaining_count": 3,
+          "done_count": 9,
+          "remaining_count": 2,
           "transferred_out": 14,
           "is_leased": true,
-          "eta_h": 3.84
+          "eta_h": 3.45
         },
         {
           "machine_id": "xeon-6240r-48c",
@@ -3455,8 +3428,8 @@ window.__DFT_HUB_DATA__ = {
       ],
       "eta": {
         "remaining_h": 5.47,
-        "finish_cst": "01-02 23:43",
-        "text": "预计 01-02 23:43 完 · 剩 ~5h28m（4台机并行）",
+        "finish_cst": "01-02 23:47",
+        "text": "预计 01-02 23:47 完 · 剩 ~5h28m（4台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3471,7 +3444,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 3.4,
           "running": 1,
-          "eta_text": "预计 01-02 23:00 完 · 剩 ~4h45m（实测 1.2项/h）"
+          "eta_text": "预计 01-02 23:03 完 · 剩 ~4h45m（实测 1.2项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3484,20 +3457,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 63.6,
           "running": 2,
-          "eta_text": "预计 01-02 19:55 完 · 剩 ~1h40m（实测 2.0项/h）"
-        },
-        {
-          "slug": "ceo2-dac-w-offload",
-          "name": "ceo2-dac-w-offload",
-          "machine_id": "xeon-8375c-64c",
-          "machine_short": "8375C-64c",
-          "done": 1,
-          "effective_total": 3,
-          "remaining_count": 2,
-          "transferred_count": 0,
-          "progress_pct": 33.3,
-          "running": 1,
-          "eta_text": "预计 01-02 19:43 完 · 剩 ~1h28m（1并发估算）"
+          "eta_text": "预计 01-02 19:58 完 · 剩 ~1h40m（实测 2.0项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3510,7 +3470,20 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 87.4,
           "running": 1,
-          "eta_text": "顺延预计 01-02 23:43 完 · 排队 +4h45m / 纯耗时 ~43m（实测 1.2项/h）"
+          "eta_text": "顺延预计 01-02 23:47 完 · 排队 +4h45m / 纯耗时 ~43m（实测 1.2项/h）"
+        },
+        {
+          "slug": "ceo2-dac-w-offload",
+          "name": "ceo2-dac-w-offload",
+          "machine_id": "xeon-8375c-64c",
+          "machine_short": "8375C-64c",
+          "done": 2,
+          "effective_total": 3,
+          "remaining_count": 1,
+          "transferred_count": 0,
+          "progress_pct": 66.7,
+          "running": 1,
+          "eta_text": "预计 01-02 19:23 完 · 剩 ~1h05m（实测 0.9项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3523,7 +3496,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 4,
           "progress_pct": 50.0,
           "running": 1,
-          "eta_text": "预计 01-02 19:26 完 · 剩 ~1h11m（1并发估算）"
+          "eta_text": "预计 01-02 19:29 完 · 剩 ~1h11m（1并发估算）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3536,7 +3509,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-02 23:27 完 · 排队 +1h40m / 纯耗时 ~3h32m（2并发估算）"
+          "eta_text": "顺延预计 01-02 23:30 完 · 排队 +1h40m / 纯耗时 ~3h32m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3549,7 +3522,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 24.1,
           "running": 0,
-          "eta_text": "顺延预计 01-02 22:06 完 · 排队 +1h28m / 纯耗时 ~2h22m（实测 0.4项/h）"
+          "eta_text": "顺延预计 01-02 21:45 完 · 排队 +1h05m / 纯耗时 ~2h22m（实测 0.4项/h）"
         },
         {
           "slug": "ceo2-dac",
@@ -3614,13 +3587,13 @@ window.__DFT_HUB_DATA__ = {
           "remaining_count": 2,
           "transferred_out": 0,
           "is_leased": false,
-          "eta_h": 2.59
+          "eta_h": 2.54
         }
       ],
       "eta": {
-        "remaining_h": 2.59,
+        "remaining_h": 2.54,
         "finish_cst": "01-02 20:51",
-        "text": "预计 01-02 20:51 完 · 剩 ~2h35m（1台机并行）",
+        "text": "预计 01-02 20:51 完 · 剩 ~2h32m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3635,7 +3608,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 2,
-          "eta_text": "首包约 01-02 18:37 · 全清约 01-02 20:51（剩 2h36m）"
+          "eta_text": "首包约 01-02 18:37 · 全清约 01-02 20:51（剩 2h32m）"
         }
       ]
     },
@@ -4023,8 +3996,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2759,
-      "remaining_text": "45h59m",
+      "remaining_min": 2755,
+      "remaining_text": "45h55m",
       "activated_at": "2027-01-02T16:14:58+08:00",
       "expires_at": "2027-01-04T16:14:58+08:00",
       "claims": []
@@ -4040,8 +4013,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2759,
-      "remaining_text": "45h59m",
+      "remaining_min": 2756,
+      "remaining_text": "45h56m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
@@ -4057,8 +4030,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2759,
-      "remaining_text": "45h59m",
+      "remaining_min": 2756,
+      "remaining_text": "45h56m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
@@ -4074,8 +4047,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2759,
-      "remaining_text": "45h59m",
+      "remaining_min": 2756,
+      "remaining_text": "45h56m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
