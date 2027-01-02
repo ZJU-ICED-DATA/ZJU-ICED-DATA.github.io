@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:11:23Z",
-  "generated_cst": "2027-01-02 13:11:23 +08:00",
+  "generated_utc": "2027-01-02T05:16:31Z",
+  "generated_cst": "2027-01-02 13:16:31 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 8,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.66,
-        "finish_cst": "01-03 23:50",
-        "text": "全部清空预计 01-03 23:50 · 剩 ~34h40m（含实测速率）",
+        "finish_cst": "01-03 23:56",
+        "text": "全部清空预计 01-03 23:56 · 剩 ~34h40m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 848,
+        "remaining_min": 843,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:41",
-        "text": "全部清空预计 01-02 21:41 · 剩 ~8h30m（含实测速率）",
+        "finish_cst": "01-02 21:46",
+        "text": "全部清空预计 01-02 21:46 · 剩 ~8h30m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 848,
+        "remaining_min": 843,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -439,8 +439,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 18:35",
-        "text": "全部清空预计 01-02 18:35 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 18:41",
+        "text": "全部清空预计 01-02 18:41 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -454,7 +454,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 848,
+        "remaining_min": 843,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -475,11 +475,11 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "RED",
-      "planned_updated_latest": "2027-01-02T03:10:15+0800",
+      "planned_updated_latest": "2027-01-02T13:16:07+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-01T19:10:15Z",
-      "timestamp_local": "2027-01-02 03:10:14",
+      "timestamp_utc": "2027-01-02T05:16:07Z",
+      "timestamp_local": "2027-01-02 13:16:07",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -1820,6 +1820,34 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
+      "slug": "vasp-slm",
+      "name": "vasp-slm",
+      "machine_id": "rtx4090-gpu-8x",
+      "short_label": "",
+      "updated": "2027-01-02T13:16:07+0800",
+      "is_empty": false,
+      "has_work": false,
+      "counts": {
+        "total": 5,
+        "done": 5,
+        "running": 0,
+        "queued": 0,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 0,
+      "progress_pct": 100.0,
+      "remaining_tasks": [],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
       "slug": "ceo2-dac",
       "name": "ceo2-dac",
       "machine_id": "epyc-9654-96c-2",
@@ -1836,34 +1864,6 @@ window.__DFT_HUB_DATA__ = {
         "paused": 0,
         "failed": 0,
         "transferred": 16,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 0,
-      "progress_pct": 100.0,
-      "remaining_tasks": [],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "vasp-slm",
-      "name": "vasp-slm",
-      "machine_id": "rtx4090-gpu-8x",
-      "short_label": "",
-      "updated": "2027-01-02T03:10:15+0800",
-      "is_empty": false,
-      "has_work": false,
-      "counts": {
-        "total": 5,
-        "done": 5,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
         "cancelled": 0
       },
       "total": 0,
@@ -2202,7 +2202,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.66,
-        "finish_cst": "01-03 23:50",
+        "finish_cst": "01-03 23:56",
         "label": ""
       },
       "sub_projects": [
@@ -2261,7 +2261,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:41",
+        "finish_cst": "01-02 21:46",
         "label": ""
       },
       "sub_projects": [
@@ -2293,7 +2293,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 16:43",
+        "finish_cst": "01-02 16:48",
         "label": ""
       },
       "sub_projects": [
@@ -2547,7 +2547,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 848,
+      "remaining_min": 843,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2562,7 +2562,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 848,
+      "remaining_min": 843,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2578,7 +2578,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 848,
+      "remaining_min": 843,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
