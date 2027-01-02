@@ -1,8 +1,8 @@
 {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T08:05:43Z",
-  "generated_cst": "2027-01-02 16:05:43 +08:00",
+  "generated_utc": "2027-01-02T08:07:47Z",
+  "generated_cst": "2027-01-02 16:07:47 +08:00",
   "summary": {
     "total_running_jobs": 7,
     "total_pending_jobs": 25,
@@ -11,7 +11,7 @@
     "total_paused_tasks": 84,
     "total_transferred_tasks": 16,
     "active_projects_count": 9,
-    "active_project_families_count": 5
+    "active_project_families_count": 4
   },
   "machines": [
     {
@@ -97,8 +97,8 @@
       },
       "eta": {
         "remaining_h": 7.5,
-        "finish_cst": "01-02 23:35",
-        "text": "全部清空预计 01-02 23:35 · 剩 ~7h30m（2并发估算）",
+        "finish_cst": "01-02 23:37",
+        "text": "全部清空预计 01-02 23:37 · 剩 ~7h30m（2并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [
@@ -117,8 +117,8 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 674,
-        "remaining_text": "11h14m",
+        "remaining_min": 671,
+        "remaining_text": "11h11m",
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -361,8 +361,8 @@
       },
       "eta": {
         "remaining_h": 15.21,
-        "finish_cst": "01-03 07:18",
-        "text": "全部清空预计 01-03 07:18 · 剩 ~15h13m（含实测速率）",
+        "finish_cst": "01-03 07:20",
+        "text": "全部清空预计 01-03 07:20 · 剩 ~15h13m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -382,8 +382,8 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2094,
-        "remaining_text": "34h54m",
+        "remaining_min": 2092,
+        "remaining_text": "34h52m",
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -600,8 +600,8 @@
       },
       "eta": {
         "remaining_h": 21.49,
-        "finish_cst": "01-03 13:35",
-        "text": "全部清空预计 01-03 13:35 · 剩 ~21h29m（含实测速率）",
+        "finish_cst": "01-03 13:37",
+        "text": "全部清空预计 01-03 13:37 · 剩 ~21h29m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -615,8 +615,8 @@
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2094,
-        "remaining_text": "34h54m",
+        "remaining_min": 2092,
+        "remaining_text": "34h52m",
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -631,9 +631,9 @@
       "logical_cpus": 96,
       "memory_gb": 187,
       "partition": "local",
-      "max_concurrent_jobs": 2,
-      "production_vasp_capacity": 2,
-      "equivalence_pool": "pool_intel2020_unverified",
+      "max_concurrent_jobs": 1,
+      "production_vasp_capacity": 1,
+      "equivalence_pool": "pool_ceo2_lreal_false_ref",
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "OK",
@@ -773,9 +773,9 @@
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 2.38,
+        "remaining_h": 2.35,
         "finish_cst": "01-02 18:28",
-        "text": "首包约 01-02 16:17 · 全部预计 01-02 18:28 完（剩 2h23m）",
+        "text": "首包约 01-02 16:17 · 全部预计 01-02 18:28 完（剩 2h21m）",
         "source": "live_tqdm"
       },
       "alerts": []
@@ -810,12 +810,12 @@
       "live_in_queue": true,
       "eta_rem_label": "",
       "eta": {
-        "remaining_h": 2.38,
-        "own_remaining_h": 2.38,
+        "remaining_h": 2.35,
+        "own_remaining_h": 2.35,
         "queued_after_h": 0.0,
         "finish_cst": "01-02 18:28",
         "first_finish_cst": "01-02 16:17",
-        "text": "首包约 01-02 16:17 · 全清约 01-02 18:28（剩 2h23m）",
+        "text": "首包约 01-02 16:17 · 全清约 01-02 18:28（剩 2h21m）",
         "source": "live_tqdm"
       },
       "remaining_tasks": [
@@ -883,9 +883,9 @@
         "remaining_h": 5.53,
         "own_remaining_h": 5.53,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:37",
+        "finish_cst": "01-02 21:39",
         "first_finish_cst": "",
-        "text": "预计 01-02 21:37 完 · 剩 ~5h32m（2并发估算）",
+        "text": "预计 01-02 21:39 完 · 剩 ~5h32m（2并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -1065,9 +1065,9 @@
         "remaining_h": 2.65,
         "own_remaining_h": 2.65,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 18:44",
+        "finish_cst": "01-02 18:46",
         "first_finish_cst": "",
-        "text": "预计 01-02 18:44 完 · 剩 ~2h39m（1并发估算）",
+        "text": "预计 01-02 18:46 完 · 剩 ~2h39m（1并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -1149,9 +1149,9 @@
         "remaining_h": 7.5,
         "own_remaining_h": 7.5,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 23:35",
+        "finish_cst": "01-02 23:37",
         "first_finish_cst": "",
-        "text": "预计 01-02 23:35 完 · 剩 ~7h30m（2并发估算）",
+        "text": "预计 01-02 23:37 完 · 剩 ~7h30m（2并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -1989,9 +1989,9 @@
         "remaining_h": 19.12,
         "own_remaining_h": 16.47,
         "queued_after_h": 2.65,
-        "finish_cst": "01-03 11:12",
+        "finish_cst": "01-03 11:14",
         "first_finish_cst": "",
-        "text": "顺延预计 01-03 11:12 完 · 排队 +2h39m / 纯耗时 ~16h28m（1并发估算）",
+        "text": "顺延预计 01-03 11:14 完 · 排队 +2h39m / 纯耗时 ~16h28m（1并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -2227,9 +2227,9 @@
         "remaining_h": 21.49,
         "own_remaining_h": 2.37,
         "queued_after_h": 19.12,
-        "finish_cst": "01-03 13:35",
+        "finish_cst": "01-03 13:37",
         "first_finish_cst": "",
-        "text": "顺延预计 01-03 13:35 完 · 排队 +19h07m / 纯耗时 ~2h22m（实测 0.4项/h）",
+        "text": "顺延预计 01-03 13:37 完 · 排队 +19h07m / 纯耗时 ~2h22m（实测 0.4项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -2821,9 +2821,9 @@
         "remaining_h": 15.21,
         "own_remaining_h": 9.68,
         "queued_after_h": 5.53,
-        "finish_cst": "01-03 07:18",
+        "finish_cst": "01-03 07:20",
         "first_finish_cst": "",
-        "text": "顺延预计 01-03 07:18 完 · 排队 +5h32m / 纯耗时 ~9h41m（实测 0.9项/h）",
+        "text": "顺延预计 01-03 07:20 完 · 排队 +5h32m / 纯耗时 ~9h41m（实测 0.9项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -3605,29 +3605,30 @@
       "display_name": "CeO2-DAC",
       "slugs": [
         "ceo2-dac-validation",
+        "ceo2-dac-w-offload",
         "ceo2-dac-phase2a",
         "ceo2-dac-levela",
         "ceo2-dac"
       ],
       "counts": {
-        "total": 247,
+        "total": 250,
         "done": 113,
-        "running": 4,
-        "queued": 23,
+        "running": 5,
+        "queued": 25,
         "todo": 11,
         "failed": 1,
         "paused": 79,
         "transferred": 16,
         "cancelled": 0
       },
-      "effective_total": 231,
-      "remaining_count": 38,
+      "effective_total": 234,
+      "remaining_count": 41,
       "has_work": true,
-      "progress_pct": 48.9,
+      "progress_pct": 48.3,
       "dedup_transferred_count": 0,
       "total_active_machines": 3,
-      "total_running_jobs": 4,
-      "total_allocated_cpus": 416,
+      "total_running_jobs": 5,
+      "total_allocated_cpus": 544,
       "active_machines": [
         {
           "machine_id": "epyc-9654-96c",
@@ -3654,19 +3655,19 @@
         {
           "machine_id": "xeon-8375c-64c",
           "short_label": "8375C-64c",
-          "running_jobs": 0,
-          "allocated_cpus": 0,
+          "running_jobs": 1,
+          "allocated_cpus": 128,
           "done_count": 7,
-          "remaining_count": 15,
+          "remaining_count": 18,
           "transferred_out": 0,
           "is_leased": true,
-          "eta_h": 18.84
+          "eta_h": 21.49
         }
       ],
       "eta": {
-        "remaining_h": 18.84,
-        "finish_cst": "01-03 10:56",
-        "text": "预计 01-03 10:56 完 · 剩 ~18h50m（3台机并行）",
+        "remaining_h": 21.49,
+        "finish_cst": "01-03 13:37",
+        "text": "预计 01-03 13:37 完 · 剩 ~21h29m（3台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3681,7 +3682,7 @@
           "transferred_count": 0,
           "progress_pct": 1.7,
           "running": 2,
-          "eta_text": "预计 01-02 23:35 完 · 剩 ~7h30m（2并发估算）"
+          "eta_text": "预计 01-02 23:37 完 · 剩 ~7h30m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3694,7 +3695,20 @@
           "transferred_count": 0,
           "progress_pct": 9.1,
           "running": 2,
-          "eta_text": "预计 01-02 21:37 完 · 剩 ~5h32m（2并发估算）"
+          "eta_text": "预计 01-02 21:39 完 · 剩 ~5h32m（2并发估算）"
+        },
+        {
+          "slug": "ceo2-dac-w-offload",
+          "name": "ceo2-dac-w-offload",
+          "machine_id": "xeon-8375c-64c",
+          "machine_short": "8375C-64c",
+          "done": 0,
+          "effective_total": 3,
+          "remaining_count": 3,
+          "transferred_count": 0,
+          "progress_pct": 0.0,
+          "running": 1,
+          "eta_text": "预计 01-02 18:46 完 · 剩 ~2h39m（1并发估算）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3707,7 +3721,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 11:12 完 · 排队 +2h39m / 纯耗时 ~16h28m（1并发估算）"
+          "eta_text": "顺延预计 01-03 11:14 完 · 排队 +2h39m / 纯耗时 ~16h28m（1并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3720,7 +3734,7 @@
           "transferred_count": 0,
           "progress_pct": 24.1,
           "running": 0,
-          "eta_text": "顺延预计 01-03 13:35 完 · 排队 +19h07m / 纯耗时 ~2h22m（实测 0.4项/h）"
+          "eta_text": "顺延预计 01-03 13:37 完 · 排队 +19h07m / 纯耗时 ~2h22m（实测 0.4项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3790,8 +3804,8 @@
       ],
       "eta": {
         "remaining_h": 9.68,
-        "finish_cst": "01-03 01:46",
-        "text": "预计 01-03 01:46 完 · 剩 ~9h41m（1台机并行）",
+        "finish_cst": "01-03 01:48",
+        "text": "预计 01-03 01:48 完 · 剩 ~9h41m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3806,67 +3820,7 @@
           "transferred_count": 0,
           "progress_pct": 65.6,
           "running": 5,
-          "eta_text": "顺延预计 01-03 07:18 完 · 排队 +5h32m / 纯耗时 ~9h41m（实测 0.9项/h）"
-        }
-      ]
-    },
-    {
-      "family_id": "ceo2-dac-w-offload",
-      "display_name": "ceo2-dac-w-offload",
-      "slugs": [
-        "ceo2-dac-w-offload"
-      ],
-      "counts": {
-        "total": 3,
-        "done": 0,
-        "running": 1,
-        "queued": 2,
-        "todo": 0,
-        "failed": 0,
-        "paused": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 3,
-      "remaining_count": 3,
-      "has_work": true,
-      "progress_pct": 0.0,
-      "dedup_transferred_count": 0,
-      "total_active_machines": 1,
-      "total_running_jobs": 1,
-      "total_allocated_cpus": 128,
-      "active_machines": [
-        {
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "8375C-64c",
-          "running_jobs": 1,
-          "allocated_cpus": 128,
-          "done_count": 0,
-          "remaining_count": 3,
-          "transferred_out": 0,
-          "is_leased": false,
-          "eta_h": 2.65
-        }
-      ],
-      "eta": {
-        "remaining_h": 2.65,
-        "finish_cst": "01-02 18:44",
-        "text": "预计 01-02 18:44 完 · 剩 ~2h39m（1台机并行）",
-        "source": "aggregated_machines"
-      },
-      "sub_projects": [
-        {
-          "slug": "ceo2-dac-w-offload",
-          "name": "ceo2-dac-w-offload",
-          "machine_id": "xeon-8375c-64c",
-          "machine_short": "8375C-64c",
-          "done": 0,
-          "effective_total": 3,
-          "remaining_count": 3,
-          "transferred_count": 0,
-          "progress_pct": 0.0,
-          "running": 1,
-          "eta_text": "预计 01-02 18:44 完 · 剩 ~2h39m（1并发估算）"
+          "eta_text": "顺延预计 01-03 07:20 完 · 排队 +5h32m / 纯耗时 ~9h41m（实测 0.9项/h）"
         }
       ]
     },
@@ -3905,13 +3859,13 @@
           "remaining_count": 2,
           "transferred_out": 0,
           "is_leased": false,
-          "eta_h": 2.38
+          "eta_h": 2.35
         }
       ],
       "eta": {
-        "remaining_h": 2.38,
+        "remaining_h": 2.35,
         "finish_cst": "01-02 18:28",
-        "text": "预计 01-02 18:28 完 · 剩 ~2h23m（1台机并行）",
+        "text": "预计 01-02 18:28 完 · 剩 ~2h21m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3926,7 +3880,7 @@
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 1,
-          "eta_text": "首包约 01-02 16:17 · 全清约 01-02 18:28（剩 2h23m）"
+          "eta_text": "首包约 01-02 16:17 · 全清约 01-02 18:28（剩 2h21m）"
         }
       ]
     },
@@ -4258,8 +4212,8 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 674,
-      "remaining_text": "11h14m",
+      "remaining_min": 671,
+      "remaining_text": "11h11m",
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -4274,8 +4228,8 @@
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2094,
-      "remaining_text": "34h54m",
+      "remaining_min": 2092,
+      "remaining_text": "34h52m",
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
@@ -4291,8 +4245,8 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2094,
-      "remaining_text": "34h54m",
+      "remaining_min": 2092,
+      "remaining_text": "34h52m",
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
