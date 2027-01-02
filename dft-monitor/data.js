@@ -2,11 +2,11 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:45:42Z",
-  "generated_cst": "2027-01-02 13:45:42 +08:00",
+  "generated_utc": "2027-01-02T05:50:01Z",
+  "generated_cst": "2027-01-02 13:50:01 +08:00",
   "summary": {
     "total_running_jobs": 4,
-    "total_pending_jobs": 10,
+    "total_pending_jobs": 5,
     "total_remaining_tasks": 74,
     "total_failed_tasks": 11,
     "total_paused_tasks": 40
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-03 23:55",
-        "text": "全部清空预计 01-03 23:55 · 剩 ~34h10m（含实测速率）",
+        "finish_cst": "01-03 23:59",
+        "text": "全部清空预计 01-03 23:59 · 剩 ~34h10m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 814,
+        "remaining_min": 809,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -215,41 +215,33 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "YELLOW",
-      "planned_updated_latest": "2027-01-02T13:19:00+0800",
+      "planned_updated_latest": "2027-01-02T13:49:38+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T05:19:00Z",
-      "timestamp_local": "2027-01-02 13:19:00",
+      "timestamp_utc": "2027-01-02T05:49:38Z",
+      "timestamp_local": "2027-01-02 13:49:38",
       "queue": {
         "running_count": 2,
-        "pending_count": 10,
+        "pending_count": 5,
         "other_count": 0,
-        "total_count": 12,
+        "total_count": 7,
         "allocated_running_cpus": 224,
         "jobs": [
           {
-            "job_id": "1219",
-            "name": "S2v2-solpp-CO3-EF+0.3_retry",
-            "state": "RUNNING",
-            "time": "11:46",
-            "cpus": 112,
-            "nodelist_reason": "8480-RN"
-          },
-          {
-            "job_id": "1229",
-            "name": "S2v2-solpp-CO2-EF-0.3",
-            "state": "RUNNING",
-            "time": "1:14",
-            "cpus": 112,
-            "nodelist_reason": "8480-RN"
-          },
-          {
             "job_id": "1224",
             "name": "S2v2-solpp-CHO-PZC",
-            "state": "PENDING",
-            "time": "0:00",
+            "state": "RUNNING",
+            "time": "6:50",
             "cpus": 112,
-            "nodelist_reason": "(Dependency)"
+            "nodelist_reason": "8480-RN"
+          },
+          {
+            "job_id": "1233",
+            "name": "S2v2-solpp-2OH-EF-0.3",
+            "state": "RUNNING",
+            "time": "2:58",
+            "cpus": 112,
+            "nodelist_reason": "8480-RN"
           },
           {
             "job_id": "1225",
@@ -276,38 +268,6 @@ window.__DFT_HUB_DATA__ = {
             "nodelist_reason": "(Dependency)"
           },
           {
-            "job_id": "1230",
-            "name": "S2v2-solpp-CO2-EF-0.6",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 112,
-            "nodelist_reason": "(Dependency)"
-          },
-          {
-            "job_id": "1231",
-            "name": "S2v2-solpp-CO2-EF+0.3",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 112,
-            "nodelist_reason": "(Dependency)"
-          },
-          {
-            "job_id": "1232",
-            "name": "S2v2-solpp-2OH-PZC",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 112,
-            "nodelist_reason": "(Dependency)"
-          },
-          {
-            "job_id": "1233",
-            "name": "S2v2-solpp-2OH-EF-0.3",
-            "state": "PENDING",
-            "time": "0:00",
-            "cpus": 112,
-            "nodelist_reason": "(Dependency)"
-          },
-          {
             "job_id": "1234",
             "name": "S2v2-solpp-2OH-EF-0.6",
             "state": "PENDING",
@@ -328,9 +288,9 @@ window.__DFT_HUB_DATA__ = {
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 51.0,
+        "cpu_busy": 50.8,
         "load_1m": null,
-        "mem_used_gib": 41.2,
+        "mem_used_gib": 38.4,
         "mem_total_gib": 377.5,
         "mem_pct": null,
         "top_processes": []
@@ -357,9 +317,9 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 5
       },
       "eta": {
-        "remaining_h": 9.57,
-        "finish_cst": "01-02 23:19",
-        "text": "全部清空预计 01-02 23:19 · 剩 ~9h34m（含实测速率）",
+        "remaining_h": 9.6,
+        "finish_cst": "01-02 23:26",
+        "text": "全部清空预计 01-02 23:26 · 剩 ~9h36m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -379,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 814,
+        "remaining_min": 809,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -446,8 +406,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 19:10",
-        "text": "全部清空预计 01-02 19:10 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 19:14",
+        "text": "全部清空预计 01-02 19:14 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -466,7 +426,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 814,
+        "remaining_min": 809,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -546,14 +506,14 @@ window.__DFT_HUB_DATA__ = {
       "name": "pd-ito",
       "machine_id": "xeon-8480l-112c",
       "short_label": "",
-      "updated": "2027-01-02T13:19:00+0800",
+      "updated": "2027-01-02T13:49:38+0800",
       "is_empty": false,
       "has_work": true,
       "counts": {
         "total": 65,
         "done": 40,
-        "running": 4,
-        "queued": 2,
+        "running": 5,
+        "queued": 1,
         "todo": 3,
         "paused": 2,
         "failed": 10,
@@ -593,6 +553,15 @@ window.__DFT_HUB_DATA__ = {
           "desc": ""
         },
         {
+          "id": "P3-bottleneck-solpp-b3",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
           "id": "P3-bottleneck-solpp-b4",
           "status": "running",
           "bucket": "running",
@@ -603,15 +572,6 @@ window.__DFT_HUB_DATA__ = {
         },
         {
           "id": "P2-solpp-PathA-FS-retry-EFp06",
-          "status": "queued",
-          "bucket": "queued",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "P3-bottleneck-solpp-b3",
           "status": "queued",
           "bucket": "queued",
           "job_id": "",
@@ -2223,7 +2183,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-03 23:55",
+        "finish_cst": "01-03 23:59",
         "label": ""
       },
       "sub_projects": [
@@ -2281,8 +2241,8 @@ window.__DFT_HUB_DATA__ = {
       "progress_pct": 65.6,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 9.57,
-        "finish_cst": "01-02 23:19",
+        "remaining_h": 9.6,
+        "finish_cst": "01-02 23:26",
         "label": ""
       },
       "sub_projects": [
@@ -2314,7 +2274,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 17:17",
+        "finish_cst": "01-02 17:21",
         "label": ""
       },
       "sub_projects": [
@@ -2568,7 +2528,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 814,
+      "remaining_min": 809,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2583,7 +2543,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 814,
+      "remaining_min": 809,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2599,7 +2559,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 814,
+      "remaining_min": 809,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
