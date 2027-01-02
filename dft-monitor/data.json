@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-02T03:37:21Z",
-  "generated_cst": "2027-01-02 11:37:21 +08:00",
+  "generated_utc": "2027-01-02T03:39:22Z",
+  "generated_cst": "2027-01-02 11:39:22 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 13,
@@ -24,8 +24,8 @@
       "partition": "test",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T03:09:15Z",
-      "timestamp_local": "2027-01-02 11:09:15",
+      "timestamp_utc": "2027-01-02T03:39:07Z",
+      "timestamp_local": "2027-01-02 11:39:07",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -34,18 +34,18 @@
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5350",
-            "name": "P2A_PdIn_C2_P_V36_Q_W",
+            "job_id": "5353",
+            "name": "P2A_PdCo_A_Q_V36_Q_CH",
             "state": "RUNNING",
-            "time": "37:21",
+            "time": "30:39",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5353",
-            "name": "P2A_PdCo_A_Q_V36_Q_CH",
+            "job_id": "5354",
+            "name": "P2A_PdIn_C2_P_V36_Q_W",
             "state": "RUNNING",
-            "time": "0:48",
+            "time": "22:37",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -54,20 +54,20 @@
         "squeue_error": ""
       },
       "system": {
-        "uptime": "38 days, 13:10",
+        "uptime": "38 days, 13:40",
         "load_avg": [
-          89.01,
-          93.07,
-          94.46
+          96.3,
+          96.57,
+          95.94
         ],
-        "cpu_us": 49.6,
-        "cpu_sy": 0.5,
+        "cpu_us": 49.4,
+        "cpu_sy": 0.8,
         "cpu_id": 49.5,
-        "cpu_busy": 50.1,
+        "cpu_busy": 50.2,
         "mem_total_gib": 188.3,
-        "mem_used_gib": 19.3,
-        "mem_avail_gib": 161.9,
-        "mem_used_pct": 10.2,
+        "mem_used_gib": 20.1,
+        "mem_avail_gib": 162.1,
+        "mem_used_pct": 10.7,
         "running_tasks": 97,
         "top_processes": []
       },
@@ -75,14 +75,14 @@
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "327G",
+        "avail": "326G",
         "use_pct": 93,
         "mount": "/home"
       },
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 38
+        "processed_total": 39
       },
       "project_summary": {
         "active_project_count": 2,
@@ -93,7 +93,7 @@
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘占用 93%（剩余 327G）"
+          "msg": "磁盘占用 93%（剩余 326G）"
         }
       ],
       "lease": {
@@ -114,13 +114,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 942,
-        "remaining_text": "15h42m"
+        "remaining_min": 940,
+        "remaining_text": "15h40m"
       },
       "eta": {
-        "remaining_h": 35.27,
-        "finish_cst": "01-03 22:53",
-        "text": "全部清空预计 01-03 22:53 · 剩 ~35h16m（含实测速率）",
+        "remaining_h": 34.93,
+        "finish_cst": "01-03 22:35",
+        "text": "全部清空预计 01-03 22:35 · 剩 ~34h56m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -390,13 +390,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 942,
-        "remaining_text": "15h42m"
+        "remaining_min": 940,
+        "remaining_text": "15h40m"
       },
       "eta": {
         "remaining_h": 8.47,
-        "finish_cst": "01-02 20:05",
-        "text": "全部清空预计 01-02 20:05 · 剩 ~8h28m（含实测速率）",
+        "finish_cst": "01-02 20:07",
+        "text": "全部清空预计 01-02 20:07 · 剩 ~8h28m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -512,13 +512,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 942,
-        "remaining_text": "15h42m"
+        "remaining_min": 940,
+        "remaining_text": "15h40m"
       },
       "eta": {
         "remaining_h": 44.96,
-        "finish_cst": "01-04 08:34",
-        "text": "全部清空预计 01-04 08:34 · 剩 ~44h58m（含实测速率）",
+        "finish_cst": "01-04 08:36",
+        "text": "全部清空预计 01-04 08:36 · 剩 ~44h58m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -584,6 +584,368 @@
     }
   ],
   "projects": [
+    {
+      "slug": "ceo2-dac-phase2a",
+      "name": "CeO2-dac-Phase2A",
+      "machine_id": "epyc-9654-96c",
+      "machine_short": "9654-503",
+      "updated": "2027-01-02T11:16:28+0800",
+      "note": "",
+      "counts": {
+        "total": 111,
+        "done": 90,
+        "running": 2,
+        "queued": 0,
+        "todo": 19,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "effective_total": 111,
+      "remaining_count": 21,
+      "progress_pct": 81.1,
+      "has_work": true,
+      "is_empty": false,
+      "handoff_updated": "",
+      "handoff_excerpt": "",
+      "remaining_tasks": [
+        {
+          "id": "PdIn_C2_P_V36_Q_W",
+          "name": "PdIn_C2_P_V36_Q_W",
+          "status": "running",
+          "bucket": "running",
+          "job": "5354",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 75,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdCo_A_Q_V36_Q_CH",
+          "name": "PdCo_A_Q_V36_Q_CH",
+          "status": "running",
+          "bucket": "running",
+          "job": "5353",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 77,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdCo_A_Q_V36_Q_W",
+          "name": "PdCo_A_Q_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 78,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdFe_V36_Q_H",
+          "name": "PdFe_V36_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 79,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdFe_V36_Q_CH",
+          "name": "PdFe_V36_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 80,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdFe_V36_Q_W",
+          "name": "PdFe_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 81,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_H",
+          "name": "PdNb_D1_Q_V36_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 82,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_CH",
+          "name": "PdNb_D1_Q_V36_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 83,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdNb_D1_Q_V36_Q_W",
+          "name": "PdNb_D1_Q_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 84,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_H",
+          "name": "PdPt_C2_P_V20_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 85,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_CH",
+          "name": "PdPt_C2_P_V20_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 86,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdPt_C2_P_V20_Q_W",
+          "name": "PdPt_C2_P_V20_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 87,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_H",
+          "name": "PdRh_G_Q_V36_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 88,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_CH",
+          "name": "PdRh_G_Q_V36_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 89,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdRh_G_Q_V36_Q_W",
+          "name": "PdRh_G_Q_V36_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 90,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdMn_long_Q_H",
+          "name": "PdMn_long_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 91,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdMn_long_Q_CH",
+          "name": "PdMn_long_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 92,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "PdMn_long_Q_W",
+          "name": "PdMn_long_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 93,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "Pd1_A_Q_H",
+          "name": "Pd1_A_Q_H",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 94,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "Pd1_A_Q_CH",
+          "name": "Pd1_A_Q_CH",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 95,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        },
+        {
+          "id": "Pd1_A_Q_W",
+          "name": "Pd1_A_Q_W",
+          "status": "ready",
+          "bucket": "todo",
+          "job": "",
+          "batch": "Phase2A_CH_H_W",
+          "dir": "",
+          "desc": "Phase2A_CH_H_W",
+          "order": 96,
+          "progress_pct": null,
+          "eta_remaining_h": null,
+          "eta_finish_cst": "",
+          "eta_text": ""
+        }
+      ],
+      "transferred_tasks": [],
+      "dedup_transferred_count": 0,
+      "family_id": "ceo2-dac",
+      "family_name": "CeO2-DAC",
+      "live_job_ids": [
+        "5353",
+        "5354"
+      ],
+      "live_in_queue": true,
+      "eta": {
+        "remaining_h": 9.05,
+        "own_remaining_h": 9.05,
+        "queued_after_h": 0.0,
+        "finish_cst": "01-02 20:42",
+        "rate_tph": 2.21,
+        "tag": "实测 2.2项/h",
+        "text": "预计 01-02 20:42 完 · 剩 ~9h03m（实测 2.2项/h）",
+        "source": "git_measured"
+      }
+    },
     {
       "slug": "pd-ito",
       "name": "Pd-ITO",
@@ -919,372 +1281,10 @@
         "remaining_h": 8.47,
         "own_remaining_h": 8.47,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 20:05",
+        "finish_cst": "01-02 20:07",
         "rate_tph": 0.93,
         "tag": "实测 0.9项/h",
-        "text": "预计 01-02 20:05 完 · 剩 ~8h28m（实测 0.9项/h）",
-        "source": "git_measured"
-      }
-    },
-    {
-      "slug": "ceo2-dac-phase2a",
-      "name": "CeO2-dac-Phase2A",
-      "machine_id": "epyc-9654-96c",
-      "machine_short": "9654-503",
-      "updated": "2027-01-02T11:09:15+0800",
-      "note": "",
-      "counts": {
-        "total": 111,
-        "done": 90,
-        "running": 2,
-        "queued": 0,
-        "todo": 19,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 111,
-      "remaining_count": 21,
-      "progress_pct": 81.1,
-      "has_work": true,
-      "is_empty": false,
-      "handoff_updated": "",
-      "handoff_excerpt": "",
-      "remaining_tasks": [
-        {
-          "id": "PdIn_C2_P_V36_Q_W",
-          "name": "PdIn_C2_P_V36_Q_W",
-          "status": "running",
-          "bucket": "running",
-          "job": "5350",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 75,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdCo_A_Q_V36_Q_CH",
-          "name": "PdCo_A_Q_V36_Q_CH",
-          "status": "running",
-          "bucket": "running",
-          "job": "5353",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 77,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdCo_A_Q_V36_Q_W",
-          "name": "PdCo_A_Q_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 78,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdFe_V36_Q_H",
-          "name": "PdFe_V36_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 79,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdFe_V36_Q_CH",
-          "name": "PdFe_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 80,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdFe_V36_Q_W",
-          "name": "PdFe_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 81,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_H",
-          "name": "PdNb_D1_Q_V36_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 82,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_CH",
-          "name": "PdNb_D1_Q_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 83,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdNb_D1_Q_V36_Q_W",
-          "name": "PdNb_D1_Q_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 84,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_H",
-          "name": "PdPt_C2_P_V20_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 85,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_CH",
-          "name": "PdPt_C2_P_V20_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 86,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdPt_C2_P_V20_Q_W",
-          "name": "PdPt_C2_P_V20_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 87,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_H",
-          "name": "PdRh_G_Q_V36_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 88,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_CH",
-          "name": "PdRh_G_Q_V36_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 89,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdRh_G_Q_V36_Q_W",
-          "name": "PdRh_G_Q_V36_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 90,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdMn_long_Q_H",
-          "name": "PdMn_long_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 91,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdMn_long_Q_CH",
-          "name": "PdMn_long_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 92,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "PdMn_long_Q_W",
-          "name": "PdMn_long_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 93,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "Pd1_A_Q_H",
-          "name": "Pd1_A_Q_H",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 94,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "Pd1_A_Q_CH",
-          "name": "Pd1_A_Q_CH",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 95,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        },
-        {
-          "id": "Pd1_A_Q_W",
-          "name": "Pd1_A_Q_W",
-          "status": "ready",
-          "bucket": "todo",
-          "job": "",
-          "batch": "Phase2A_CH_H_W",
-          "dir": "",
-          "desc": "Phase2A_CH_H_W",
-          "order": 96,
-          "progress_pct": null,
-          "eta_remaining_h": null,
-          "eta_finish_cst": "",
-          "eta_text": ""
-        }
-      ],
-      "transferred_tasks": [],
-      "dedup_transferred_count": 0,
-      "family_id": "ceo2-dac",
-      "family_name": "CeO2-DAC",
-      "live_job_ids": [
-        "5350",
-        "5353"
-      ],
-      "live_in_queue": true,
-      "eta": {
-        "remaining_h": 9.39,
-        "own_remaining_h": 9.39,
-        "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:00",
-        "rate_tph": 2.16,
-        "tag": "实测 2.2项/h",
-        "text": "预计 01-02 21:00 完 · 剩 ~9h23m（实测 2.2项/h）",
+        "text": "预计 01-02 20:07 完 · 剩 ~8h28m（实测 0.9项/h）",
         "source": "git_measured"
       }
     },
@@ -2192,13 +2192,13 @@
       "live_job_ids": [],
       "live_in_queue": false,
       "eta": {
-        "remaining_h": 35.27,
+        "remaining_h": 34.93,
         "own_remaining_h": 25.88,
-        "queued_after_h": 9.39,
-        "finish_cst": "01-03 22:53",
+        "queued_after_h": 9.05,
+        "finish_cst": "01-03 22:35",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-03 22:53 完 · 排队 +9h23m / 纯耗时 ~25h53m（2并发估算）",
+        "text": "顺延预计 01-03 22:35 完 · 排队 +9h03m / 纯耗时 ~25h53m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2649,10 +2649,10 @@
         "remaining_h": 41.43,
         "own_remaining_h": 41.43,
         "queued_after_h": 0.0,
-        "finish_cst": "01-04 05:03",
+        "finish_cst": "01-04 05:05",
         "rate_tph": 0.53,
         "tag": "实测 0.5项/h",
-        "text": "预计 01-04 05:03 完 · 剩 ~41h26m（实测 0.5项/h）",
+        "text": "预计 01-04 05:05 完 · 剩 ~41h26m（实测 0.5项/h）",
         "source": "git_measured"
       }
     },
@@ -2738,10 +2738,10 @@
         "remaining_h": 44.96,
         "own_remaining_h": 3.53,
         "queued_after_h": 41.43,
-        "finish_cst": "01-04 08:34",
+        "finish_cst": "01-04 08:36",
         "rate_tph": 0.85,
         "tag": "1并发估算",
-        "text": "顺延预计 01-04 08:34 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）",
+        "text": "顺延预计 01-04 08:36 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -3228,7 +3228,7 @@
           "remaining_count": 65,
           "transferred_out": 0,
           "is_leased": true,
-          "eta_h": 35.27
+          "eta_h": 34.93
         },
         {
           "machine_id": "xeon-8375c-64c",
@@ -3244,8 +3244,8 @@
       ],
       "eta": {
         "remaining_h": 41.43,
-        "finish_cst": "01-04 05:03",
-        "text": "预计 01-04 05:03 完 · 剩 ~41h26m（2台机并行）",
+        "finish_cst": "01-04 05:05",
+        "text": "预计 01-04 05:05 完 · 剩 ~41h26m（2台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3260,7 +3260,7 @@
           "transferred_count": 0,
           "progress_pct": 81.1,
           "running": 2,
-          "eta_text": "预计 01-02 21:00 完 · 剩 ~9h23m（实测 2.2项/h）"
+          "eta_text": "预计 01-02 20:42 完 · 剩 ~9h03m（实测 2.2项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3273,7 +3273,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-03 22:53 完 · 排队 +9h23m / 纯耗时 ~25h53m（2并发估算）"
+          "eta_text": "顺延预计 01-03 22:35 完 · 排队 +9h03m / 纯耗时 ~25h53m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3286,7 +3286,7 @@
           "transferred_count": 0,
           "progress_pct": 24.1,
           "running": 0,
-          "eta_text": "预计 01-04 05:03 完 · 剩 ~41h26m（实测 0.5项/h）"
+          "eta_text": "预计 01-04 05:05 完 · 剩 ~41h26m（实测 0.5项/h）"
         },
         {
           "slug": "ceo2-dac",
@@ -3344,8 +3344,8 @@
       ],
       "eta": {
         "remaining_h": 8.47,
-        "finish_cst": "01-02 20:05",
-        "text": "预计 01-02 20:05 完 · 剩 ~8h28m（1台机并行）",
+        "finish_cst": "01-02 20:07",
+        "text": "预计 01-02 20:07 完 · 剩 ~8h28m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3360,7 +3360,7 @@
           "transferred_count": 0,
           "progress_pct": 67.8,
           "running": 2,
-          "eta_text": "预计 01-02 20:05 完 · 剩 ~8h28m（实测 0.9项/h）"
+          "eta_text": "预计 01-02 20:07 完 · 剩 ~8h28m（实测 0.9项/h）"
         }
       ]
     },
@@ -3405,8 +3405,8 @@
       ],
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 15:09",
-        "text": "预计 01-02 15:09 完 · 剩 ~3h32m（1台机并行）",
+        "finish_cst": "01-02 15:11",
+        "text": "预计 01-02 15:11 完 · 剩 ~3h32m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3421,7 +3421,7 @@
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 1,
-          "eta_text": "顺延预计 01-04 08:34 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）"
+          "eta_text": "顺延预计 01-04 08:36 完 · 排队 +41h26m / 纯耗时 ~3h32m（1并发估算）"
         }
       ]
     },
@@ -3818,8 +3818,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 942,
-      "remaining_text": "15h42m"
+      "remaining_min": 940,
+      "remaining_text": "15h40m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3839,8 +3839,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 942,
-      "remaining_text": "15h42m"
+      "remaining_min": 940,
+      "remaining_text": "15h40m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3861,8 +3861,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 942,
-      "remaining_text": "15h42m"
+      "remaining_min": 940,
+      "remaining_text": "15h40m"
     }
   ],
   "public_sanitized": true
