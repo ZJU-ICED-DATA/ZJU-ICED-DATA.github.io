@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:38:49Z",
-  "generated_cst": "2027-01-02 13:38:49 +08:00",
+  "generated_utc": "2027-01-02T05:39:52Z",
+  "generated_cst": "2027-01-02 13:39:52 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 10,
@@ -28,10 +28,10 @@ window.__DFT_HUB_DATA__ = {
       "quarantined": false,
       "disk_state": "RED",
       "planned_updated_latest": "2027-01-02T13:09:34+0800",
-      "heartbeat_planned_skew_min": 0.0,
+      "heartbeat_planned_skew_min": 30.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T05:09:34Z",
-      "timestamp_local": "2027-01-02 13:09:34",
+      "timestamp_utc": "2027-01-02T05:39:35Z",
+      "timestamp_local": "2027-01-02 13:39:35",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -43,7 +43,7 @@ window.__DFT_HUB_DATA__ = {
             "job_id": "5360",
             "name": "P2A_PdFe_V36_Q_CH",
             "state": "RUNNING",
-            "time": "8:55",
+            "time": "38:55",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
@@ -51,7 +51,7 @@ window.__DFT_HUB_DATA__ = {
             "job_id": "5362",
             "name": "P2A_PdFe_V36_Q_W",
             "state": "RUNNING",
-            "time": "1:54",
+            "time": "31:54",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -62,7 +62,7 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 50.1,
         "load_1m": null,
-        "mem_used_gib": 19.9,
+        "mem_used_gib": 20.1,
         "mem_total_gib": 188.3,
         "mem_pct": null,
         "top_processes": []
@@ -71,8 +71,8 @@ window.__DFT_HUB_DATA__ = {
         "filesystem": "",
         "size": "4.1T",
         "used": "3.8T",
-        "avail": "321G",
-        "free_gb": 321.0,
+        "avail": "320G",
+        "free_gb": 320.0,
         "use_pct": 93,
         "disk_state": "RED",
         "mount": "home"
@@ -89,15 +89,15 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 15
       },
       "eta": {
-        "remaining_h": 34.66,
-        "finish_cst": "01-04 00:18",
-        "text": "全部清空预计 01-04 00:18 · 剩 ~34h40m（含实测速率）",
+        "remaining_h": 34.16,
+        "finish_cst": "01-03 23:49",
+        "text": "全部清空预计 01-03 23:49 · 剩 ~34h10m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
         {
           "level": "critical",
-          "msg": "磁盘红灯 93%（剩余 321G）"
+          "msg": "磁盘红灯 93%（剩余 320G）"
         }
       ],
       "lease": {
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 820,
+        "remaining_min": 819,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -358,8 +358,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.57,
-        "finish_cst": "01-02 23:13",
-        "text": "全部清空预计 01-02 23:13 · 剩 ~9h34m（含实测速率）",
+        "finish_cst": "01-02 23:14",
+        "text": "全部清空预计 01-02 23:14 · 剩 ~9h34m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -379,7 +379,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 820,
+        "remaining_min": 819,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -446,8 +446,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 19:03",
-        "text": "全部清空预计 01-02 19:03 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 19:04",
+        "text": "全部清空预计 01-02 19:04 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -466,7 +466,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 820,
+        "remaining_min": 819,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -2222,8 +2222,8 @@ window.__DFT_HUB_DATA__ = {
       "progress_pct": 52.4,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 34.66,
-        "finish_cst": "01-04 00:18",
+        "remaining_h": 34.16,
+        "finish_cst": "01-03 23:49",
         "label": ""
       },
       "sub_projects": [
@@ -2282,7 +2282,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.57,
-        "finish_cst": "01-02 23:13",
+        "finish_cst": "01-02 23:14",
         "label": ""
       },
       "sub_projects": [
@@ -2314,7 +2314,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 17:10",
+        "finish_cst": "01-02 17:11",
         "label": ""
       },
       "sub_projects": [
@@ -2568,7 +2568,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 820,
+      "remaining_min": 819,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2583,7 +2583,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 820,
+      "remaining_min": 819,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2599,7 +2599,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 820,
+      "remaining_min": 819,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
