@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T05:16:56Z",
-  "generated_cst": "2027-01-02 13:16:56 +08:00",
+  "generated_utc": "2027-01-02T05:18:46Z",
+  "generated_cst": "2027-01-02 13:18:46 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 8,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.66,
-        "finish_cst": "01-03 23:56",
-        "text": "全部清空预计 01-03 23:56 · 剩 ~34h40m（含实测速率）",
+        "finish_cst": "01-03 23:58",
+        "text": "全部清空预计 01-03 23:58 · 剩 ~34h40m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 842,
+        "remaining_min": 840,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:46",
-        "text": "全部清空预计 01-02 21:46 · 剩 ~8h30m（含实测速率）",
+        "finish_cst": "01-02 21:48",
+        "text": "全部清空预计 01-02 21:48 · 剩 ~8h30m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 842,
+        "remaining_min": 840,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -439,8 +439,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 5.41,
-        "finish_cst": "01-02 18:41",
-        "text": "全部清空预计 01-02 18:41 · 剩 ~5h25m（含实测速率）",
+        "finish_cst": "01-02 18:43",
+        "text": "全部清空预计 01-02 18:43 · 剩 ~5h25m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -454,7 +454,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 842,
+        "remaining_min": 840,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -2202,7 +2202,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.66,
-        "finish_cst": "01-03 23:56",
+        "finish_cst": "01-03 23:58",
         "label": ""
       },
       "sub_projects": [
@@ -2261,7 +2261,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 8.5,
-        "finish_cst": "01-02 21:46",
+        "finish_cst": "01-02 21:48",
         "label": ""
       },
       "sub_projects": [
@@ -2293,7 +2293,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 3.53,
-        "finish_cst": "01-02 16:48",
+        "finish_cst": "01-02 16:50",
         "label": ""
       },
       "sub_projects": [
@@ -2547,7 +2547,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 842,
+      "remaining_min": 840,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2562,7 +2562,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 842,
+      "remaining_min": 840,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2578,7 +2578,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 842,
+      "remaining_min": 840,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
