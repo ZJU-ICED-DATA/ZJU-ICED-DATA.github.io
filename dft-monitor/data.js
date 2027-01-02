@@ -2,13 +2,13 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:00:40Z",
-  "generated_cst": "2027-01-02 14:00:40 +08:00",
+  "generated_utc": "2027-01-02T06:04:08Z",
+  "generated_cst": "2027-01-02 14:04:08 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 5,
-    "total_remaining_tasks": 74,
-    "total_failed_tasks": 11,
+    "total_remaining_tasks": 70,
+    "total_failed_tasks": 15,
     "total_paused_tasks": 40
   },
   "machines": [
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-04 00:10",
-        "text": "全部清空预计 01-04 00:10 · 剩 ~34h10m（含实测速率）",
+        "finish_cst": "01-04 00:13",
+        "text": "全部清空预计 01-04 00:13 · 剩 ~34h10m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 799,
+        "remaining_min": 795,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:36",
-        "text": "全部清空预计 01-02 23:36 · 剩 ~9h36m（含实测速率）",
+        "finish_cst": "01-02 23:40",
+        "text": "全部清空预计 01-02 23:40 · 剩 ~9h36m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 799,
+        "remaining_min": 795,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -363,8 +363,8 @@ window.__DFT_HUB_DATA__ = {
       "planned_updated_latest": "",
       "heartbeat_planned_skew_min": null,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T05:53:25Z",
-      "timestamp_local": "2027-01-02 13:53:25",
+      "timestamp_utc": "2027-01-02T06:04:44Z",
+      "timestamp_local": "2027-01-02 14:04:44",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -376,7 +376,7 @@ window.__DFT_HUB_DATA__ = {
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 0.4,
+        "cpu_busy": 0.3,
         "load_1m": null,
         "mem_used_gib": 9.8,
         "mem_total_gib": 251.4,
@@ -396,26 +396,16 @@ window.__DFT_HUB_DATA__ = {
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 11
+        "processed_total": 12
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 4,
-        "total_failed": 1,
+        "total_remaining": 0,
+        "total_failed": 5,
         "total_paused": 20
       },
-      "eta": {
-        "remaining_h": 5.41,
-        "finish_cst": "01-02 19:25",
-        "text": "全部清空预计 01-02 19:25 · 剩 ~5h25m（含实测速率）",
-        "source": "git_measured"
-      },
-      "alerts": [
-        {
-          "level": "warn",
-          "msg": "当前无 RUNNING 作业，但仍有 4 项剩余任务"
-        }
-      ],
+      "eta": null,
+      "alerts": [],
       "lease": {
         "machine_id": "xeon-8375c-64c",
         "target_project": "ceo2-dac",
@@ -426,7 +416,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 799,
+        "remaining_min": 795,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -1518,62 +1508,6 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
-      "slug": "ceo2-dac-w-offload",
-      "name": "ceo2-dac-w-offload",
-      "machine_id": "xeon-8375c-64c",
-      "short_label": "",
-      "updated": "",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 3,
-        "done": 0,
-        "running": 1,
-        "queued": 2,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 3,
-      "progress_pct": 0.0,
-      "remaining_tasks": [
-        {
-          "id": "W_Zn_M2_R",
-          "status": "running",
-          "bucket": "running",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "W_Zn_D1_R",
-          "status": "queued",
-          "bucket": "queued",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "W_Zn_D2_R",
-          "status": "queued",
-          "bucket": "queued",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
       "slug": "ceo2-dac-levela",
       "name": "ceo2-dac-levela",
       "machine_id": "xeon-8375c-64c",
@@ -1585,30 +1519,30 @@ window.__DFT_HUB_DATA__ = {
         "total": 29,
         "done": 7,
         "running": 0,
-        "queued": 1,
+        "queued": 0,
         "todo": 0,
         "paused": 20,
-        "failed": 1,
+        "failed": 2,
         "transferred": 0,
         "cancelled": 0
       },
       "total": 0,
       "done": 0,
-      "remaining_count": 1,
+      "remaining_count": 0,
       "progress_pct": 24.1,
       "remaining_tasks": [
         {
-          "id": "CuZn_12_mag3_relax",
-          "status": "queued",
-          "bucket": "queued",
+          "id": "CuZn_12",
+          "status": "red_blocked",
+          "bucket": "failed",
           "job_id": "",
           "batch": "",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "CuZn_12",
-          "status": "red_blocked",
+          "id": "CuZn_12_mag3_relax",
+          "status": "blocked_by_red",
           "bucket": "failed",
           "job_id": "",
           "batch": "",
@@ -1790,6 +1724,62 @@ window.__DFT_HUB_DATA__ = {
           "id": "CuZn_14",
           "status": "pending_dependency",
           "bucket": "paused",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
+      "slug": "ceo2-dac-w-offload",
+      "name": "ceo2-dac-w-offload",
+      "machine_id": "xeon-8375c-64c",
+      "short_label": "",
+      "updated": "",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 3,
+        "done": 0,
+        "running": 0,
+        "queued": 0,
+        "todo": 0,
+        "paused": 0,
+        "failed": 3,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 0,
+      "progress_pct": 0.0,
+      "remaining_tasks": [
+        {
+          "id": "W_Zn_M2_R",
+          "status": "red_blocked",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "W_Zn_D1_R",
+          "status": "blocked_by_red",
+          "bucket": "failed",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "W_Zn_D2_R",
+          "status": "blocked_by_red",
+          "bucket": "failed",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -2183,7 +2173,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.16,
-        "finish_cst": "01-04 00:10",
+        "finish_cst": "01-04 00:13",
         "label": ""
       },
       "sub_projects": [
@@ -2206,15 +2196,6 @@ window.__DFT_HUB_DATA__ = {
           "progress_pct": 0.0
         },
         {
-          "slug": "ceo2-dac-levela",
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "",
-          "remaining_count": 1,
-          "done": 7,
-          "total": 0,
-          "progress_pct": 24.1
-        },
-        {
           "slug": "ceo2-dac",
           "machine_id": "epyc-9654-96c-2",
           "short_label": "",
@@ -2222,6 +2203,15 @@ window.__DFT_HUB_DATA__ = {
           "done": 8,
           "total": 0,
           "progress_pct": 100.0
+        },
+        {
+          "slug": "ceo2-dac-levela",
+          "machine_id": "xeon-8375c-64c",
+          "short_label": "",
+          "remaining_count": 0,
+          "done": 7,
+          "total": 0,
+          "progress_pct": 24.1
         }
       ]
     },
@@ -2242,7 +2232,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:36",
+        "finish_cst": "01-02 23:40",
         "label": ""
       },
       "sub_projects": [
@@ -2254,38 +2244,6 @@ window.__DFT_HUB_DATA__ = {
           "done": 40,
           "total": 0,
           "progress_pct": 65.6
-        }
-      ]
-    },
-    {
-      "family_id": "ceo2-dac-w-offload",
-      "display_name": "ceo2-dac-w-offload",
-      "machines": [],
-      "machine_labels": [],
-      "machine_count": 0,
-      "running_jobs": 0,
-      "allocated_cpus": 0,
-      "total": 0,
-      "done": 0,
-      "remaining": 0,
-      "failed": 0,
-      "paused": 0,
-      "progress_pct": 0.0,
-      "dedup_transferred_count": 0,
-      "eta": {
-        "remaining_h": 3.53,
-        "finish_cst": "01-02 17:32",
-        "label": ""
-      },
-      "sub_projects": [
-        {
-          "slug": "ceo2-dac-w-offload",
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "",
-          "remaining_count": 3,
-          "done": 0,
-          "total": 0,
-          "progress_pct": 0.0
         }
       ]
     },
@@ -2314,6 +2272,34 @@ window.__DFT_HUB_DATA__ = {
           "done": 13,
           "total": 0,
           "progress_pct": 81.2
+        }
+      ]
+    },
+    {
+      "family_id": "ceo2-dac-w-offload",
+      "display_name": "ceo2-dac-w-offload",
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
+      "progress_pct": 0.0,
+      "dedup_transferred_count": 0,
+      "eta": null,
+      "sub_projects": [
+        {
+          "slug": "ceo2-dac-w-offload",
+          "machine_id": "xeon-8375c-64c",
+          "short_label": "",
+          "remaining_count": 0,
+          "done": 0,
+          "total": 0,
+          "progress_pct": 0.0
         }
       ]
     },
@@ -2528,7 +2514,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 799,
+      "remaining_min": 795,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2543,7 +2529,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 799,
+      "remaining_min": 795,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2559,7 +2545,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 799,
+      "remaining_min": 795,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
