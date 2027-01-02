@@ -1,7 +1,7 @@
 {
   "schema": "dft-hub-dashboard-v1",
-  "generated_utc": "2027-01-02T01:16:27Z",
-  "generated_cst": "2027-01-02 09:16:27 +08:00",
+  "generated_utc": "2027-01-02T01:17:51Z",
+  "generated_cst": "2027-01-02 09:17:51 +08:00",
   "summary": {
     "total_running_jobs": 3,
     "total_pending_jobs": 0,
@@ -114,13 +114,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1083,
-        "remaining_text": "18h03m"
+        "remaining_min": 1081,
+        "remaining_text": "18h01m"
       },
       "eta": {
         "remaining_h": 49.96,
-        "finish_cst": "01-04 11:14",
-        "text": "全部清空预计 01-04 11:14 · 剩 ~2.1天（含实测速率）",
+        "finish_cst": "01-04 11:15",
+        "text": "全部清空预计 01-04 11:15 · 剩 ~2.1天（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -203,8 +203,8 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1083,
-        "remaining_text": "18h03m"
+        "remaining_min": 1081,
+        "remaining_text": "18h01m"
       },
       "eta": null
     },
@@ -219,8 +219,8 @@
       "partition": "master",
       "max_concurrent_jobs": 2,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T00:47:36Z",
-      "timestamp_local": "2027-01-02 08:47:36",
+      "timestamp_utc": "2027-01-02T01:17:35Z",
+      "timestamp_local": "2027-01-02 09:17:35",
       "queue": {
         "running_count": 1,
         "pending_count": 0,
@@ -232,7 +232,7 @@
             "job_id": "1184",
             "name": "P1-TS-Dimer-R2",
             "state": "RUNNING",
-            "time": "8:28:18",
+            "time": "8:58:17",
             "cpus": 112,
             "nodelist_reason": "8480-RN"
           }
@@ -241,28 +241,28 @@
         "squeue_error": ""
       },
       "system": {
-        "uptime": "28 days, 20:04",
+        "uptime": "28 days, 20:34",
         "load_avg": [
-          56.42,
-          56.31,
-          56.28
+          56.39,
+          56.45,
+          56.39
         ],
-        "cpu_us": 24.5,
-        "cpu_sy": 1.2,
+        "cpu_us": 24.9,
+        "cpu_sy": 0.7,
         "cpu_id": 74.4,
-        "cpu_busy": 25.7,
+        "cpu_busy": 25.6,
         "mem_total_gib": 377.5,
-        "mem_used_gib": 29.3,
-        "mem_avail_gib": 342.8,
-        "mem_used_pct": 7.8,
-        "running_tasks": 58,
+        "mem_used_gib": 28.8,
+        "mem_avail_gib": 343.2,
+        "mem_used_pct": 7.6,
+        "running_tasks": 57,
         "top_processes": []
       },
       "disk": {
         "filesystem": "",
         "size": "916G",
         "used": "758G",
-        "avail": "112G",
+        "avail": "111G",
         "use_pct": 88,
         "mount": "/"
       },
@@ -280,7 +280,7 @@
       "alerts": [
         {
           "level": "warn",
-          "msg": "磁盘占用 88%（剩余 112G）"
+          "msg": "磁盘占用 88%（剩余 111G）"
         }
       ],
       "lease": {
@@ -302,13 +302,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1083,
-        "remaining_text": "18h03m"
+        "remaining_min": 1081,
+        "remaining_text": "18h01m"
       },
       "eta": {
         "remaining_h": 4.83,
-        "finish_cst": "01-02 14:06",
-        "text": "全部清空预计 01-02 14:06 · 剩 ~4h50m（含实测速率）",
+        "finish_cst": "01-02 14:07",
+        "text": "全部清空预计 01-02 14:07 · 剩 ~4h50m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -396,13 +396,13 @@
         "revoke_reason": "",
         "claims": [],
         "effective_status": "active",
-        "remaining_min": 1083,
-        "remaining_text": "18h03m"
+        "remaining_min": 1081,
+        "remaining_text": "18h01m"
       },
       "eta": {
         "remaining_h": 11.62,
-        "finish_cst": "01-02 20:53",
-        "text": "全部清空预计 01-02 20:53 · 剩 ~11h37m（含实测速率）",
+        "finish_cst": "01-02 20:55",
+        "text": "全部清空预计 01-02 20:55 · 剩 ~11h37m（含实测速率）",
         "source": "git_measured"
       }
     },
@@ -898,10 +898,10 @@
         "remaining_h": 17.02,
         "own_remaining_h": 17.02,
         "queued_after_h": 0.0,
-        "finish_cst": "01-03 02:17",
+        "finish_cst": "01-03 02:19",
         "rate_tph": 1.51,
         "tag": "实测 1.5项/h",
-        "text": "预计 01-03 02:17 完 · 剩 ~17h01m（实测 1.5项/h）",
+        "text": "预计 01-03 02:19 完 · 剩 ~17h01m（实测 1.5项/h）",
         "source": "git_measured"
       }
     },
@@ -1184,10 +1184,10 @@
         "remaining_h": 4.83,
         "own_remaining_h": 4.83,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 14:06",
+        "finish_cst": "01-02 14:07",
         "rate_tph": 1.09,
         "tag": "实测 1.1项/h",
-        "text": "预计 01-02 14:06 完 · 剩 ~4h50m（实测 1.1项/h）",
+        "text": "预计 01-02 14:07 完 · 剩 ~4h50m（实测 1.1项/h）",
         "source": "git_measured"
       }
     },
@@ -2079,10 +2079,10 @@
         "remaining_h": 49.96,
         "own_remaining_h": 32.94,
         "queued_after_h": 17.02,
-        "finish_cst": "01-04 11:14",
+        "finish_cst": "01-04 11:15",
         "rate_tph": 1.7,
         "tag": "2并发估算",
-        "text": "顺延预计 01-04 11:14 完 · 排队 +17h01m / 纯耗时 ~32h56m（2并发估算）",
+        "text": "顺延预计 01-04 11:15 完 · 排队 +17h01m / 纯耗时 ~32h56m（2并发估算）",
         "source": "lane_estimate"
       }
     },
@@ -2563,10 +2563,10 @@
         "remaining_h": 11.62,
         "own_remaining_h": 11.62,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 20:53",
+        "finish_cst": "01-02 20:55",
         "rate_tph": 2.07,
         "tag": "实测 2.1项/h",
-        "text": "预计 01-02 20:53 完 · 剩 ~11h37m（实测 2.1项/h）",
+        "text": "预计 01-02 20:55 完 · 剩 ~11h37m（实测 2.1项/h）",
         "source": "git_measured"
       }
     },
@@ -3069,8 +3069,8 @@
       ],
       "eta": {
         "remaining_h": 49.96,
-        "finish_cst": "01-04 11:14",
-        "text": "预计 01-04 11:14 完 · 剩 ~2.1天（2台机并行）",
+        "finish_cst": "01-04 11:15",
+        "text": "预计 01-04 11:15 完 · 剩 ~2.1天（2台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3085,7 +3085,7 @@
           "transferred_count": 0,
           "progress_pct": 76.6,
           "running": 2,
-          "eta_text": "预计 01-03 02:17 完 · 剩 ~17h01m（实测 1.5项/h）"
+          "eta_text": "预计 01-03 02:19 完 · 剩 ~17h01m（实测 1.5项/h）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3098,7 +3098,7 @@
           "transferred_count": 0,
           "progress_pct": 14.3,
           "running": 2,
-          "eta_text": "预计 01-02 20:53 完 · 剩 ~11h37m（实测 2.1项/h）"
+          "eta_text": "预计 01-02 20:55 完 · 剩 ~11h37m（实测 2.1项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3111,7 +3111,7 @@
           "transferred_count": 2,
           "progress_pct": 0.0,
           "running": 0,
-          "eta_text": "顺延预计 01-04 11:14 完 · 排队 +17h01m / 纯耗时 ~32h56m（2并发估算）"
+          "eta_text": "顺延预计 01-04 11:15 完 · 排队 +17h01m / 纯耗时 ~32h56m（2并发估算）"
         },
         {
           "slug": "ceo2-dac",
@@ -3169,8 +3169,8 @@
       ],
       "eta": {
         "remaining_h": 4.83,
-        "finish_cst": "01-02 14:06",
-        "text": "预计 01-02 14:06 完 · 剩 ~4h50m（1台机并行）",
+        "finish_cst": "01-02 14:07",
+        "text": "预计 01-02 14:07 完 · 剩 ~4h50m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3185,7 +3185,7 @@
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 2,
-          "eta_text": "预计 01-02 14:06 完 · 剩 ~4h50m（实测 1.1项/h）"
+          "eta_text": "预计 01-02 14:07 完 · 剩 ~4h50m（实测 1.1项/h）"
         }
       ]
     },
@@ -3561,8 +3561,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1083,
-      "remaining_text": "18h03m"
+      "remaining_min": 1081,
+      "remaining_text": "18h01m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3582,8 +3582,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1083,
-      "remaining_text": "18h03m"
+      "remaining_min": 1081,
+      "remaining_text": "18h01m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3603,8 +3603,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1083,
-      "remaining_text": "18h03m"
+      "remaining_min": 1081,
+      "remaining_text": "18h01m"
     },
     {
       "schema": "dft-hub-lease-v1",
@@ -3625,8 +3625,8 @@
       "revoke_reason": "",
       "claims": [],
       "effective_status": "active",
-      "remaining_min": 1083,
-      "remaining_text": "18h03m"
+      "remaining_min": 1081,
+      "remaining_text": "18h01m"
     }
   ],
   "public_sanitized": true
