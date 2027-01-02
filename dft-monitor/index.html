@@ -2092,12 +2092,14 @@
       function formatAge(utcStr) {
         if (!utcStr) return { text: "无心跳", cls: "dead", level: 2 };
         const ts = Date.parse(utcStr);
-        if (Number.isNaN(ts)) return { text: "", cls: "", level: 0 };
-        const diffMin = Math.round((Date.now() - ts) / 60000);
+        if (Number.isNaN(ts)) return { text: "时间异常", cls: "stale", level: 1 };
+        const diffMin = (Date.now() - ts) / 60000;
+        if (diffMin < -2) return { text: "时钟超前", cls: "dead", level: 2 };
         if (diffMin <= 1) return { text: "刚刚", cls: "", level: 0 };
-        if (diffMin < 60) return { text: `${diffMin}m前`, cls: "", level: 0 };
+        if (diffMin <= 60) return { text: `${Math.floor(diffMin)}m前`, cls: "", level: 0 };
         const h = Math.floor(diffMin / 60);
-        if (h < 24) return { text: `${h}h前`, cls: h >= 2 ? "stale" : "", level: h >= 2 ? 1 : 0 };
+        if (diffMin < 120) return { text: `${Math.floor(diffMin)}m前`, cls: "stale", level: 1 };
+        if (h < 24) return { text: `${h}h前`, cls: "dead", level: 2 };
         return { text: `${Math.floor(h / 24)}天前`, cls: "dead", level: 2 };
       }
 
@@ -2142,6 +2144,15 @@
 
         const alerts = [];
         let maxLevel = 0;
+
+        if (state.lastFetchError) {
+          alerts.push(`实时刷新失败（展示缓存快照：${state.lastFetchError}）`);
+          maxLevel = Math.max(maxLevel, 2);
+        }
+        if (age.level >= 1) {
+          alerts.push(`看板全局快照已陈旧 (${age.text})`);
+          maxLevel = Math.max(maxLevel, age.level);
+        }
 
         for (const m of allMachines) {
           const isUnlinked = !m.timestamp_utc &&
@@ -2287,6 +2298,10 @@
         const fallback = isSqueueFallback(m);
         const cpu = getCpuLoadInfo(m);
         const cpuPct = cpu ? Number(cpu.pct) : null;
+        const isQuarantined = Boolean(m.quarantined) || Number(m.max_concurrent_jobs) === 0;
+        if (isQuarantined) {
+          return { text: "隔离 · 0 生产槽", cls: "pill-red" };
+        }
         const maxConc = Math.max(1, Number(m.max_concurrent_jobs || 2) || 2);
         const stalled = backlog > 0 && running === 0 && !fallback &&
           cpuPct != null && cpuPct < 5 &&
@@ -2771,14 +2786,23 @@
 
       function getSlotInfo(m) {
         const running = (m.queue && m.queue.running_count) || 0;
-        const max = Number(m.max_concurrent_jobs || 2) || 2;
-        const raw = (running / max) * 100;
+        const rawMax = m.max_concurrent_jobs != null ? Number(m.max_concurrent_jobs) : 2;
+        if (Boolean(m.quarantined) || rawMax <= 0) {
+          return {
+            running,
+            max: 0,
+            raw: 0,
+            pct: 0,
+            valueText: `${running}/0 · 隔离`,
+          };
+        }
+        const raw = (running / rawMax) * 100;
         return {
           running,
-          max,
+          max: rawMax,
           raw,
           pct: Math.max(0, Math.min(100, raw)),
-          valueText: `${running}/${max}`,
+          valueText: `${running}/${rawMax}`,
         };
       }
 
@@ -3169,10 +3193,13 @@
         const cpuMachines = machines.filter((m) => {
           const id = (m.machine_id || "").toLowerCase();
           const model = (m.cpu_model || "").toLowerCase();
-          return !id.includes("gpu") && !model.includes("gpu");
+          const isGpu = id.includes("gpu") || model.includes("gpu");
+          const isQuarantined = Boolean(m.quarantined) || Number(m.max_concurrent_jobs) === 0;
+          return !isGpu && !isQuarantined;
         });
+        const schedulableCpu = cpuMachines.filter((m) => m.disk_state !== "RED" && formatAge(m.timestamp_utc).level === 0);
         let fastest = null;
-        for (const m of cpuMachines) {
+        for (const m of schedulableCpu) {
           const total = Number((m.project_summary && m.project_summary.total_remaining) || 0);
           const hRaw = m.eta && m.eta.remaining_h;
           let h = null;
@@ -3223,7 +3250,9 @@
             if (!busiest || h > busiest.h) busiest = { m, h, total };
           }
         }
-        if (busiest && fastest && busiest.m.machine_id !== fastest.m.machine_id && fastest.h <= 6 && (busiest.h - fastest.h) >= 12) {
+        if (busiest && fastest && busiest.m.machine_id !== fastest.m.machine_id &&
+            busiest.m.equivalence_pool && busiest.m.equivalence_pool === fastest.m.equivalence_pool &&
+            fastest.h <= 6 && (busiest.h - fastest.h) >= 12) {
           parts.push(`<span class="viz-ref-item">⚡ 建议挪活：从 <button type="button" class="viz-ref-link" data-select-machine="${esc(busiest.m.machine_id)}">${esc(busiest.m.short_label || busiest.m.machine_id)}</button> <span class="viz-ref-val">(~${busiest.h.toFixed(1)}h)</span> 分流未开始任务至 <button type="button" class="viz-ref-link blue" data-select-machine="${esc(fastest.m.machine_id)}">${esc(fastest.m.short_label || fastest.m.machine_id)}</button> <span class="viz-ref-val">(~${fastest.h.toFixed(1)}h)</span></span>`);
         }
         host.innerHTML = `<span class="viz-ref-tag">调度参考</span>${parts.join("")}`;
@@ -3293,18 +3322,31 @@
         render();
       }
 
+      let fetchInFlight = false;
       async function fetchLatest(manual) {
+        if (fetchInFlight) return;
+        fetchInFlight = true;
         const btn = document.getElementById("refreshBtn");
         btn.classList.add("spinning");
+        const prevUtc = state.data && state.data.generated_utc;
         try {
           const resp = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
-          state.data = await resp.json();
+          const nextData = await resp.json();
+          const changed = !prevUtc || (nextData && nextData.generated_utc !== prevUtc);
+          state.data = nextData;
+          state.lastFetchError = null;
           render();
-          if (manual) showToast("已更新最新数据");
+          if (manual) {
+            const tsLabel = (nextData && nextData.generated_cst) ? nextData.generated_cst.slice(5, 16) : "";
+            showToast(changed ? `已更新至 ${tsLabel || "最新快照"}` : `数据未变化（当前快照 ${tsLabel}）`);
+          }
         } catch (err) {
+          state.lastFetchError = err && err.message ? err.message : "网络异常";
+          render();
           if (manual) showToast(state.data ? "离线模式，显示缓存数据" : "刷新失败");
         } finally {
+          fetchInFlight = false;
           btn.classList.remove("spinning");
         }
       }
@@ -3539,6 +3581,17 @@
       render();
       requestAnimationFrame(syncAllPills);
       fetchLatest(false);
+      setInterval(() => {
+        if (!document.hidden) fetchLatest(false);
+      }, 60000);
+      setInterval(() => {
+        if (!document.hidden && state.data) {
+          renderHeaderMetaAndAlerts(state.data.machines || [], state.data.projects || []);
+        }
+      }, 15000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) fetchLatest(false);
+      });
     })();
   </script>
 </body>
