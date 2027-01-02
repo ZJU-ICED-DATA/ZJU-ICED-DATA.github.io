@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T13:42:21Z",
-  "generated_cst": "2027-01-02 21:42:21 +08:00",
+  "generated_utc": "2027-01-02T13:42:46Z",
+  "generated_cst": "2027-01-02 21:42:46 +08:00",
   "summary": {
     "total_running_jobs": 5,
     "total_pending_jobs": 4,
@@ -136,10 +136,10 @@ window.__DFT_HUB_DATA__ = {
       "quarantined": true,
       "disk_state": "OK",
       "planned_updated_latest": "2027-01-02T11:17:04+0800",
-      "heartbeat_planned_skew_min": 615.0,
+      "heartbeat_planned_skew_min": 625.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T13:32:05Z",
-      "timestamp_local": "2027-01-02 21:32:05",
+      "timestamp_utc": "2027-01-02T13:42:05Z",
+      "timestamp_local": "2027-01-02 21:42:05",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -153,8 +153,8 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 0.2,
         "load_avg": [
-          0.12,
-          0.1,
+          0.08,
+          0.09,
           0.09
         ],
         "mem_used_gib": 4.7,
@@ -643,9 +643,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 0.79,
         "own_remaining_h": 0.79,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 22:29",
+        "finish_cst": "01-02 22:30",
         "first_finish_cst": "",
-        "text": "预计 01-02 22:29 完 · 剩 ~47m（实测 1.1项/h）",
+        "text": "预计 01-02 22:30 完 · 剩 ~47m（实测 1.1项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -2743,7 +2743,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 90.9,
           "running": 1,
-          "eta_text": "预计 01-02 22:29 完 · 剩 ~47m（实测 1.1项/h）"
+          "eta_text": "预计 01-02 22:30 完 · 剩 ~47m（实测 1.1项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
