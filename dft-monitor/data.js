@@ -2,14 +2,14 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T07:25:39Z",
-  "generated_cst": "2027-01-02 15:25:39 +08:00",
+  "generated_utc": "2027-01-02T07:27:10Z",
+  "generated_cst": "2027-01-02 15:27:10 +08:00",
   "summary": {
     "total_running_jobs": 3,
     "total_pending_jobs": 17,
-    "total_remaining_tasks": 55,
+    "total_remaining_tasks": 27,
     "total_failed_tasks": 11,
-    "total_paused_tasks": 73
+    "total_paused_tasks": 101
   },
   "machines": [
     {
@@ -27,11 +27,11 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "RED",
-      "planned_updated_latest": "2027-01-02T15:08:05+0800",
+      "planned_updated_latest": "2027-01-02T15:26:53+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T07:08:05Z",
-      "timestamp_local": "2027-01-02 15:08:05",
+      "timestamp_utc": "2027-01-02T07:26:53Z",
+      "timestamp_local": "2027-01-02 15:26:53",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -40,18 +40,18 @@ window.__DFT_HUB_DATA__ = {
         "allocated_running_cpus": 192,
         "jobs": [
           {
-            "job_id": "5369",
-            "name": "VAL_K_PdZn_CH",
+            "job_id": "5370",
+            "name": "P2A_PdNb_D1_Q_V36_Q_H",
             "state": "RUNNING",
-            "time": "4:12",
+            "time": "21:34",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           },
           {
-            "job_id": "5370",
-            "name": "P2A_PdNb_D1_Q_V36_Q_H",
+            "job_id": "5375",
+            "name": "VAL_V_PdSn_A_R",
             "state": "RUNNING",
-            "time": "2:46",
+            "time": "0:56",
             "cpus": 96,
             "nodelist_reason": "9654-503"
           }
@@ -62,7 +62,7 @@ window.__DFT_HUB_DATA__ = {
       "system": {
         "cpu_busy": 50.1,
         "load_1m": null,
-        "mem_used_gib": 21.2,
+        "mem_used_gib": 19.9,
         "mem_total_gib": 188.3,
         "mem_pct": null,
         "top_processes": []
@@ -80,18 +80,18 @@ window.__DFT_HUB_DATA__ = {
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 40
+        "processed_total": 41
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 43,
+        "total_remaining": 15,
         "total_failed": 0,
-        "total_paused": 31
+        "total_paused": 59
       },
       "eta": {
-        "remaining_h": 25.38,
-        "finish_cst": "01-03 16:48",
-        "text": "全部清空预计 01-03 16:48 · 剩 ~25h23m（含实测速率）",
+        "remaining_h": 8.79,
+        "finish_cst": "01-03 00:14",
+        "text": "全部清空预计 01-03 00:14 · 剩 ~8h47m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 714,
+        "remaining_min": 712,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -261,8 +261,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.68,
-        "finish_cst": "01-03 01:06",
-        "text": "全部清空预计 01-03 01:06 · 剩 ~9h41m（含实测速率）",
+        "finish_cst": "01-03 01:07",
+        "text": "全部清空预计 01-03 01:07 · 剩 ~9h41m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -290,7 +290,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2134,
+        "remaining_min": 2132,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -502,8 +502,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 16:36",
-        "text": "全部清空预计 01-02 16:36 · 剩 ~1h11m（1并发估算）",
+        "finish_cst": "01-02 16:37",
+        "text": "全部清空预计 01-02 16:37 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [],
@@ -517,7 +517,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2134,
+        "remaining_min": 2132,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-04T03:00:00+08:00",
         "claims": []
@@ -645,9 +645,9 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 0.54,
+        "remaining_h": 0.52,
         "finish_cst": "01-02 15:58",
-        "text": "首包约 01-02 15:53 · 全部预计 01-02 15:58 完（剩 32m）",
+        "text": "首包约 01-02 15:53 · 全部预计 01-02 15:58 完（剩 31m）",
         "source": "live_tqdm"
       },
       "alerts": [
@@ -664,7 +664,7 @@ window.__DFT_HUB_DATA__ = {
       "name": "ceo2-dac-validation",
       "machine_id": "epyc-9654-96c",
       "short_label": "",
-      "updated": "2027-01-02T15:08:05+0800",
+      "updated": "2027-01-02T15:26:53+0800",
       "is_empty": false,
       "has_work": true,
       "counts": {
@@ -672,219 +672,21 @@ window.__DFT_HUB_DATA__ = {
         "done": 0,
         "running": 1,
         "queued": 0,
-        "todo": 41,
-        "paused": 16,
+        "todo": 13,
+        "paused": 44,
         "failed": 0,
         "transferred": 0,
         "cancelled": 0
       },
       "total": 0,
       "done": 0,
-      "remaining_count": 42,
+      "remaining_count": 14,
       "progress_pct": 0.0,
       "remaining_tasks": [
         {
-          "id": "K_PdZn_CH",
+          "id": "V_PdSn_A_R",
           "status": "running",
           "bucket": "running",
-          "job_id": "",
-          "batch": "SI",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_A_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_A_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_B_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_B_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_C_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_C_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdNi_L_R",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_A_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_A_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_B_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_B_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_C_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_C_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdCu_L_R",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_A_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_A_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_B_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_B_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_C_R",
-          "status": "ready",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_C_S",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdGa_L_R",
-          "status": "waiting",
-          "bucket": "todo",
-          "job_id": "",
-          "batch": "V1",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "V_PdSn_A_R",
-          "status": "ready",
-          "bucket": "todo",
           "job_id": "",
           "batch": "V1",
           "dir": "",
@@ -1008,56 +810,191 @@ window.__DFT_HUB_DATA__ = {
           "desc": ""
         },
         {
-          "id": "U_PdNi_CH",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_A_R",
+          "status": "hold",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "U_PdCo_O36",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_A_S",
+          "status": "HOLD",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "U_PdCo_O35",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_B_R",
+          "status": "hold",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "U_PdCo_CH",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_B_S",
+          "status": "HOLD",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "F_PdGa_O36",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_C_R",
+          "status": "hold",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
         {
-          "id": "F_PdGa_O35",
-          "status": "ready",
-          "bucket": "todo",
+          "id": "V_PdNi_C_S",
+          "status": "HOLD",
+          "bucket": "paused",
           "job_id": "",
-          "batch": "SI",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdNi_L_R",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_A_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_A_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_B_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_B_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_C_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_C_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdCu_L_R",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_A_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_A_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_B_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_B_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_C_R",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_C_S",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "V_PdGa_L_R",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "V1",
           "dir": "",
           "desc": ""
         },
@@ -1188,6 +1125,60 @@ window.__DFT_HUB_DATA__ = {
           "desc": ""
         },
         {
+          "id": "U_PdNi_CH",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "U_PdCo_O36",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "U_PdCo_O35",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "U_PdCo_CH",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "F_PdGa_O36",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "F_PdGa_O35",
+          "status": "hold",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
           "id": "K_PdZn_O35",
           "status": "HOLD",
           "bucket": "paused",
@@ -1198,6 +1189,15 @@ window.__DFT_HUB_DATA__ = {
         },
         {
           "id": "K_PdZn_W",
+          "status": "HOLD",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "SI",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "K_PdZn_CH",
           "status": "HOLD",
           "bucket": "paused",
           "job_id": "",
@@ -2496,8 +2496,8 @@ window.__DFT_HUB_DATA__ = {
       "progress_pct": 50.0,
       "dedup_transferred_count": 0,
       "eta": {
-        "remaining_h": 25.38,
-        "finish_cst": "01-03 16:48",
+        "remaining_h": 8.79,
+        "finish_cst": "01-03 00:14",
         "label": ""
       },
       "sub_projects": [
@@ -2505,7 +2505,7 @@ window.__DFT_HUB_DATA__ = {
           "slug": "ceo2-dac-validation",
           "machine_id": "epyc-9654-96c",
           "short_label": "",
-          "remaining_count": 42,
+          "remaining_count": 14,
           "done": 0,
           "total": 0,
           "progress_pct": 0.0
@@ -2565,7 +2565,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.68,
-        "finish_cst": "01-03 01:06",
+        "finish_cst": "01-03 01:07",
         "label": ""
       },
       "sub_projects": [
@@ -2597,7 +2597,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 16:36",
+        "finish_cst": "01-02 16:37",
         "label": ""
       },
       "sub_projects": [
@@ -2629,7 +2629,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 2.0,
-        "finish_cst": "01-02 17:25",
+        "finish_cst": "01-02 17:27",
         "label": ""
       },
       "sub_projects": [
@@ -2855,7 +2855,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 714,
+      "remaining_min": 712,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2870,7 +2870,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2134,
+      "remaining_min": 2132,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
@@ -2886,7 +2886,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2134,
+      "remaining_min": 2132,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-04T03:00:00+08:00",
       "claims": []
