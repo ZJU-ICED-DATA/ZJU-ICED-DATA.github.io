@@ -1,14 +1,14 @@
 {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:20:48Z",
-  "generated_cst": "2027-01-02 14:20:48 +08:00",
+  "generated_utc": "2027-01-02T06:24:02Z",
+  "generated_cst": "2027-01-02 14:24:02 +08:00",
   "summary": {
-    "total_running_jobs": 4,
-    "total_pending_jobs": 2,
-    "total_remaining_tasks": 69,
-    "total_failed_tasks": 15,
-    "total_paused_tasks": 40
+    "total_running_jobs": 5,
+    "total_pending_jobs": 5,
+    "total_remaining_tasks": 70,
+    "total_failed_tasks": 11,
+    "total_paused_tasks": 43
   },
   "machines": [
     {
@@ -89,8 +89,8 @@
       },
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:26",
-        "text": "全部清空预计 01-04 00:26 · 剩 ~34h05m（含实测速率）",
+        "finish_cst": "01-04 00:29",
+        "text": "全部清空预计 01-04 00:29 · 剩 ~34h05m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -109,7 +109,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 778,
+        "remaining_min": 775,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -293,8 +293,8 @@
       },
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-02 23:44",
-        "text": "全部清空预计 01-02 23:44 · 剩 ~9h23m（含实测速率）",
+        "finish_cst": "01-02 23:47",
+        "text": "全部清空预计 01-02 23:47 · 剩 ~9h23m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -314,7 +314,7 @@
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 778,
+        "remaining_min": 775,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -338,22 +338,55 @@
       "planned_updated_latest": "",
       "heartbeat_planned_skew_min": null,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T06:16:58Z",
-      "timestamp_local": "2027-01-02 14:16:58",
+      "timestamp_utc": "2027-01-02T06:24:37Z",
+      "timestamp_local": "2027-01-02 14:24:37",
       "queue": {
-        "running_count": 0,
-        "pending_count": 0,
+        "running_count": 1,
+        "pending_count": 3,
         "other_count": 0,
-        "total_count": 0,
-        "allocated_running_cpus": 0,
-        "jobs": [],
+        "total_count": 4,
+        "allocated_running_cpus": 128,
+        "jobs": [
+          {
+            "job_id": "2054",
+            "name": "CeO2_W_Zn_M2_R",
+            "state": "RUNNING",
+            "time": "3:24",
+            "cpus": 128,
+            "nodelist_reason": "8375C-64c"
+          },
+          {
+            "job_id": "2055",
+            "name": "CeO2_W_Zn_D1_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 128,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "2056",
+            "name": "CeO2_W_Zn_D2_R",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 128,
+            "nodelist_reason": "(Dependency)"
+          },
+          {
+            "job_id": "2057",
+            "name": "CeO2_LA_CuZn_12_mag3",
+            "state": "PENDING",
+            "time": "0:00",
+            "cpus": 128,
+            "nodelist_reason": "(Dependency)"
+          }
+        ],
         "squeue_ok": true,
         "squeue_error": ""
       },
       "system": {
-        "cpu_busy": 0.4,
+        "cpu_busy": 49.5,
         "load_1m": null,
-        "mem_used_gib": 9.8,
+        "mem_used_gib": 20.0,
         "mem_total_gib": 251.4,
         "mem_pct": null,
         "top_processes": []
@@ -371,15 +404,20 @@
       "watcher": {
         "version": "2027-01-01-s5",
         "dispatch_mode": "headless",
-        "processed_total": 13
+        "processed_total": 14
       },
       "project_summary": {
         "active_project_count": 2,
-        "total_remaining": 0,
-        "total_failed": 5,
-        "total_paused": 20
+        "total_remaining": 1,
+        "total_failed": 1,
+        "total_paused": 23
       },
-      "eta": null,
+      "eta": {
+        "remaining_h": 1.18,
+        "finish_cst": "01-02 15:34",
+        "text": "全部清空预计 01-02 15:34 · 剩 ~1h11m（1并发估算）",
+        "source": "lane_estimate"
+      },
       "alerts": [],
       "lease": {
         "machine_id": "xeon-8375c-64c",
@@ -391,7 +429,7 @@
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 778,
+        "remaining_min": 775,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -1474,6 +1512,62 @@
       "handoff_excerpt": ""
     },
     {
+      "slug": "ceo2-dac-w-offload",
+      "name": "ceo2-dac-w-offload",
+      "machine_id": "xeon-8375c-64c",
+      "short_label": "",
+      "updated": "",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 3,
+        "done": 0,
+        "running": 1,
+        "queued": 0,
+        "todo": 0,
+        "paused": 2,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "total": 0,
+      "done": 0,
+      "remaining_count": 1,
+      "progress_pct": 0.0,
+      "remaining_tasks": [
+        {
+          "id": "W_Zn_M2_R",
+          "status": "running",
+          "bucket": "running",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "W_Zn_D1_R",
+          "status": "queued_dependency",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "W_Zn_D2_R",
+          "status": "queued_dependency",
+          "bucket": "paused",
+          "job_id": "",
+          "batch": "",
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
+    {
       "slug": "ceo2-dac-levela",
       "name": "ceo2-dac-levela",
       "machine_id": "xeon-8375c-64c",
@@ -1487,8 +1581,8 @@
         "running": 0,
         "queued": 0,
         "todo": 0,
-        "paused": 20,
-        "failed": 2,
+        "paused": 21,
+        "failed": 1,
         "transferred": 0,
         "cancelled": 0
       },
@@ -1500,15 +1594,6 @@
         {
           "id": "CuZn_12",
           "status": "red_blocked",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "CuZn_12_mag3_relax",
-          "status": "blocked_by_red",
           "bucket": "failed",
           "job_id": "",
           "batch": "",
@@ -1694,58 +1779,11 @@
           "batch": "",
           "dir": "",
           "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
-      "slug": "ceo2-dac-w-offload",
-      "name": "ceo2-dac-w-offload",
-      "machine_id": "xeon-8375c-64c",
-      "short_label": "",
-      "updated": "",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 3,
-        "done": 0,
-        "running": 0,
-        "queued": 0,
-        "todo": 0,
-        "paused": 0,
-        "failed": 3,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "total": 0,
-      "done": 0,
-      "remaining_count": 0,
-      "progress_pct": 0.0,
-      "remaining_tasks": [
-        {
-          "id": "W_Zn_M2_R",
-          "status": "red_blocked",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
         },
         {
-          "id": "W_Zn_D1_R",
-          "status": "blocked_by_red",
-          "bucket": "failed",
-          "job_id": "",
-          "batch": "",
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "W_Zn_D2_R",
-          "status": "blocked_by_red",
-          "bucket": "failed",
+          "id": "CuZn_12_mag3_relax",
+          "status": "queued_dependency",
+          "bucket": "paused",
           "job_id": "",
           "batch": "",
           "dir": "",
@@ -2139,7 +2177,7 @@
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:26",
+        "finish_cst": "01-04 00:29",
         "label": ""
       },
       "sub_projects": [
@@ -2198,7 +2236,7 @@
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.39,
-        "finish_cst": "01-02 23:44",
+        "finish_cst": "01-02 23:47",
         "label": ""
       },
       "sub_projects": [
@@ -2210,6 +2248,38 @@
           "done": 40,
           "total": 0,
           "progress_pct": 65.6
+        }
+      ]
+    },
+    {
+      "family_id": "ceo2-dac-w-offload",
+      "display_name": "ceo2-dac-w-offload",
+      "machines": [],
+      "machine_labels": [],
+      "machine_count": 0,
+      "running_jobs": 0,
+      "allocated_cpus": 0,
+      "total": 0,
+      "done": 0,
+      "remaining": 0,
+      "failed": 0,
+      "paused": 0,
+      "progress_pct": 0.0,
+      "dedup_transferred_count": 0,
+      "eta": {
+        "remaining_h": 1.18,
+        "finish_cst": "01-02 15:34",
+        "label": ""
+      },
+      "sub_projects": [
+        {
+          "slug": "ceo2-dac-w-offload",
+          "machine_id": "xeon-8375c-64c",
+          "short_label": "",
+          "remaining_count": 1,
+          "done": 0,
+          "total": 0,
+          "progress_pct": 0.0
         }
       ]
     },
@@ -2238,34 +2308,6 @@
           "done": 13,
           "total": 0,
           "progress_pct": 81.2
-        }
-      ]
-    },
-    {
-      "family_id": "ceo2-dac-w-offload",
-      "display_name": "ceo2-dac-w-offload",
-      "machines": [],
-      "machine_labels": [],
-      "machine_count": 0,
-      "running_jobs": 0,
-      "allocated_cpus": 0,
-      "total": 0,
-      "done": 0,
-      "remaining": 0,
-      "failed": 0,
-      "paused": 0,
-      "progress_pct": 0.0,
-      "dedup_transferred_count": 0,
-      "eta": null,
-      "sub_projects": [
-        {
-          "slug": "ceo2-dac-w-offload",
-          "machine_id": "xeon-8375c-64c",
-          "short_label": "",
-          "remaining_count": 0,
-          "done": 0,
-          "total": 0,
-          "progress_pct": 0.0
         }
       ]
     },
@@ -2480,7 +2522,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 778,
+      "remaining_min": 775,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2495,7 +2537,7 @@
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 778,
+      "remaining_min": 775,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2511,7 +2553,7 @@
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 778,
+      "remaining_min": 775,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
