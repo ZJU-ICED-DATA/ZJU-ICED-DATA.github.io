@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T06:10:40Z",
-  "generated_cst": "2027-01-02 14:10:40 +08:00",
+  "generated_utc": "2027-01-02T06:15:24Z",
+  "generated_cst": "2027-01-02 14:15:24 +08:00",
   "summary": {
     "total_running_jobs": 4,
     "total_pending_jobs": 5,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:16",
-        "text": "全部清空预计 01-04 00:16 · 剩 ~34h05m（含实测速率）",
+        "finish_cst": "01-04 00:20",
+        "text": "全部清空预计 01-04 00:20 · 剩 ~34h05m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -110,7 +110,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 789,
+        "remaining_min": 784,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -134,10 +134,10 @@ window.__DFT_HUB_DATA__ = {
       "quarantined": true,
       "disk_state": "OK",
       "planned_updated_latest": "2027-01-02T11:17:04+0800",
-      "heartbeat_planned_skew_min": 167.4,
+      "heartbeat_planned_skew_min": 178.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T06:04:31Z",
-      "timestamp_local": "2027-01-02 14:04:31",
+      "timestamp_utc": "2027-01-02T06:15:05Z",
+      "timestamp_local": "2027-01-02 14:15:05",
       "queue": {
         "running_count": 0,
         "pending_count": 0,
@@ -318,8 +318,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:46",
-        "text": "全部清空预计 01-02 23:46 · 剩 ~9h36m（含实测速率）",
+        "finish_cst": "01-02 23:51",
+        "text": "全部清空预计 01-02 23:51 · 剩 ~9h36m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -339,7 +339,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 789,
+        "remaining_min": 784,
         "activated_at": "2027-01-02T03:19:44+08:00",
         "expires_at": "2027-01-03T03:19:44+08:00",
         "claims": []
@@ -416,7 +416,7 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 789,
+        "remaining_min": 784,
         "activated_at": "2027-01-02T03:19:45+08:00",
         "expires_at": "2027-01-03T03:19:45+08:00",
         "claims": []
@@ -2164,7 +2164,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 34.09,
-        "finish_cst": "01-04 00:16",
+        "finish_cst": "01-04 00:20",
         "label": ""
       },
       "sub_projects": [
@@ -2223,7 +2223,7 @@ window.__DFT_HUB_DATA__ = {
       "dedup_transferred_count": 0,
       "eta": {
         "remaining_h": 9.6,
-        "finish_cst": "01-02 23:46",
+        "finish_cst": "01-02 23:51",
         "label": ""
       },
       "sub_projects": [
@@ -2505,7 +2505,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 789,
+      "remaining_min": 784,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
@@ -2520,7 +2520,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 789,
+      "remaining_min": 784,
       "activated_at": "2027-01-02T03:19:45+08:00",
       "expires_at": "2027-01-03T03:19:45+08:00",
       "claims": []
@@ -2536,7 +2536,7 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 789,
+      "remaining_min": 784,
       "activated_at": "2027-01-02T03:19:44+08:00",
       "expires_at": "2027-01-03T03:19:44+08:00",
       "claims": []
