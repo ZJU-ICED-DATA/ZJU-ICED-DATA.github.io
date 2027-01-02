@@ -2,8 +2,8 @@
 window.__DFT_HUB_DATA__ = {
   "schema": "dft-hub-dashboard-v1",
   "public_sanitized": true,
-  "generated_utc": "2027-01-02T11:51:54Z",
-  "generated_cst": "2027-01-02 19:51:54 +08:00",
+  "generated_utc": "2027-01-02T11:55:48Z",
+  "generated_cst": "2027-01-02 19:55:48 +08:00",
   "summary": {
     "total_running_jobs": 7,
     "total_pending_jobs": 6,
@@ -90,8 +90,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 0.93,
-        "finish_cst": "01-02 20:47",
-        "text": "全部清空预计 01-02 20:47 · 剩 ~56m（含实测速率）",
+        "finish_cst": "01-02 20:51",
+        "text": "全部清空预计 01-02 20:51 · 剩 ~56m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -111,8 +111,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2663,
-        "remaining_text": "44h23m",
+        "remaining_min": 2659,
+        "remaining_text": "44h19m",
         "activated_at": "2027-01-02T16:14:58+08:00",
         "expires_at": "2027-01-04T16:14:58+08:00",
         "claims": []
@@ -339,8 +339,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 3.62,
-        "finish_cst": "01-02 23:29",
-        "text": "全部清空预计 01-02 23:29 · 剩 ~3h37m（含实测速率）",
+        "finish_cst": "01-02 23:33",
+        "text": "全部清空预计 01-02 23:33 · 剩 ~3h37m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [
@@ -360,8 +360,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 2,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2663,
-        "remaining_text": "44h23m",
+        "remaining_min": 2659,
+        "remaining_text": "44h19m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -442,8 +442,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 2.77,
-        "finish_cst": "01-02 22:38",
-        "text": "全部清空预计 01-02 22:38 · 剩 ~2h46m（含实测速率）",
+        "finish_cst": "01-02 22:42",
+        "text": "全部清空预计 01-02 22:42 · 剩 ~2h46m（含实测速率）",
         "source": "git_measured"
       },
       "alerts": [],
@@ -458,8 +458,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2663,
-        "remaining_text": "44h23m",
+        "remaining_min": 2659,
+        "remaining_text": "44h19m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -540,8 +540,8 @@ window.__DFT_HUB_DATA__ = {
       },
       "eta": {
         "remaining_h": 1.18,
-        "finish_cst": "01-02 21:02",
-        "text": "全部清空预计 01-02 21:02 · 剩 ~1h11m（1并发估算）",
+        "finish_cst": "01-02 21:06",
+        "text": "全部清空预计 01-02 21:06 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "alerts": [],
@@ -556,8 +556,8 @@ window.__DFT_HUB_DATA__ = {
         "max_lanes": 1,
         "status": "active",
         "effective_status": "active",
-        "remaining_min": 2663,
-        "remaining_text": "44h23m",
+        "remaining_min": 2659,
+        "remaining_text": "44h19m",
         "activated_at": "2027-01-02T16:14:59+08:00",
         "expires_at": "2027-01-04T16:14:59+08:00",
         "claims": []
@@ -578,11 +578,11 @@ window.__DFT_HUB_DATA__ = {
       "allowed_workloads": [],
       "quarantined": false,
       "disk_state": "OK",
-      "planned_updated_latest": "2027-01-02T19:50:12+0800",
+      "planned_updated_latest": "2027-01-02T19:55:18+0800",
       "heartbeat_planned_skew_min": 0.0,
       "hostname": "",
-      "timestamp_utc": "2027-01-02T11:50:12Z",
-      "timestamp_local": "2027-01-02 19:50:12",
+      "timestamp_utc": "2027-01-02T11:55:18Z",
+      "timestamp_local": "2027-01-02 19:55:18",
       "queue": {
         "running_count": 2,
         "pending_count": 0,
@@ -594,7 +594,7 @@ window.__DFT_HUB_DATA__ = {
             "job_id": "1469625",
             "name": "xflow_ds7b_rft",
             "state": "RUNNING",
-            "time": "3:54:43",
+            "time": "3:59:49",
             "cpus": 1,
             "nodelist_reason": "Para-4090"
           },
@@ -602,7 +602,7 @@ window.__DFT_HUB_DATA__ = {
             "job_id": "1469642",
             "name": "xflow_ds14b_rft",
             "state": "RUNNING",
-            "time": "3:39:42",
+            "time": "3:44:48",
             "cpus": 1,
             "nodelist_reason": "Para-4090"
           }
@@ -641,15 +641,85 @@ window.__DFT_HUB_DATA__ = {
         "total_paused": 0
       },
       "eta": {
-        "remaining_h": 1.78,
-        "finish_cst": "01-02 21:38",
-        "text": "首包约 01-02 20:51 · 全部预计 01-02 21:38 完（剩 1h47m）",
+        "remaining_h": 1.63,
+        "finish_cst": "01-02 21:33",
+        "text": "首包约 01-02 20:51 · 全部预计 01-02 21:33 完（剩 1h38m）",
         "source": "live_tqdm"
       },
       "alerts": []
     }
   ],
   "projects": [
+    {
+      "slug": "vasp-slm",
+      "name": "vasp-slm",
+      "machine_id": "rtx4090-gpu-8x",
+      "machine_short": "Para-4090",
+      "short_label": "Para-4090",
+      "updated": "2027-01-02T19:55:18+0800",
+      "is_empty": false,
+      "has_work": true,
+      "counts": {
+        "total": 7,
+        "done": 5,
+        "running": 2,
+        "queued": 0,
+        "todo": 0,
+        "paused": 0,
+        "failed": 0,
+        "transferred": 0,
+        "cancelled": 0
+      },
+      "effective_total": 7,
+      "total": 7,
+      "done": 5,
+      "remaining_count": 2,
+      "progress_pct": 71.4,
+      "live_in_queue": true,
+      "eta_rem_label": "",
+      "eta": {
+        "remaining_h": 1.63,
+        "own_remaining_h": 1.63,
+        "queued_after_h": 0.0,
+        "finish_cst": "01-02 21:33",
+        "first_finish_cst": "01-02 20:51",
+        "text": "首包约 01-02 20:51 · 全清约 01-02 21:33（剩 1h38m）",
+        "source": "live_tqdm"
+      },
+      "remaining_tasks": [
+        {
+          "id": "xflow_ds7b_rft",
+          "name": "X-Flow DS-7B QLoRA RFT (1x4090, 960+Eval)",
+          "status": "RUNNING",
+          "bucket": "running",
+          "job": "1469625",
+          "job_id": "1469625",
+          "batch": "XFlow_DS_SLM",
+          "eta_text": "Eval 180/475 (90%) · 预计 01-02 21:33 完",
+          "eta_remaining_h": 1.64,
+          "progress_pct": 90,
+          "dir": "",
+          "desc": ""
+        },
+        {
+          "id": "xflow_ds14b_rft",
+          "name": "X-Flow DS-14B QLoRA RFT (2x4090, 960+Eval)",
+          "status": "RUNNING",
+          "bucket": "running",
+          "job": "1469642",
+          "job_id": "1469642",
+          "batch": "XFlow_DS_SLM",
+          "eta_text": "QLoRA 83% (1036/1245) · 预计 01-02 20:51 完",
+          "eta_remaining_h": 0.93,
+          "progress_pct": 71,
+          "dir": "",
+          "desc": ""
+        }
+      ],
+      "note": "",
+      "handoff_updated": "",
+      "handoff_excerpt": ""
+    },
     {
       "slug": "ceo2-dac-levela",
       "name": "ceo2-dac-levela",
@@ -681,9 +751,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 2.77,
         "own_remaining_h": 2.77,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 22:38",
+        "finish_cst": "01-02 22:42",
         "first_finish_cst": "",
-        "text": "预计 01-02 22:38 完 · 剩 ~2h46m（实测 0.4项/h）",
+        "text": "预计 01-02 22:42 完 · 剩 ~2h46m（实测 0.4项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -1001,76 +1071,6 @@ window.__DFT_HUB_DATA__ = {
       "handoff_excerpt": ""
     },
     {
-      "slug": "vasp-slm",
-      "name": "vasp-slm",
-      "machine_id": "rtx4090-gpu-8x",
-      "machine_short": "Para-4090",
-      "short_label": "Para-4090",
-      "updated": "2027-01-02T19:50:12+0800",
-      "is_empty": false,
-      "has_work": true,
-      "counts": {
-        "total": 7,
-        "done": 5,
-        "running": 2,
-        "queued": 0,
-        "todo": 0,
-        "paused": 0,
-        "failed": 0,
-        "transferred": 0,
-        "cancelled": 0
-      },
-      "effective_total": 7,
-      "total": 7,
-      "done": 5,
-      "remaining_count": 2,
-      "progress_pct": 71.4,
-      "live_in_queue": true,
-      "eta_rem_label": "",
-      "eta": {
-        "remaining_h": 1.78,
-        "own_remaining_h": 1.78,
-        "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:38",
-        "first_finish_cst": "01-02 20:51",
-        "text": "首包约 01-02 20:51 · 全清约 01-02 21:38（剩 1h47m）",
-        "source": "live_tqdm"
-      },
-      "remaining_tasks": [
-        {
-          "id": "xflow_ds7b_rft",
-          "name": "X-Flow DS-7B QLoRA RFT (1x4090, 960+Eval)",
-          "status": "RUNNING",
-          "bucket": "running",
-          "job": "1469625",
-          "job_id": "1469625",
-          "batch": "XFlow_DS_SLM",
-          "eta_text": "Eval 150/475 (89%) · 预计 01-02 21:38 完",
-          "eta_remaining_h": 1.81,
-          "progress_pct": 89,
-          "dir": "",
-          "desc": ""
-        },
-        {
-          "id": "xflow_ds14b_rft",
-          "name": "X-Flow DS-14B QLoRA RFT (2x4090, 960+Eval)",
-          "status": "RUNNING",
-          "bucket": "running",
-          "job": "1469642",
-          "job_id": "1469642",
-          "batch": "XFlow_DS_SLM",
-          "eta_text": "QLoRA 81% (1012/1245) · 预计 01-02 20:51 完",
-          "eta_remaining_h": 1.02,
-          "progress_pct": 69,
-          "dir": "",
-          "desc": ""
-        }
-      ],
-      "note": "",
-      "handoff_updated": "",
-      "handoff_excerpt": ""
-    },
-    {
       "slug": "ceo2-dac-phase2a",
       "name": "ceo2-dac-phase2a",
       "machine_id": "xeon-8480l-112c",
@@ -1101,9 +1101,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 3.15,
         "own_remaining_h": 3.15,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 23:00",
+        "finish_cst": "01-02 23:04",
         "first_finish_cst": "",
-        "text": "预计 01-02 23:00 完 · 剩 ~3h09m（2并发估算）",
+        "text": "预计 01-02 23:04 完 · 剩 ~3h09m（2并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -1255,9 +1255,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 3.62,
         "own_remaining_h": 0.47,
         "queued_after_h": 3.15,
-        "finish_cst": "01-02 23:29",
+        "finish_cst": "01-02 23:33",
         "first_finish_cst": "",
-        "text": "顺延预计 01-02 23:29 完 · 排队 +3h09m / 纯耗时 ~28m（实测 2.6项/h）",
+        "text": "顺延预计 01-02 23:33 完 · 排队 +3h09m / 纯耗时 ~28m（实测 2.6项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -1325,9 +1325,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 0.93,
         "own_remaining_h": 0.93,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 20:47",
+        "finish_cst": "01-02 20:51",
         "first_finish_cst": "",
-        "text": "预计 01-02 20:47 完 · 剩 ~56m（实测 1.4项/h）",
+        "text": "预计 01-02 20:51 完 · 剩 ~56m（实测 1.4项/h）",
         "source": "git_measured"
       },
       "remaining_tasks": [
@@ -2701,9 +2701,9 @@ window.__DFT_HUB_DATA__ = {
         "remaining_h": 1.18,
         "own_remaining_h": 1.18,
         "queued_after_h": 0.0,
-        "finish_cst": "01-02 21:02",
+        "finish_cst": "01-02 21:06",
         "first_finish_cst": "",
-        "text": "预计 01-02 21:02 完 · 剩 ~1h11m（1并发估算）",
+        "text": "预计 01-02 21:06 完 · 剩 ~1h11m（1并发估算）",
         "source": "lane_estimate"
       },
       "remaining_tasks": [
@@ -3266,8 +3266,8 @@ window.__DFT_HUB_DATA__ = {
       ],
       "eta": {
         "remaining_h": 3.62,
-        "finish_cst": "01-02 23:29",
-        "text": "预计 01-02 23:29 完 · 剩 ~3h37m（4台机并行）",
+        "finish_cst": "01-02 23:33",
+        "text": "预计 01-02 23:33 完 · 剩 ~3h37m（4台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3282,7 +3282,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 0.0,
           "running": 1,
-          "eta_text": "预计 01-02 23:00 完 · 剩 ~3h09m（2并发估算）"
+          "eta_text": "预计 01-02 23:04 完 · 剩 ~3h09m（2并发估算）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3295,7 +3295,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 81.8,
           "running": 1,
-          "eta_text": "顺延预计 01-02 23:29 完 · 排队 +3h09m / 纯耗时 ~28m（实测 2.6项/h）"
+          "eta_text": "顺延预计 01-02 23:33 完 · 排队 +3h09m / 纯耗时 ~28m（实测 2.6项/h）"
         },
         {
           "slug": "ceo2-dac-validation",
@@ -3308,7 +3308,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 10.3,
           "running": 1,
-          "eta_text": "预计 01-02 20:47 完 · 剩 ~56m（实测 1.4项/h）"
+          "eta_text": "预计 01-02 20:51 完 · 剩 ~56m（实测 1.4项/h）"
         },
         {
           "slug": "ceo2-dac-levela",
@@ -3321,7 +3321,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 24.1,
           "running": 1,
-          "eta_text": "预计 01-02 22:38 完 · 剩 ~2h46m（实测 0.4项/h）"
+          "eta_text": "预计 01-02 22:42 完 · 剩 ~2h46m（实测 0.4项/h）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3334,7 +3334,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 4,
           "progress_pct": 50.0,
           "running": 1,
-          "eta_text": "预计 01-02 21:02 完 · 剩 ~1h11m（1并发估算）"
+          "eta_text": "预计 01-02 21:06 完 · 剩 ~1h11m（1并发估算）"
         },
         {
           "slug": "ceo2-dac-phase2a",
@@ -3412,13 +3412,13 @@ window.__DFT_HUB_DATA__ = {
           "remaining_count": 2,
           "transferred_out": 0,
           "is_leased": false,
-          "eta_h": 1.78
+          "eta_h": 1.63
         }
       ],
       "eta": {
-        "remaining_h": 1.78,
-        "finish_cst": "01-02 21:38",
-        "text": "预计 01-02 21:38 完 · 剩 ~1h47m（1台机并行）",
+        "remaining_h": 1.63,
+        "finish_cst": "01-02 21:33",
+        "text": "预计 01-02 21:33 完 · 剩 ~1h38m（1台机并行）",
         "source": "aggregated_machines"
       },
       "sub_projects": [
@@ -3433,7 +3433,7 @@ window.__DFT_HUB_DATA__ = {
           "transferred_count": 0,
           "progress_pct": 71.4,
           "running": 2,
-          "eta_text": "首包约 01-02 20:51 · 全清约 01-02 21:38（剩 1h47m）"
+          "eta_text": "首包约 01-02 20:51 · 全清约 01-02 21:33（剩 1h38m）"
         }
       ]
     },
@@ -3821,8 +3821,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2663,
-      "remaining_text": "44h23m",
+      "remaining_min": 2659,
+      "remaining_text": "44h19m",
       "activated_at": "2027-01-02T16:14:58+08:00",
       "expires_at": "2027-01-04T16:14:58+08:00",
       "claims": []
@@ -3838,8 +3838,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2663,
-      "remaining_text": "44h23m",
+      "remaining_min": 2659,
+      "remaining_text": "44h19m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
@@ -3855,8 +3855,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 1,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2663,
-      "remaining_text": "44h23m",
+      "remaining_min": 2659,
+      "remaining_text": "44h19m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
@@ -3872,8 +3872,8 @@ window.__DFT_HUB_DATA__ = {
       "max_lanes": 2,
       "status": "active",
       "effective_status": "active",
-      "remaining_min": 2663,
-      "remaining_text": "44h23m",
+      "remaining_min": 2659,
+      "remaining_text": "44h19m",
       "activated_at": "2027-01-02T16:14:59+08:00",
       "expires_at": "2027-01-04T16:14:59+08:00",
       "claims": []
